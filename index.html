@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#10140f">
+  <title>Necrotic Crusade: Cruciata Mortuorum</title>
+  <link rel="icon" type="image/png" href="assets/ui/icones/solo_sagrado.png">
+  <script src="https://vibejam.dev/sdk/v1/vibejam.js" data-game="vj_93c3770d34ae" defer></script>
+  <style>
+    #carregando small { font: italic 15px "Palatino Linotype", Georgia, serif; color: #9a8f78; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #10140f; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+    #tela { display: block; cursor: none; }
+    #carregando {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      color: #d8ccb0; font: 600 26px "Palatino Linotype", Georgia, serif; background: #10140f; text-align: center; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="tela"></canvas>
+  <div id="carregando">Necrotic Crusade: Cruciata Mortuorum<br><small>carregando…</small></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

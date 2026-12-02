@@ -1,0 +1,2639 @@
+{
+ "_leia_me": [
+  "Manifesto de sprites. Cada entrada tem um placeholder (forma + cor) e um 'src'.",
+  "src: null -> placeholder. src: 'caminho.png' -> usa o PNG. src: [a, b, ...] -> variações sorteadas.",
+  "Se um PNG não existir, o jogo avisa no console e volta para o placeholder.",
+  "Escala: CONFIG.TILE / CONFIG.ARTE_PX_POR_TILE (hoje 16/16 = 1 px de arte por px de mundo).",
+  "Chão e paredes: o PNG cobre o tile inteiro.",
+  "Objetos em pé: tamanho nativo; 'ancora' [x, y] é o ponto da imagem que fica no centro do tile (padrão: centro da base).",
+  "Personagens: 'folha' descreve o quadro, os pés e quantos quadros por direção. Ordem: frente, esquerda, direita, costas.",
+  "Telhados: o jogo recorta a textura das duas águas e cobre o prédio no tamanho que ele tiver.",
+  "Arte atual: pacote em pixel art do Outremer (16 px por tile).",
+  "Armas: 4 quadros de 48x48 (0°, -45°, -90°, 135°), empunhadura no ponto 'empunhadura'. O jogo gira o quadro 0 (CONFIG.ARMA_GIRO = 'livre') ou usa os 4 quadros + espelhos ('8direcoes').",
+  "Escudos: ícone de 16x16 desenhado na mão livre.",
+  "chao_extra/: rocha vermelha e chão de desfiladeiro, tingidos a partir do pacote. 'face' = cor do paredão quando esse chão está num desnível.",
+  "pers_*: os 21 personagens do pacote, escolhidos na tela de seleção. ui_*: espaços para a arte da interface (abertura, logo, fundo do título); com src null o jogo usa o texto provisório.",
+  "[arte-terreno] Mundo inteiro (chãos, água, paredes, telhados, árvores, pedras, móveis e objetos de igreja/aldeia): pacote original do Necrotic Crusade em assets/sprites/terreno/. Chaves novas: mesa_movel, chao_rico, borda_*, canto_*, enfeites_*, agua_viva, agua_espuma, pantano_bolha, agua_viva_cfg."
+ ],
+ "sprites": {
+  "grama": {
+   "src": [
+    "assets/sprites/terreno/grama_1.png",
+    "assets/sprites/terreno/grama_2.png",
+    "assets/sprites/terreno/grama_3.png",
+    "assets/sprites/terreno/grama_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#4f6b33",
+   "detalhe": "tufos",
+   "face": "#5c4a33"
+  },
+  "grama_escura": {
+   "src": [
+    "assets/sprites/terreno/grama_escura_1.png",
+    "assets/sprites/terreno/grama_escura_2.png",
+    "assets/sprites/terreno/grama_escura_3.png",
+    "assets/sprites/terreno/grama_escura_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#3b5428",
+   "detalhe": "tufos",
+   "face": "#4d3e2b"
+  },
+  "terra": {
+   "src": [
+    "assets/sprites/terreno/terra_1.png",
+    "assets/sprites/terreno/terra_2.png",
+    "assets/sprites/terreno/terra_3.png",
+    "assets/sprites/terreno/terra_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#7a6243",
+   "detalhe": "pedrinhas",
+   "face": "#5a4630"
+  },
+  "estrada": {
+   "src": [
+    "assets/sprites/terreno/estrada_1.png",
+    "assets/sprites/terreno/estrada_2.png",
+    "assets/sprites/terreno/estrada_3.png",
+    "assets/sprites/terreno/estrada_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#8d7655",
+   "detalhe": "pedrinhas",
+   "face": "#5a4630"
+  },
+  "campo_arado": {
+   "src": [
+    "assets/sprites/terreno/campo_arado_1.png",
+    "assets/sprites/terreno/campo_arado_2.png",
+    "assets/sprites/terreno/campo_arado_3.png",
+    "assets/sprites/terreno/campo_arado_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#5a4630",
+   "detalhe": "sulcos",
+   "face": "#4d3b28"
+  },
+  "trigo": {
+   "src": [
+    "assets/sprites/terreno/trigo_1.png",
+    "assets/sprites/terreno/trigo_2.png",
+    "assets/sprites/terreno/trigo_3.png",
+    "assets/sprites/terreno/trigo_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#b79a4a",
+   "detalhe": "sulcos",
+   "face": "#5c4a33"
+  },
+  "agua": {
+   "src": [
+    "assets/sprites/terreno/agua_1.png",
+    "assets/sprites/terreno/agua_2.png",
+    "assets/sprites/terreno/agua_3.png",
+    "assets/sprites/terreno/agua_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#3f6a7d",
+   "detalhe": "ondas",
+   "face": "#9fc4d6"
+  },
+  "agua_funda": {
+   "src": [
+    "assets/sprites/terreno/agua_funda_1.png",
+    "assets/sprites/terreno/agua_funda_2.png",
+    "assets/sprites/terreno/agua_funda_3.png",
+    "assets/sprites/terreno/agua_funda_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#2b4d60",
+   "detalhe": "ondas",
+   "face": "#9fc4d6"
+  },
+  "areia": {
+   "src": [
+    "assets/sprites/terreno/areia_1.png",
+    "assets/sprites/terreno/areia_2.png",
+    "assets/sprites/terreno/areia_3.png",
+    "assets/sprites/terreno/areia_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#a8946a",
+   "detalhe": "pedrinhas",
+   "face": "#8a7448"
+  },
+  "lama": {
+   "src": [
+    "assets/sprites/terreno/lama_1.png",
+    "assets/sprites/terreno/lama_2.png",
+    "assets/sprites/terreno/lama_3.png",
+    "assets/sprites/terreno/lama_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#4a4630",
+   "detalhe": "lama",
+   "face": "#3b3626"
+  },
+  "piso_madeira": {
+   "src": [
+    "assets/sprites/terreno/piso_madeira_1.png",
+    "assets/sprites/terreno/piso_madeira_2.png",
+    "assets/sprites/terreno/piso_madeira_3.png",
+    "assets/sprites/terreno/piso_madeira_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#7d5a3a",
+   "detalhe": "tabuas",
+   "face": "#4a3420"
+  },
+  "ponte": {
+   "src": [
+    "assets/sprites/terreno/ponte_1.png",
+    "assets/sprites/terreno/ponte_2.png",
+    "assets/sprites/terreno/ponte_3.png"
+   ],
+   "forma": "chao",
+   "cor": "#6e4f32",
+   "detalhe": "tabuas",
+   "face": "#4a3420"
+  },
+  "piso_pedra": {
+   "src": [
+    "assets/sprites/terreno/piso_pedra_1.png",
+    "assets/sprites/terreno/piso_pedra_2.png",
+    "assets/sprites/terreno/piso_pedra_3.png",
+    "assets/sprites/terreno/piso_pedra_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#80796d",
+   "detalhe": "lajes",
+   "face": "#55504a"
+  },
+  "calcamento": {
+   "src": [
+    "assets/sprites/terreno/calcamento_1.png",
+    "assets/sprites/terreno/calcamento_2.png",
+    "assets/sprites/terreno/calcamento_3.png",
+    "assets/sprites/terreno/calcamento_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#6f695f",
+   "detalhe": "lajes",
+   "face": "#55504a"
+  },
+  "parede_madeira": {
+   "src": [
+    "assets/sprites/terreno/parede_madeira_1.png",
+    "assets/sprites/terreno/parede_madeira_2.png",
+    "assets/sprites/terreno/parede_madeira_3.png"
+   ],
+   "forma": "parede",
+   "cor": "#5b4029",
+   "sequencia": true,
+   "orientar": true,
+   "desc": "[arte-terreno] 3 tiles em sequência (poste+mão-francesa, painel, mão-francesa+poste); gira nas paredes verticais. Lido por opcoesParede() em chaoRico.js."
+  },
+  "parede_pedra": {
+   "src": [
+    "assets/sprites/terreno/parede_pedra_1.png",
+    "assets/sprites/terreno/parede_pedra_2.png"
+   ],
+   "forma": "parede",
+   "cor": "#6d675d"
+  },
+  "muralha": {
+   "src": [
+    "assets/sprites/terreno/muralha_1.png",
+    "assets/sprites/terreno/muralha_2.png"
+   ],
+   "forma": "parede",
+   "cor": "#5e5850"
+  },
+  "porta_fechada": {
+   "src": [
+    "assets/sprites/terreno/porta_fechada_1.png"
+   ],
+   "forma": "porta",
+   "cor": "#6a4423"
+  },
+  "porta_aberta": {
+   "src": [
+    "assets/sprites/terreno/porta_aberta_1.png"
+   ],
+   "forma": "porta_aberta",
+   "cor": "#6a4423"
+  },
+  "cerca": {
+   "src": [
+    "assets/sprites/terreno/cerca_1.png",
+    "assets/sprites/terreno/cerca_2.png",
+    "assets/sprites/terreno/cerca_3.png"
+   ],
+   "forma": "cerca",
+   "cor": "#6b5134"
+  },
+  "tapete": {
+   "src": [
+    "assets/sprites/terreno/tapete_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#5a3550"
+  },
+  "arvore": {
+   "src": [
+    "assets/sprites/terreno/arvore_1.png",
+    "assets/sprites/terreno/arvore_2.png",
+    "assets/sprites/terreno/arvore_3.png",
+    "assets/sprites/terreno/arvore_4.png",
+    "assets/sprites/terreno/arvore_5.png",
+    "assets/sprites/terreno/arvore_6.png"
+   ],
+   "forma": "arvore",
+   "cor": "#2f4a22",
+   "escala": 2.2,
+   "ancora": [
+    18,
+    42
+   ]
+  },
+  "pinheiro": {
+   "src": [
+    "assets/sprites/terreno/pinheiro_1.png",
+    "assets/sprites/terreno/pinheiro_2.png",
+    "assets/sprites/terreno/pinheiro_3.png"
+   ],
+   "forma": "arvore",
+   "cor": "#24402a",
+   "escala": 1.9,
+   "ancora": [
+    13,
+    37
+   ]
+  },
+  "arvore_morta": {
+   "src": [
+    "assets/sprites/terreno/arvore_morta_1.png",
+    "assets/sprites/terreno/arvore_morta_2.png",
+    "assets/sprites/terreno/arvore_morta_3.png"
+   ],
+   "forma": "arvore_morta",
+   "cor": "#3d3628",
+   "escala": 1.2
+  },
+  "arbusto": {
+   "src": [
+    "assets/sprites/terreno/arbusto_1.png",
+    "assets/sprites/terreno/arbusto_2.png",
+    "assets/sprites/terreno/arbusto_3.png"
+   ],
+   "forma": "bolha",
+   "cor": "#3e5c2a",
+   "escala": 0.9
+  },
+  "rocha": {
+   "src": [
+    "assets/sprites/terreno/rocha_1.png",
+    "assets/sprites/terreno/rocha_2.png",
+    "assets/sprites/terreno/rocha_3.png"
+   ],
+   "forma": "bolha",
+   "cor": "#77736b",
+   "escala": 0.9
+  },
+  "altar": {
+   "src": [
+    "assets/sprites/terreno/altar_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#a89f8c",
+   "ancora": [
+    8,
+    20
+   ]
+  },
+  "banco": {
+   "src": [
+    "assets/sprites/terreno/banco_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#5a3f27",
+   "ancora": [
+    8,
+    13
+   ]
+  },
+  "poco": {
+   "src": [
+    "assets/sprites/terreno/poco_1.png"
+   ],
+   "forma": "poco",
+   "cor": "#6d675d"
+  },
+  "tumulo": {
+   "src": [
+    "assets/sprites/terreno/tumulo_1.png",
+    "assets/sprites/terreno/tumulo_2.png",
+    "assets/sprites/terreno/tumulo_3.png"
+   ],
+   "forma": "caixa",
+   "cor": "#6b6a66",
+   "ancora": [
+    6,
+    16
+   ]
+  },
+  "feno": {
+   "src": [
+    "assets/sprites/terreno/feno_1.png",
+    "assets/sprites/terreno/feno_2.png"
+   ],
+   "forma": "bolha",
+   "cor": "#b49a52",
+   "escala": 0.9
+  },
+  "vela": {
+   "src": [
+    "assets/sprites/terreno/vela_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#e0c070",
+   "escala": 0.3
+  },
+  "pilar": {
+   "src": [
+    "assets/sprites/terreno/pilar_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#999088"
+  },
+  "estante": {
+   "src": [
+    "assets/sprites/terreno/estante_1.png",
+    "assets/sprites/terreno/estante_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#5a3f27"
+  },
+  "estatua": {
+   "src": [
+    "assets/sprites/terreno/estatua_1.png",
+    "assets/sprites/terreno/estatua_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#999088"
+  },
+  "fonte": {
+   "src": [
+    "assets/sprites/terreno/fonte_1.png"
+   ],
+   "forma": "poco",
+   "cor": "#6d675d",
+   "escala": 2,
+   "ancora": [
+    16,
+    43
+   ]
+  },
+  "cama": {
+   "src": [
+    "assets/sprites/terreno/cama_1.png",
+    "assets/sprites/terreno/cama_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#7a6a5a"
+  },
+  "mesa": {
+   "src": [
+    "assets/sprites/terreno/mesa_1.png",
+    "assets/sprites/terreno/mesa_2.png",
+    "assets/sprites/terreno/mesa_3.png",
+    "assets/sprites/terreno/mesa_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#8a4f33",
+   "detalhe": "pedrinhas",
+   "face": "#6a3622"
+  },
+  "cadeira": {
+   "src": [
+    "assets/sprites/terreno/cadeira_1.png",
+    "assets/sprites/terreno/cadeira_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#6a4a2a",
+   "escala": 0.6
+  },
+  "lareira": {
+   "src": [
+    "assets/sprites/terreno/lareira_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#555"
+  },
+  "armario": {
+   "src": [
+    "assets/sprites/terreno/armario_1.png",
+    "assets/sprites/terreno/armario_2.png",
+    "assets/sprites/terreno/armario_3.png"
+   ],
+   "forma": "caixa",
+   "cor": "#5a3f27"
+  },
+  "bau": {
+   "src": [
+    "assets/sprites/terreno/bau_1.png",
+    "assets/sprites/terreno/bau_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#7a5a2a",
+   "escala": 0.7
+  },
+  "barril": {
+   "src": [
+    "assets/sprites/terreno/barril_1.png",
+    "assets/sprites/terreno/barril_2.png"
+   ],
+   "forma": "bolha",
+   "cor": "#6a4a2a",
+   "escala": 0.7
+  },
+  "caixote": {
+   "src": [
+    "assets/sprites/terreno/caixote_1.png",
+    "assets/sprites/terreno/caixote_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#8a6a3a",
+   "escala": 0.8
+  },
+  "prateleira": {
+   "src": [
+    "assets/sprites/terreno/prateleira_1.png",
+    "assets/sprites/terreno/prateleira_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#5a3f27"
+  },
+  "bigorna": {
+   "src": [
+    "assets/sprites/terreno/bigorna_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#444"
+  },
+  "suporte_armas": {
+   "src": [
+    "assets/sprites/terreno/suporte_armas_1.png",
+    "assets/sprites/terreno/suporte_armas_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#5a3f27"
+  },
+  "bandeira": {
+   "src": [
+    "assets/sprites/terreno/bandeira_1.png",
+    "assets/sprites/terreno/bandeira_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#8a2020"
+  },
+  "barraca": {
+   "src": [
+    "assets/sprites/terreno/barraca_1.png",
+    "assets/sprites/terreno/barraca_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#a03030"
+  },
+  "lenha": {
+   "src": [
+    "assets/sprites/terreno/lenha_1.png",
+    "assets/sprites/terreno/lenha_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#6a4a2a"
+  },
+  "tronco": {
+   "src": [
+    "assets/sprites/terreno/tronco_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#6a4a2a",
+   "ancora": [
+    8,
+    8
+   ]
+  },
+  "telhado_palha": {
+   "src": "assets/sprites/terreno/telhado_palha.png",
+   "forma": "telhado",
+   "cor": "#8a7544"
+  },
+  "telhado_telha": {
+   "src": "assets/sprites/terreno/telhado_telha.png",
+   "forma": "telhado",
+   "cor": "#7a3e2c"
+  },
+  "telhado_ardosia": {
+   "src": "assets/sprites/terreno/telhado_ardosia.png",
+   "forma": "telhado",
+   "cor": "#4b4d55"
+  },
+  "telhado_igreja": {
+   "src": "assets/sprites/terreno/telhado_igreja.png",
+   "forma": "telhado",
+   "cor": "#3a3532"
+  },
+  "jogador": {
+   "src": "assets/sprites/personagens/citizen_4.png",
+   "folha": {
+    "quadro": [
+     32,
+     40
+    ],
+    "pes": [
+     16,
+     36
+    ],
+    "quadrosPorDirecao": 3
+   },
+   "forma": "pessoa",
+   "cor": "#8a6d4a",
+   "cabeca": "#d2b48c"
+  },
+  "arma_porrete": {
+   "src": "assets/sprites/armas/club.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_adaga": {
+   "src": "assets/sprites/armas/dagger.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 7,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_faca": {
+   "src": "assets/sprites/armas/knife.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 6,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_espada": {
+   "src": "assets/sprites/armas/arming_sword.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_espada_longa": {
+   "src": "assets/sprites/armas/longsword.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 16,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_falcata": {
+   "src": "assets/sprites/armas/falchion.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_maca": {
+   "src": "assets/sprites/armas/mace.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_mangual": {
+   "src": "assets/sprites/armas/flail.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_machado": {
+   "src": "assets/sprites/armas/hand_axe.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_machado_guerra": {
+   "src": "assets/sprites/armas/battleaxe.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_martelo": {
+   "src": "assets/sprites/armas/warhammer.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_lanca": {
+   "src": "assets/sprites/armas/spear.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 18,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_alabarda": {
+   "src": "assets/sprites/armas/halberd.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 22,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_foice": {
+   "src": "assets/sprites/armas/scythe.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 16,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_forcado": {
+   "src": "assets/sprites/armas/war_fork.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 18,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_arco": {
+   "src": "assets/sprites/armas/shortbow.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_arco_longo": {
+   "src": "assets/sprites/armas/longbow.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_besta": {
+   "src": "assets/sprites/armas/crossbow.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "arma_besta_pesada": {
+   "src": "assets/sprites/armas/heavy_crossbow.png",
+   "forma": "arma",
+   "cor": "#c8ccd4",
+   "comprimento": 12,
+   "arma": {
+    "quadro": [
+     48,
+     48
+    ],
+    "empunhadura": [
+     26,
+     25
+    ],
+    "angulos": [
+     0,
+     -45,
+     -90,
+     135
+    ]
+   }
+  },
+  "escudo_broquel": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_broquel.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "escudo_madeira": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_madeira.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "escudo_redondo": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_redondo.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "escudo_heraldico": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_heraldico.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "escudo_amendoado": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_amendoado.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "neve": {
+   "src": [
+    "assets/sprites/terreno/neve_1.png",
+    "assets/sprites/terreno/neve_2.png",
+    "assets/sprites/terreno/neve_3.png",
+    "assets/sprites/terreno/neve_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#dfe5ea",
+   "detalhe": "pedrinhas",
+   "face": "#8e98a2"
+  },
+  "gelo": {
+   "src": [
+    "assets/sprites/terreno/gelo_1.png",
+    "assets/sprites/terreno/gelo_2.png",
+    "assets/sprites/terreno/gelo_3.png",
+    "assets/sprites/terreno/gelo_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#a8c8dc",
+   "detalhe": "ondas",
+   "face": "#7f97a8"
+  },
+  "rocha_chao": {
+   "src": [
+    "assets/sprites/terreno/rocha_chao_1.png",
+    "assets/sprites/terreno/rocha_chao_2.png",
+    "assets/sprites/terreno/rocha_chao_3.png",
+    "assets/sprites/terreno/rocha_chao_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#6e6a64",
+   "detalhe": "pedrinhas",
+   "face": "#4a4743"
+  },
+  "montanha": {
+   "src": [
+    "assets/sprites/terreno/montanha_1.png",
+    "assets/sprites/terreno/montanha_2.png",
+    "assets/sprites/terreno/montanha_3.png",
+    "assets/sprites/terreno/montanha_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#5d5a55",
+   "detalhe": "pedrinhas",
+   "face": "#3b3834"
+  },
+  "montanha_neve": {
+   "src": [
+    "assets/sprites/terreno/montanha_neve_1.png",
+    "assets/sprites/terreno/montanha_neve_2.png",
+    "assets/sprites/terreno/montanha_neve_3.png",
+    "assets/sprites/terreno/montanha_neve_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#c9d1d8",
+   "detalhe": "pedrinhas",
+   "face": "#8f979e"
+  },
+  "duna": {
+   "src": [
+    "assets/sprites/terreno/duna_1.png",
+    "assets/sprites/terreno/duna_2.png",
+    "assets/sprites/terreno/duna_3.png",
+    "assets/sprites/terreno/duna_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#d7b46a",
+   "detalhe": "pedrinhas",
+   "face": "#a07f45"
+  },
+  "mar": {
+   "src": [
+    "assets/sprites/terreno/mar_1.png",
+    "assets/sprites/terreno/mar_2.png",
+    "assets/sprites/terreno/mar_3.png",
+    "assets/sprites/terreno/mar_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#1f3d66",
+   "detalhe": "ondas",
+   "face": "#9fc4d6"
+  },
+  "praia": {
+   "src": [
+    "assets/sprites/terreno/praia_1.png",
+    "assets/sprites/terreno/praia_2.png",
+    "assets/sprites/terreno/praia_3.png",
+    "assets/sprites/terreno/praia_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#c9b27e",
+   "detalhe": "pedrinhas",
+   "face": "#8a7448"
+  },
+  "chao_desfiladeiro": {
+   "src": [
+    "assets/sprites/terreno/chao_desfiladeiro_1.png",
+    "assets/sprites/terreno/chao_desfiladeiro_2.png",
+    "assets/sprites/terreno/chao_desfiladeiro_3.png",
+    "assets/sprites/terreno/chao_desfiladeiro_4.png"
+   ],
+   "forma": "chao",
+   "cor": "#9a6a44",
+   "detalhe": "pedrinhas",
+   "face": "#6a4228"
+  },
+  "palmeira": {
+   "src": [
+    "assets/sprites/terreno/palmeira_1.png",
+    "assets/sprites/terreno/palmeira_2.png"
+   ],
+   "forma": "arvore",
+   "cor": "#3e6a2a",
+   "escala": 1.4
+  },
+  "cacto": {
+   "src": [
+    "assets/sprites/terreno/cacto_1.png",
+    "assets/sprites/terreno/cacto_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#4a7a3a",
+   "escala": 0.7
+  },
+  "oliveira": {
+   "src": [
+    "assets/sprites/terreno/oliveira_1.png",
+    "assets/sprites/terreno/oliveira_2.png"
+   ],
+   "forma": "arvore",
+   "cor": "#6b7a3a",
+   "escala": 1.3
+  },
+  "pinheiro_neve": {
+   "src": [
+    "assets/sprites/terreno/pinheiro_neve_1.png",
+    "assets/sprites/terreno/pinheiro_neve_2.png"
+   ],
+   "forma": "arvore",
+   "cor": "#2a4a3a",
+   "escala": 1.6
+  },
+  "telhado_adobe": {
+   "src": "assets/sprites/terreno/telhado_adobe.png",
+   "forma": "telhado",
+   "cor": "#d0bc94"
+  },
+  "ic_apple": {
+   "src": "assets/sprites/icones/apple.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_bread": {
+   "src": "assets/sprites/icones/bread.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_flatbread": {
+   "src": "assets/sprites/icones/flatbread.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_cheese": {
+   "src": "assets/sprites/icones/cheese.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_dried_meat": {
+   "src": "assets/sprites/icones/dried_meat.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_roasted_meat": {
+   "src": "assets/sprites/icones/roasted_meat.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_cooked_fish": {
+   "src": "assets/sprites/icones/cooked_fish.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_berries": {
+   "src": "assets/sprites/icones/berries.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_beans": {
+   "src": "assets/sprites/icones/beans.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_dates": {
+   "src": "assets/sprites/icones/dates.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_figs": {
+   "src": "assets/sprites/icones/figs.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_water_flask": {
+   "src": "assets/sprites/icones/water_flask.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_dirty_water": {
+   "src": "assets/sprites/icones/dirty_water.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_empty_bottle": {
+   "src": "assets/sprites/icones/empty_bottle.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_wine": {
+   "src": "assets/sprites/icones/wine.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_ale": {
+   "src": "assets/sprites/icones/ale.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_bandage": {
+   "src": "assets/sprites/icones/bandage.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_greater_bandage": {
+   "src": "assets/sprites/icones/greater_bandage.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_firstaid": {
+   "src": "assets/sprites/icones/firstaid.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_myrrh": {
+   "src": "assets/sprites/icones/myrrh.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_candle": {
+   "src": "assets/sprites/icones/candle.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_lantern": {
+   "src": "assets/sprites/icones/lantern.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_logs": {
+   "src": "assets/sprites/icones/logs.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_planks": {
+   "src": "assets/sprites/icones/planks.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_stone": {
+   "src": "assets/sprites/icones/stone.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_nails": {
+   "src": "assets/sprites/icones/nails.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_cloth": {
+   "src": "assets/sprites/icones/cloth.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_leather_hide": {
+   "src": "assets/sprites/icones/leather_hide.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_scrap": {
+   "src": "assets/sprites/icones/scrap.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_arrows": {
+   "src": "assets/sprites/icones/arrows.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_bolts": {
+   "src": "assets/sprites/icones/bolts.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_gold_coin": {
+   "src": "assets/sprites/icones/gold_coin.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_pilgrim_cross": {
+   "src": "assets/sprites/icones/pilgrim_cross.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_bottle": {
+   "src": "assets/sprites/icones/bottle.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_incense": {
+   "src": "assets/sprites/icones/incense.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_relicary": {
+   "src": "assets/sprites/icones/relicary.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_club": {
+   "src": "assets/sprites/icones/club.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_dagger": {
+   "src": "assets/sprites/icones/dagger.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_knife": {
+   "src": "assets/sprites/icones/knife.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_arming_sword": {
+   "src": "assets/sprites/icones/arming_sword.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_longsword": {
+   "src": "assets/sprites/icones/longsword.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_falchion": {
+   "src": "assets/sprites/icones/falchion.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_mace": {
+   "src": "assets/sprites/icones/mace.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_flail": {
+   "src": "assets/sprites/icones/flail.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_hand_axe": {
+   "src": "assets/sprites/icones/hand_axe.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_battleaxe": {
+   "src": "assets/sprites/icones/battleaxe.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_warhammer": {
+   "src": "assets/sprites/icones/warhammer.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_spear": {
+   "src": "assets/sprites/icones/spear.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_halberd": {
+   "src": "assets/sprites/icones/halberd.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_scythe": {
+   "src": "assets/sprites/icones/scythe.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_war_fork": {
+   "src": "assets/sprites/icones/war_fork.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_shortbow": {
+   "src": "assets/sprites/icones/shortbow.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_longbow": {
+   "src": "assets/sprites/icones/longbow.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_crossbow": {
+   "src": "assets/sprites/icones/crossbow.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_heavy_crossbow": {
+   "src": "assets/sprites/icones/heavy_crossbow.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_buckler": {
+   "src": "assets/sprites/icones/buckler.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_wooden_shield": {
+   "src": "assets/sprites/icones/wooden_shield.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_round_shield": {
+   "src": "assets/sprites/icones/round_shield.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_heater_shield": {
+   "src": "assets/sprites/icones/heater_shield.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_kite_shield": {
+   "src": "assets/sprites/icones/kite_shield.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_b_wall": {
+   "src": "assets/sprites/icones/b_wall.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_b_door": {
+   "src": "assets/sprites/icones/b_door.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_b_campfire": {
+   "src": "assets/sprites/icones/b_campfire.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_wooden_chest": {
+   "src": "assets/sprites/icones/wooden_chest.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_b_wall_stone": {
+   "src": "assets/sprites/icones/b_wall_stone.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_b_bedroll": {
+   "src": "assets/sprites/icones/b_bedroll.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_b_claim": {
+   "src": "assets/sprites/icones/b_claim.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "fogueira": {
+   "src": [
+    "assets/sprites/terreno/fogueira_1.png",
+    "assets/sprites/terreno/fogueira_2.png"
+   ],
+   "forma": "bolha",
+   "cor": "#c0602a",
+   "escala": 0.6
+  },
+  "toco": {
+   "src": [
+    "assets/sprites/terreno/toco_1.png",
+    "assets/sprites/terreno/toco_2.png"
+   ],
+   "forma": "bolha",
+   "cor": "#5a3e22",
+   "escala": 0.45
+  },
+  "saco_dormir": {
+   "src": [
+    "assets/sprites/terreno/saco_dormir_1.png"
+   ],
+   "forma": "caixa",
+   "cor": "#5a4a6a"
+  },
+  "entulho": {
+   "src": [
+    "assets/sprites/terreno/entulho_1.png",
+    "assets/sprites/terreno/entulho_2.png",
+    "assets/sprites/terreno/entulho_3.png"
+   ],
+   "forma": "bolha",
+   "cor": "#6a5a4a",
+   "escala": 0.8
+  },
+  "ic_water": {
+   "src": "assets/sprites/icones/water.png",
+   "forma": "caixa",
+   "cor": "#5a7aa0",
+   "escala": 0.6
+  },
+  "ic_meat_raw": {
+   "src": "assets/sprites/icones/meat_raw.png",
+   "forma": "caixa",
+   "cor": "#8a5a4a",
+   "escala": 0.6
+  },
+  "ic_fish_raw": {
+   "src": "assets/sprites/icones/fish_raw.png",
+   "forma": "caixa",
+   "cor": "#8a5a4a",
+   "escala": 0.6
+  },
+  "ic_fish_cooked": {
+   "src": "assets/sprites/icones/fish_cooked.png",
+   "forma": "caixa",
+   "cor": "#8a5a4a",
+   "escala": 0.6
+  },
+  "arbusto_frutos": {
+   "src": [
+    "assets/sprites/terreno/arbusto_frutos_1.png",
+    "assets/sprites/terreno/arbusto_frutos_2.png"
+   ],
+   "forma": "bolha",
+   "cor": "#6a3a4a",
+   "escala": 0.9
+  },
+  "ui_abertura": {
+   "src": null,
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "Logotipo do estúdio In Hoc Signo Ludimus (abertura)."
+  },
+  "ui_logo": {
+   "src": null,
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "Logotipo do jogo na tela título."
+  },
+  "ui_fundo_titulo": {
+   "src": "assets/ui/capa/fundo_titulo.jpg",
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "Fundo da tela título."
+  },
+  "ui_moldura": {
+   "src": null,
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "Moldura dos painéis (9-slice)."
+  },
+  "ui_historia_1": {
+   "src": "assets/ui/historia/historia_1.jpg",
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "História de abertura, quadro 1 (antes da seleção de personagem)."
+  },
+  "ui_historia_2": {
+   "src": "assets/ui/historia/historia_2.jpg",
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "História de abertura, quadro 2 (antes da seleção de personagem)."
+  },
+  "ui_historia_3": {
+   "src": "assets/ui/historia/historia_3.jpg",
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "História de abertura, quadro 3 (antes da seleção de personagem)."
+  },
+  "ui_historia_4": {
+   "src": "assets/ui/historia/historia_4.jpg",
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "História de abertura, quadro 4 (antes da seleção de personagem)."
+  },
+  "ui_historia_5": {
+   "src": "assets/ui/historia/historia_5.jpg",
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "História de abertura, quadro 5 (antes da seleção de personagem)."
+  },
+  "ui_historia_6": {
+   "src": "assets/ui/historia/historia_6.jpg",
+   "forma": "caixa",
+   "cor": "#000000",
+   "desc": "História de abertura, quadro 6 (antes da seleção de personagem)."
+  },
+  "ic_forcado": {
+   "src": "assets/sprites/icones_extra/forcado.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "mesa_movel": {
+   "src": [
+    "assets/sprites/terreno/mesa_movel_1.png",
+    "assets/sprites/terreno/mesa_movel_2.png"
+   ],
+   "forma": "caixa",
+   "cor": "#6b4a2e",
+   "desc": "[arte-terreno] Mesa (móvel). Antes o objeto MESA usava a chave \"mesa\", que é o chão do bioma MESA; tiles.js agora aponta para esta."
+  },
+  "chao_rico": {
+   "forma": "config",
+   "tinta": 0.07,
+   "escalaTinta": 7,
+   "corClara": "206,200,150",
+   "corEscura": "10,16,8",
+   "semTinta": [
+    "piso_madeira",
+    "piso_pedra",
+    "ponte",
+    "tapete",
+    "calcamento"
+   ],
+   "pantano": {
+    "bioma": "pantano",
+    "cor": "58,66,30",
+    "alfa": 0.42
+   },
+   "desc": "[arte-terreno] Ajustes de src/render/chaoRico.js: tom por região (0 desliga), tamanho das regiões em tiles, chãos sem tom e cor da água do pântano."
+  },
+  "borda_grama_escura": {
+   "src": [
+    "assets/sprites/terreno/borda_grama_escura_n1.png",
+    "assets/sprites/terreno/borda_grama_escura_n2.png",
+    "assets/sprites/terreno/borda_grama_escura_n3.png",
+    "assets/sprites/terreno/borda_grama_escura_l1.png",
+    "assets/sprites/terreno/borda_grama_escura_l2.png",
+    "assets/sprites/terreno/borda_grama_escura_l3.png",
+    "assets/sprites/terreno/borda_grama_escura_s1.png",
+    "assets/sprites/terreno/borda_grama_escura_s2.png",
+    "assets/sprites/terreno/borda_grama_escura_s3.png",
+    "assets/sprites/terreno/borda_grama_escura_o1.png",
+    "assets/sprites/terreno/borda_grama_escura_o2.png",
+    "assets/sprites/terreno/borda_grama_escura_o3.png"
+   ],
+   "porLado": 3,
+   "forma": "config",
+   "sobre": [
+    "grama",
+    "terra",
+    "estrada",
+    "lama",
+    "campo_arado",
+    "areia"
+   ],
+   "prioridade": 3,
+   "desc": "[arte-terreno] Franja de grama_escura sobre os chãos de \"sobre\". 3 imagens por lado, na ordem N, L, S, O, já com a luz de cima à esquerda."
+  },
+  "canto_grama_escura": {
+   "src": [
+    "assets/sprites/terreno/canto_grama_escura_n1.png",
+    "assets/sprites/terreno/canto_grama_escura_l1.png",
+    "assets/sprites/terreno/canto_grama_escura_s1.png",
+    "assets/sprites/terreno/canto_grama_escura_o1.png"
+   ],
+   "porLado": 1,
+   "forma": "config",
+   "desc": "[arte-terreno] Cantos (só diagonal) NO, NE, SE, SO."
+  },
+  "borda_grama": {
+   "src": [
+    "assets/sprites/terreno/borda_grama_n1.png",
+    "assets/sprites/terreno/borda_grama_n2.png",
+    "assets/sprites/terreno/borda_grama_n3.png",
+    "assets/sprites/terreno/borda_grama_l1.png",
+    "assets/sprites/terreno/borda_grama_l2.png",
+    "assets/sprites/terreno/borda_grama_l3.png",
+    "assets/sprites/terreno/borda_grama_s1.png",
+    "assets/sprites/terreno/borda_grama_s2.png",
+    "assets/sprites/terreno/borda_grama_s3.png",
+    "assets/sprites/terreno/borda_grama_o1.png",
+    "assets/sprites/terreno/borda_grama_o2.png",
+    "assets/sprites/terreno/borda_grama_o3.png"
+   ],
+   "porLado": 3,
+   "forma": "config",
+   "sobre": [
+    "terra",
+    "estrada",
+    "lama",
+    "campo_arado",
+    "areia",
+    "calcamento"
+   ],
+   "prioridade": 2,
+   "desc": "[arte-terreno] Franja de grama sobre os chãos de \"sobre\". 3 imagens por lado, na ordem N, L, S, O, já com a luz de cima à esquerda."
+  },
+  "canto_grama": {
+   "src": [
+    "assets/sprites/terreno/canto_grama_n1.png",
+    "assets/sprites/terreno/canto_grama_l1.png",
+    "assets/sprites/terreno/canto_grama_s1.png",
+    "assets/sprites/terreno/canto_grama_o1.png"
+   ],
+   "porLado": 1,
+   "forma": "config",
+   "desc": "[arte-terreno] Cantos (só diagonal) NO, NE, SE, SO."
+  },
+  "borda_lama": {
+   "src": [
+    "assets/sprites/terreno/borda_lama_n1.png",
+    "assets/sprites/terreno/borda_lama_n2.png",
+    "assets/sprites/terreno/borda_lama_n3.png",
+    "assets/sprites/terreno/borda_lama_l1.png",
+    "assets/sprites/terreno/borda_lama_l2.png",
+    "assets/sprites/terreno/borda_lama_l3.png",
+    "assets/sprites/terreno/borda_lama_s1.png",
+    "assets/sprites/terreno/borda_lama_s2.png",
+    "assets/sprites/terreno/borda_lama_s3.png",
+    "assets/sprites/terreno/borda_lama_o1.png",
+    "assets/sprites/terreno/borda_lama_o2.png",
+    "assets/sprites/terreno/borda_lama_o3.png"
+   ],
+   "porLado": 3,
+   "forma": "config",
+   "sobre": [
+    "terra",
+    "estrada"
+   ],
+   "prioridade": 1,
+   "desc": "[arte-terreno] Franja de lama sobre os chãos de \"sobre\". 3 imagens por lado, na ordem N, L, S, O, já com a luz de cima à esquerda."
+  },
+  "canto_lama": {
+   "src": [
+    "assets/sprites/terreno/canto_lama_n1.png",
+    "assets/sprites/terreno/canto_lama_l1.png",
+    "assets/sprites/terreno/canto_lama_s1.png",
+    "assets/sprites/terreno/canto_lama_o1.png"
+   ],
+   "porLado": 1,
+   "forma": "config",
+   "desc": "[arte-terreno] Cantos (só diagonal) NO, NE, SE, SO."
+  },
+  "borda_terra": {
+   "src": [
+    "assets/sprites/terreno/borda_terra_n1.png",
+    "assets/sprites/terreno/borda_terra_n2.png",
+    "assets/sprites/terreno/borda_terra_n3.png",
+    "assets/sprites/terreno/borda_terra_l1.png",
+    "assets/sprites/terreno/borda_terra_l2.png",
+    "assets/sprites/terreno/borda_terra_l3.png",
+    "assets/sprites/terreno/borda_terra_s1.png",
+    "assets/sprites/terreno/borda_terra_s2.png",
+    "assets/sprites/terreno/borda_terra_s3.png",
+    "assets/sprites/terreno/borda_terra_o1.png",
+    "assets/sprites/terreno/borda_terra_o2.png",
+    "assets/sprites/terreno/borda_terra_o3.png"
+   ],
+   "porLado": 3,
+   "forma": "config",
+   "sobre": [
+    "estrada",
+    "calcamento"
+   ],
+   "prioridade": 0,
+   "desc": "[arte-terreno] Franja de terra sobre os chãos de \"sobre\". 3 imagens por lado, na ordem N, L, S, O, já com a luz de cima à esquerda."
+  },
+  "canto_terra": {
+   "src": [
+    "assets/sprites/terreno/canto_terra_n1.png",
+    "assets/sprites/terreno/canto_terra_l1.png",
+    "assets/sprites/terreno/canto_terra_s1.png",
+    "assets/sprites/terreno/canto_terra_o1.png"
+   ],
+   "porLado": 1,
+   "forma": "config",
+   "desc": "[arte-terreno] Cantos (só diagonal) NO, NE, SE, SO."
+  },
+  "borda_agua": {
+   "src": [
+    "assets/sprites/terreno/borda_agua_n1.png",
+    "assets/sprites/terreno/borda_agua_n2.png",
+    "assets/sprites/terreno/borda_agua_n3.png",
+    "assets/sprites/terreno/borda_agua_l1.png",
+    "assets/sprites/terreno/borda_agua_l2.png",
+    "assets/sprites/terreno/borda_agua_l3.png",
+    "assets/sprites/terreno/borda_agua_s1.png",
+    "assets/sprites/terreno/borda_agua_s2.png",
+    "assets/sprites/terreno/borda_agua_s3.png",
+    "assets/sprites/terreno/borda_agua_o1.png",
+    "assets/sprites/terreno/borda_agua_o2.png",
+    "assets/sprites/terreno/borda_agua_o3.png"
+   ],
+   "porLado": 3,
+   "forma": "config",
+   "sobre": [
+    "agua_funda"
+   ],
+   "prioridade": 0,
+   "desc": "[arte-terreno] Franja de agua sobre os chãos de \"sobre\". 3 imagens por lado, na ordem N, L, S, O, já com a luz de cima à esquerda."
+  },
+  "canto_agua": {
+   "src": [
+    "assets/sprites/terreno/canto_agua_n1.png",
+    "assets/sprites/terreno/canto_agua_l1.png",
+    "assets/sprites/terreno/canto_agua_s1.png",
+    "assets/sprites/terreno/canto_agua_o1.png"
+   ],
+   "porLado": 1,
+   "forma": "config",
+   "desc": "[arte-terreno] Cantos (só diagonal) NO, NE, SE, SO."
+  },
+  "enfeites_grama": {
+   "src": [
+    "assets/sprites/terreno/enf_flores_brancas.png",
+    "assets/sprites/terreno/enf_flores_amarelas.png",
+    "assets/sprites/terreno/enf_flores_roxas.png",
+    "assets/sprites/terreno/enf_pedrinhas.png",
+    "assets/sprites/terreno/enf_tufo_alto.png",
+    "assets/sprites/terreno/enf_folhas.png",
+    "assets/sprites/terreno/enf_cogumelos.png"
+   ],
+   "pesos": [
+    3,
+    2,
+    2,
+    1,
+    5,
+    2,
+    1
+   ],
+   "chance": 0.11,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão grama (chance por tile; pesos por imagem)."
+  },
+  "enfeites_grama_escura": {
+   "src": [
+    "assets/sprites/terreno/enf_folhas.png",
+    "assets/sprites/terreno/enf_galhos.png",
+    "assets/sprites/terreno/enf_cogumelos.png",
+    "assets/sprites/terreno/enf_tufo_alto.png",
+    "assets/sprites/terreno/enf_pedrinhas.png",
+    "assets/sprites/terreno/enf_samambaia_1.png"
+   ],
+   "pesos": [
+    4,
+    3,
+    2,
+    3,
+    1,
+    4
+   ],
+   "chance": 0.17,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão grama_escura (chance por tile; pesos por imagem)."
+  },
+  "enfeites_terra": {
+   "src": [
+    "assets/sprites/terreno/enf_pedrinhas.png",
+    "assets/sprites/terreno/enf_rachadura_terra.png",
+    "assets/sprites/terreno/enf_poca.png",
+    "assets/sprites/terreno/enf_palha.png",
+    "assets/sprites/terreno/enf_sangue_seco.png",
+    "assets/sprites/terreno/enf_cruz_caida.png"
+   ],
+   "pesos": [
+    5,
+    3,
+    2,
+    2,
+    0.35,
+    0.3
+   ],
+   "chance": 0.13,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão terra (chance por tile; pesos por imagem)."
+  },
+  "enfeites_estrada": {
+   "src": [
+    "assets/sprites/terreno/enf_pedrinhas.png",
+    "assets/sprites/terreno/enf_sulco.png",
+    "assets/sprites/terreno/enf_poca.png",
+    "assets/sprites/terreno/enf_sangue_seco.png",
+    "assets/sprites/terreno/enf_palha.png"
+   ],
+   "pesos": [
+    5,
+    3,
+    2,
+    0.3,
+    1
+   ],
+   "chance": 0.12,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão estrada (chance por tile; pesos por imagem)."
+  },
+  "enfeites_lama": {
+   "src": [
+    "assets/sprites/terreno/enf_poca.png",
+    "assets/sprites/terreno/enf_pedrinhas.png",
+    "assets/sprites/terreno/enf_galhos.png",
+    "assets/sprites/terreno/enf_juncos_1.png",
+    "assets/sprites/terreno/enf_juncos_2.png"
+   ],
+   "pesos": [
+    3,
+    1,
+    1,
+    4,
+    4
+   ],
+   "chance": 0.24,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão lama (chance por tile; pesos por imagem)."
+  },
+  "enfeites_piso_madeira": {
+   "src": [
+    "assets/sprites/terreno/enf_palha.png",
+    "assets/sprites/terreno/enf_mancha_madeira.png",
+    "assets/sprites/terreno/enf_sangue_seco.png",
+    "assets/sprites/terreno/enf_cera.png"
+   ],
+   "pesos": [
+    4,
+    3,
+    0.4,
+    1
+   ],
+   "chance": 0.12,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão piso_madeira (chance por tile; pesos por imagem)."
+  },
+  "enfeites_piso_pedra": {
+   "src": [
+    "assets/sprites/terreno/enf_rachadura_pedra.png",
+    "assets/sprites/terreno/enf_musgo.png",
+    "assets/sprites/terreno/enf_cera.png",
+    "assets/sprites/terreno/enf_sangue_seco.png"
+   ],
+   "pesos": [
+    3,
+    2,
+    3,
+    0.3
+   ],
+   "chance": 0.14,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão piso_pedra (chance por tile; pesos por imagem)."
+  },
+  "enfeites_calcamento": {
+   "src": [
+    "assets/sprites/terreno/enf_musgo.png",
+    "assets/sprites/terreno/enf_rachadura_pedra.png",
+    "assets/sprites/terreno/enf_sangue_seco.png"
+   ],
+   "pesos": [
+    3,
+    2,
+    0.3
+   ],
+   "chance": 0.1,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão calcamento (chance por tile; pesos por imagem)."
+  },
+  "enfeites_areia": {
+   "src": [
+    "assets/sprites/terreno/enf_pedrinhas.png",
+    "assets/sprites/terreno/enf_galhos.png",
+    "assets/sprites/terreno/enf_juncos_1.png"
+   ],
+   "pesos": [
+    3,
+    1,
+    1
+   ],
+   "chance": 0.1,
+   "forma": "config",
+   "desc": "[arte-terreno] Decalques no chão areia (chance por tile; pesos por imagem)."
+  },
+  "agua_viva": {
+   "src": [
+    "assets/sprites/terreno/agua_viva_1.png",
+    "assets/sprites/terreno/agua_viva_2.png",
+    "assets/sprites/terreno/agua_viva_3.png",
+    "assets/sprites/terreno/agua_viva_4.png",
+    "assets/sprites/terreno/agua_viva_5.png",
+    "assets/sprites/terreno/agua_viva_6.png"
+   ],
+   "forma": "config",
+   "desc": "[arte-terreno] Quadros do brilho/ondinha animado na água (src/render/aguaViva.js)."
+  },
+  "agua_espuma": {
+   "src": [
+    "assets/sprites/terreno/agua_espuma_1.png",
+    "assets/sprites/terreno/agua_espuma_2.png",
+    "assets/sprites/terreno/agua_espuma_3.png",
+    "assets/sprites/terreno/agua_espuma_4.png"
+   ],
+   "forma": "config",
+   "desc": "[arte-terreno] Quadros da espuma da margem (franja no lado de cima; o motor gira)."
+  },
+  "pantano_bolha": {
+   "src": [
+    "assets/sprites/terreno/pantano_bolha_1.png",
+    "assets/sprites/terreno/pantano_bolha_2.png",
+    "assets/sprites/terreno/pantano_bolha_3.png",
+    "assets/sprites/terreno/pantano_bolha_4.png",
+    "assets/sprites/terreno/pantano_bolha_5.png"
+   ],
+   "forma": "config",
+   "desc": "[arte-terreno] Quadros das bolhas na água do pântano."
+  },
+  "agua_viva_cfg": {
+   "forma": "config",
+   "fps": 6,
+   "densidade": 0.18,
+   "pantano": "pantano",
+   "desc": "[arte-terreno] Ritmo e quantidade da água animada."
+  },
+  "ic_leather_hood": {
+   "src": "assets/sprites/icones/leather_hood.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_nasal_helm": {
+   "src": "assets/sprites/icones/nasal_helm.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_great_helm": {
+   "src": "assets/sprites/icones/great_helm.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_leather_armor": {
+   "src": "assets/sprites/icones/leather_armor.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_chainmail": {
+   "src": "assets/sprites/icones/chainmail.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_plate": {
+   "src": "assets/sprites/icones/plate.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_leather_gloves": {
+   "src": "assets/sprites/icones/leather_gloves.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_plate_gloves": {
+   "src": "assets/sprites/icones/plate_gloves.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_leather_leggings": {
+   "src": "assets/sprites/icones/leather_leggings.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_mail_chausses": {
+   "src": "assets/sprites/icones/mail_chausses.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_leather_boots": {
+   "src": "assets/sprites/icones/leather_boots.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_plate_boots": {
+   "src": "assets/sprites/icones/plate_boots.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_fur_cloak": {
+   "src": "assets/sprites/icones/fur_cloak.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_leather_belt": {
+   "src": "assets/sprites/icones/leather_belt.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_horned_helm": {
+   "src": "assets/sprites/personagens_v2/icones/elmo_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_iron_gauntlets": {
+   "src": "assets/sprites/personagens_v2/icones/manoplas_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_sp_eighth_seal": {
+   "src": "assets/sprites/icones/sp_eighth_seal.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "ic_signet_ring": {
+   "src": "assets/sprites/icones/signet_ring.png",
+   "forma": "caixa",
+   "cor": "#8a7a5a",
+   "escala": 0.6
+  },
+  "estacas": {
+   "src": "assets/sprites/extra/estacas.png",
+   "forma": "caixa",
+   "cor": "#6e4e2e"
+  },
+  "ic_estacas": {
+   "src": "assets/sprites/extra/ic_estacas.png",
+   "forma": "caixa",
+   "cor": "#6e4e2e",
+   "escala": 0.6
+  },
+  "ic_b_anvil": {
+   "src": "assets/sprites/icones/b_anvil.png",
+   "forma": "caixa",
+   "cor": "#555",
+   "escala": 0.6
+  },
+  "ic_elmo_valdemonte": {
+   "src": "assets/sprites/personagens_v2/icones/elmo_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#3d4148",
+   "escala": 0.6
+  },
+  "ic_peitoral_valdemonte": {
+   "src": "assets/sprites/personagens_v2/icones/peitoral_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#3d4148",
+   "escala": 0.6
+  },
+  "ic_manoplas_valdemonte": {
+   "src": "assets/sprites/personagens_v2/icones/manoplas_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#3d4148",
+   "escala": 0.6
+  },
+  "ic_grevas_valdemonte": {
+   "src": "assets/sprites/personagens_v2/icones/grevas_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#3d4148",
+   "escala": 0.6
+  },
+  "ic_lend_faca_parteira": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_faca_parteira.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_adaga_vespera": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_adaga_vespera.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_espada_alvorada": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_espada_alvorada.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_espada_longa_vigilia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_espada_longa_vigilia.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_falcata_mare": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_falcata_mare.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_porrete_ermitao": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_porrete_ermitao.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_maca_sineira": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_maca_sineira.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_mangual_debulha": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_mangual_debulha.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_machado_lenhador": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_machado_lenhador.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_machado_guerra_inverno": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_machado_guerra_inverno.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_martelo_bigorna": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_martelo_bigorna.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_lanca_marco": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_lanca_marco.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_alabarda_ponte": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_alabarda_ponte.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_foice_colheita": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_foice_colheita.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_forcado_levante": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_forcado_levante.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_arco_cotovia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_arco_cotovia.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_arco_longo_adro": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_arco_longo_adro.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_besta_relojoeiro": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_besta_relojoeiro.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_besta_pesada_cerco": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_besta_pesada_cerco.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_cometa": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_cometa.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "escudo_cometa": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_cometa.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "ic_lend_alva": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_alva.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "escudo_alva": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_alva.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "ic_lend_muralha": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_muralha.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "escudo_muralha": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_muralha.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "ic_lend_lobo_cinzento": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_lobo_cinzento.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "escudo_lobo_cinzento": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_lobo_cinzento.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "ic_lend_altar_partido": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_altar_partido.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "escudo_altar_partido": {
+   "src": "assets/sprites/personagens_v2/escudos/escudo_altar_partido.png",
+   "forma": "escudo",
+   "cor": "#6a4a2a",
+   "escala": 1
+  },
+  "ic_lend_elmo_sentinela": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_elmo_sentinela.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_capuz_cinzas": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_capuz_cinzas.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_brigantina_sineiro": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_brigantina_sineiro.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_gibao_romeiro": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_gibao_romeiro.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_luvas_ferrador": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_luvas_ferrador.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_manoplas_juramento": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_manoplas_juramento.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_perneiras_vau": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_perneiras_vau.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_botas_estrada_velha": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_botas_estrada_velha.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_manto_brasa": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_manto_brasa.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_capa_estandarte": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_capa_estandarte.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_cinto_relicario": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_cinto_relicario.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_bandoleira_besteiro": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_bandoleira_besteiro.png",
+   "forma": "caixa",
+   "cor": "#d9a441",
+   "escala": 0.6
+  },
+  "ic_lend_capuz_aurora": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_capuz_aurora.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_tunica_aurora": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_tunica_aurora.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_manto_aurora": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_manto_aurora.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_sandalias_aurora": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_sandalias_aurora.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_capuz_vigilia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_capuz_vigilia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_gibao_vigilia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_gibao_vigilia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_luvas_vigilia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_luvas_vigilia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_botas_vigilia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_botas_vigilia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_elmo_atalaia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_elmo_atalaia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_placas_atalaia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_placas_atalaia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_manoplas_atalaia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_manoplas_atalaia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_grevas_atalaia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_grevas_atalaia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_botas_atalaia": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_botas_atalaia.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_capuz_irmandade": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_capuz_irmandade.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_habito_irmandade": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_habito_irmandade.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_cordao_irmandade": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_cordao_irmandade.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_sandalias_irmandade": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_sandalias_irmandade.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_elmo_valdemonte": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_elmo_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_peitoral_valdemonte": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_peitoral_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_manoplas_valdemonte": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_manoplas_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  },
+  "ic_lend_grevas_valdemonte": {
+   "src": "assets/sprites/personagens_v2/lendarios/lend_grevas_valdemonte.png",
+   "forma": "caixa",
+   "cor": "#4fb3a0",
+   "escala": 0.6
+  }
+ }
+}

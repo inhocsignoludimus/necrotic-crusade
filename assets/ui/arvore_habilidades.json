@@ -1,0 +1,657 @@
+{
+ "ramos": [
+  {
+   "id": "combate",
+   "nome": "Combate",
+   "cor": "sangue",
+   "icone": "espada",
+   "nos": [
+    {
+     "id": "laminas",
+     "nome": "Lâminas",
+     "col": 0,
+     "lin": 0,
+     "req": [],
+     "icone": "espada",
+     "niveis": 3,
+     "uso": "acertos com espada, adaga ou falcata",
+     "efeito": "Golpes de lâmina voltam mais rápido e cortam mais fundo."
+    },
+    {
+     "id": "impacto",
+     "nome": "Impacto",
+     "col": 1,
+     "lin": 0,
+     "req": [],
+     "icone": "maca",
+     "niveis": 3,
+     "uso": "acertos com porrete, maça ou machado",
+     "efeito": "Armas de impacto atordoam por mais tempo e derrubam com mais frequência."
+    },
+    {
+     "id": "haste",
+     "nome": "Haste",
+     "col": 2,
+     "lin": 0,
+     "req": [],
+     "icone": "lanca",
+     "niveis": 3,
+     "uso": "acertos com lança",
+     "efeito": "A lança empurra mais longe e mantém os mortos a distância."
+    },
+    {
+     "id": "escudo_erguido",
+     "nome": "Escudo Erguido",
+     "col": 0,
+     "lin": 2,
+     "req": [
+      "laminas"
+     ],
+     "icone": "escudo",
+     "niveis": 3,
+     "uso": "golpes bloqueados",
+     "efeito": "Bloquear gasta menos vigor; o empurrão de escudo derruba."
+    },
+    {
+     "id": "arco_besta",
+     "nome": "Arco e Besta",
+     "col": 2,
+     "lin": 2,
+     "req": [
+      "haste"
+     ],
+     "icone": "arco",
+     "niveis": 3,
+     "uso": "disparos que acertam",
+     "efeito": "Mira parada balança menos; recarga da besta mais curta."
+    },
+    {
+     "id": "golpe_cranio",
+     "nome": "Golpe no Crânio",
+     "col": 1,
+     "lin": 2,
+     "req": [
+      "laminas",
+      "impacto"
+     ],
+     "icone": "doenca",
+     "niveis": 2,
+     "uso": "necróticos abatidos na cabeça",
+     "efeito": "Golpes pela cabeça derrubam comuns de uma vez com mais frequência."
+    },
+    {
+     "id": "disparo_silencioso",
+     "nome": "Disparo Silencioso",
+     "col": 2,
+     "lin": 4,
+     "req": [
+      "arco_besta"
+     ],
+     "icone": "ruido",
+     "niveis": 2,
+     "uso": "abates sem ser notado",
+     "efeito": "Arco e besta fazem bem menos ruído."
+    },
+    {
+     "id": "maos_calejadas",
+     "nome": "Mãos Calejadas",
+     "col": 0,
+     "lin": 4,
+     "req": [
+      "escudo_erguido",
+      "golpe_cranio"
+     ],
+     "icone": "vida",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "Sequências de golpes cansam menos; a arma gasta mais devagar."
+    }
+   ]
+  },
+  {
+   "id": "sobrevivencia",
+   "nome": "Sobrevivência",
+   "cor": "verde",
+   "icone": "fazenda",
+   "nos": [
+    {
+     "id": "forragear",
+     "nome": "Forragear",
+     "col": 0,
+     "lin": 0,
+     "req": [],
+     "icone": "fazenda",
+     "niveis": 3,
+     "uso": "plantas e frutos colhidos",
+     "efeito": "Acha mais comida no mato e reconhece o que é venenoso."
+    },
+    {
+     "id": "cozinhar",
+     "nome": "Cozinhar",
+     "col": 1,
+     "lin": 0,
+     "req": [],
+     "icone": "pao",
+     "niveis": 3,
+     "uso": "refeições preparadas",
+     "efeito": "Comida cozida sacia mais e estraga mais devagar."
+    },
+    {
+     "id": "primeiros_socorros",
+     "nome": "Primeiros Socorros",
+     "col": 2,
+     "lin": 0,
+     "req": [],
+     "icone": "atadura",
+     "niveis": 3,
+     "uso": "ataduras aplicadas",
+     "efeito": "Ataduras param o sangramento mais rápido e duram mais."
+    },
+    {
+     "id": "furtividade",
+     "nome": "Furtividade",
+     "col": 0,
+     "lin": 2,
+     "req": [
+      "forragear"
+     ],
+     "icone": "furtivo",
+     "niveis": 3,
+     "uso": "tempo agachado perto de necróticos",
+     "efeito": "Andar agachado faz menos ruído; os mortos demoram a notar."
+    },
+    {
+     "id": "ferver_agua",
+     "nome": "Ferver Água",
+     "col": 1,
+     "lin": 2,
+     "req": [
+      "cozinhar"
+     ],
+     "icone": "odre",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "Água do rio fervida não adoece."
+    },
+    {
+     "id": "sutura",
+     "nome": "Sutura",
+     "col": 2,
+     "lin": 2,
+     "req": [
+      "primeiros_socorros"
+     ],
+     "icone": "vida",
+     "niveis": 2,
+     "uso": "feridas tratadas",
+     "efeito": "Costura feridas fundas com agulha e linha: a vida volta mais rápido."
+    },
+    {
+     "id": "ler_rastros",
+     "nome": "Ler Rastros",
+     "col": 0,
+     "lin": 4,
+     "req": [
+      "furtividade"
+     ],
+     "icone": "mapa",
+     "niveis": 2,
+     "uso": "rastros seguidos",
+     "efeito": "Vê pegadas recentes de necróticos e de gente no chão."
+    },
+    {
+     "id": "resistir",
+     "nome": "Resistir ao Inverno",
+     "col": 1,
+     "lin": 4,
+     "req": [
+      "ferver_agua"
+     ],
+     "icone": "frio",
+     "niveis": 2,
+     "uso": "noites ao relento",
+     "efeito": "Fome, sede e frio caem mais devagar fora de casa."
+    }
+   ]
+  },
+  {
+   "id": "oficios",
+   "nome": "Ofícios",
+   "cor": "madeira",
+   "icone": "construir",
+   "nos": [
+    {
+     "id": "carpintaria",
+     "nome": "Carpintaria",
+     "col": 0,
+     "lin": 0,
+     "req": [],
+     "icone": "construir",
+     "niveis": 3,
+     "uso": "peças de madeira feitas",
+     "efeito": "Tábuas, cabos e porretes saem melhores e com menos madeira."
+    },
+    {
+     "id": "ferraria",
+     "nome": "Ferraria",
+     "col": 2,
+     "lin": 0,
+     "req": [],
+     "icone": "machado",
+     "niveis": 3,
+     "uso": "peças forjadas",
+     "efeito": "Forja pregos, pontas e cabeças de maça na bigorna."
+    },
+    {
+     "id": "construcao",
+     "nome": "Construção de Base",
+     "col": 0,
+     "lin": 1,
+     "req": [
+      "carpintaria"
+     ],
+     "icone": "cidade",
+     "niveis": 3,
+     "uso": "peças de base erguidas",
+     "efeito": "Paredes, portas e paliçadas mais resistentes e rápidas de erguer."
+    },
+    {
+     "id": "flecheiro",
+     "nome": "Flecheiro",
+     "col": 1,
+     "lin": 2,
+     "req": [
+      "carpintaria"
+     ],
+     "icone": "arco",
+     "niveis": 2,
+     "uso": "flechas e virotes feitos",
+     "efeito": "Faz flechas e virotes; recupera mais flechas do chão."
+    },
+    {
+     "id": "afiar",
+     "nome": "Afiar e Reparar",
+     "col": 2,
+     "lin": 2,
+     "req": [
+      "ferraria"
+     ],
+     "icone": "espada",
+     "niveis": 3,
+     "uso": "armas reparadas",
+     "efeito": "Repara armas gastas; o estado volta de \"Gasta\" para \"Boa\"."
+    },
+    {
+     "id": "armadilhas",
+     "nome": "Armadilhas",
+     "col": 0,
+     "lin": 3,
+     "req": [
+      "construcao"
+     ],
+     "icone": "lanca",
+     "niveis": 2,
+     "uso": "armadilhas que pegaram algo",
+     "efeito": "Estacas e fossos com sino: seguram e denunciam os mortos."
+    },
+    {
+     "id": "fortificar",
+     "nome": "Fortificar",
+     "col": 1,
+     "lin": 4,
+     "req": [
+      "flecheiro",
+      "armadilhas"
+     ],
+     "icone": "castelo",
+     "niveis": 2,
+     "uso": "noites sem brecha na base",
+     "efeito": "Torre de vigia e portão reforçado; os mortos demoram a romper."
+    },
+    {
+     "id": "armeiro",
+     "nome": "Armeiro",
+     "col": 2,
+     "lin": 4,
+     "req": [
+      "afiar"
+     ],
+     "icone": "escudo",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "Monta escudos e cotas simples com couro e ferro."
+    }
+   ]
+  },
+  {
+   "id": "fe",
+   "nome": "Fé",
+   "cor": "ouro",
+   "icone": "solo_sagrado",
+   "nos": [
+    {
+     "id": "coragem",
+     "nome": "Coragem",
+     "col": 0,
+     "lin": 0,
+     "req": [],
+     "icone": "medo",
+     "niveis": 3,
+     "uso": "necróticos enfrentados de perto",
+     "efeito": "O medo sobe mais devagar quando cercado; a mira treme menos."
+    },
+    {
+     "id": "esperanca",
+     "nome": "Esperança",
+     "col": 1,
+     "lin": 0,
+     "req": [],
+     "icone": "vela",
+     "niveis": 3,
+     "uso": "noites sobrevividas",
+     "efeito": "Ao amanhecer recupera vigor; o cansaço pesa menos."
+    },
+    {
+     "id": "caridade",
+     "nome": "Caridade",
+     "col": 2,
+     "lin": 0,
+     "req": [],
+     "icone": "pao",
+     "niveis": 3,
+     "uso": "comida e ataduras dadas a outros",
+     "efeito": "Recrutas e estranhos confiam mais em você."
+    },
+    {
+     "id": "vigilia",
+     "nome": "Vigília",
+     "col": 0,
+     "lin": 2,
+     "req": [
+      "coragem"
+     ],
+     "icone": "lua",
+     "niveis": 2,
+     "uso": "horas acordado à noite",
+     "efeito": "À noite enxerga um pouco mais longe e o medo não dispara."
+    },
+    {
+     "id": "refugio",
+     "nome": "Refúgio",
+     "col": 1,
+     "lin": 2,
+     "req": [
+      "esperanca"
+     ],
+     "icone": "solo_sagrado",
+     "niveis": 2,
+     "uso": "descansos em solo sagrado",
+     "efeito": "Dormir em igreja, capela ou mosteiro cura mais e tira a doença leve."
+    },
+    {
+     "id": "esmola",
+     "nome": "Esmola",
+     "col": 2,
+     "lin": 2,
+     "req": [
+      "caridade"
+     ],
+     "icone": "gold_coin",
+     "niveis": 2,
+     "uso": "doações em mosteiros",
+     "efeito": "Monges e a cidade murada vendem mais barato."
+    },
+    {
+     "id": "jejum",
+     "nome": "Jejum",
+     "col": 2,
+     "lin": 4,
+     "req": [
+      "refugio"
+     ],
+     "icone": "fome",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "A fome cai mais devagar; ficar com fome não tira vida tão cedo."
+    },
+    {
+     "id": "firmeza",
+     "nome": "Firmeza",
+     "col": 1,
+     "lin": 5,
+     "req": [
+      "vigilia",
+      "refugio"
+     ],
+     "icone": "cidade_segura",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "Você e os recrutas por perto não entram em pânico quando cercados."
+    }
+   ]
+  },
+  {
+   "id": "lideranca",
+   "nome": "Liderança",
+   "cor": "azul",
+   "icone": "bandeira",
+   "nos": [
+    {
+     "id": "recrutar",
+     "nome": "Recrutar",
+     "col": 0,
+     "lin": 0,
+     "req": [],
+     "icone": "bandeira",
+     "niveis": 3,
+     "uso": "sobreviventes convencidos",
+     "efeito": "Mais sobreviventes aceitam seguir você; base aceita mais recrutas."
+    },
+    {
+     "id": "barganha",
+     "nome": "Barganha",
+     "col": 2,
+     "lin": 0,
+     "req": [],
+     "icone": "gold_coin",
+     "niveis": 3,
+     "uso": "trocas feitas",
+     "efeito": "Preços melhores com mercadores e na cidade murada."
+    },
+    {
+     "id": "comandar",
+     "nome": "Comandar",
+     "col": 0,
+     "lin": 1,
+     "req": [
+      "recrutar"
+     ],
+     "icone": "mapa",
+     "niveis": 2,
+     "uso": "ordens cumpridas",
+     "efeito": "Ordens novas: vigiar, seguir, coletar, voltar à base."
+    },
+    {
+     "id": "vigias",
+     "nome": "Vigias",
+     "col": 0,
+     "lin": 3,
+     "req": [
+      "comandar"
+     ],
+     "icone": "ruido",
+     "niveis": 2,
+     "uso": "ataques avisados a tempo",
+     "efeito": "Guardas notam necróticos de mais longe e tocam o sino."
+    },
+    {
+     "id": "oficio_recrutas",
+     "nome": "Dividir Tarefas",
+     "col": 1,
+     "lin": 3,
+     "req": [
+      "comandar"
+     ],
+     "icone": "construir",
+     "niveis": 2,
+     "uso": "tarefas concluídas por recrutas",
+     "efeito": "Recrutas trabalham mais rápido na base."
+    },
+    {
+     "id": "reputacao",
+     "nome": "Reputação",
+     "col": 2,
+     "lin": 2,
+     "req": [
+      "barganha"
+     ],
+     "icone": "selo",
+     "niveis": 3,
+     "uso": "favores feitos a facções",
+     "efeito": "Facções desconfiam menos e oferecem trabalhos."
+    },
+    {
+     "id": "juramento",
+     "nome": "Juramento",
+     "col": 1,
+     "lin": 4,
+     "req": [
+      "oficio_recrutas",
+      "reputacao"
+     ],
+     "icone": "reliquia",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "Recrutas juramentados não desertam com fome ou medo."
+    },
+    {
+     "id": "senhor_burgo",
+     "nome": "Senhor do Burgo",
+     "col": 1,
+     "lin": 5,
+     "req": [
+      "juramento",
+      "vigias"
+     ],
+     "icone": "castelo",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "Sua base vira um burgo: mercador visitante e recrutas melhores."
+    }
+   ]
+  },
+  {
+   "id": "exorcismo",
+   "nome": "Exorcismo",
+   "cor": "roxo",
+   "icone": "turibulo",
+   "nos": [
+    {
+     "id": "oracao",
+     "nome": "Oração",
+     "col": 1,
+     "lin": 0,
+     "req": [],
+     "icone": "rosario",
+     "niveis": 3,
+     "uso": "orações feitas em altares",
+     "efeito": "Rezar no altar leva menos tempo e tira mais cansaço; acalma o medo."
+    },
+    {
+     "id": "agua_benta",
+     "nome": "Água Benta",
+     "col": 0,
+     "lin": 1,
+     "req": [
+      "oracao"
+     ],
+     "icone": "agua_benta",
+     "niveis": 3,
+     "uso": "garrafas benzidas",
+     "efeito": "Benze água no altar. Atirada num necrótico, queima a carne podre."
+    },
+    {
+     "id": "incenso",
+     "nome": "Incenso",
+     "col": 2,
+     "lin": 1,
+     "req": [
+      "oracao"
+     ],
+     "icone": "turibulo",
+     "niveis": 3,
+     "uso": "incensos queimados",
+     "efeito": "O turíbulo aceso afasta os mortos por um tempo; dura mais e alcança mais longe."
+    },
+    {
+     "id": "bencao_arma",
+     "nome": "Bênção da Arma",
+     "col": 0,
+     "lin": 3,
+     "req": [
+      "agua_benta"
+     ],
+     "icone": "lamina_benta",
+     "niveis": 2,
+     "uso": "necróticos feridos com arma benzida",
+     "efeito": "Água benta na lâmina: a arma fere necróticos em dobro por um tempo."
+    },
+    {
+     "id": "ladainha",
+     "nome": "Ladainha",
+     "col": 1,
+     "lin": 2,
+     "req": [
+      "agua_benta",
+      "incenso"
+     ],
+     "icone": "ruido",
+     "niveis": 2,
+     "uso": "necróticos que hesitaram",
+     "efeito": "Rezar em voz alta faz os necróticos por perto hesitarem."
+    },
+    {
+     "id": "reliquias",
+     "nome": "Relíquias",
+     "col": 2,
+     "lin": 3,
+     "req": [
+      "incenso"
+     ],
+     "icone": "reliquia",
+     "niveis": 2,
+     "uso": "relicários encontrados",
+     "efeito": "Carregar um relicário protege da doença da peste e do medo."
+    },
+    {
+     "id": "consagrar",
+     "nome": "Consagrar o Chão",
+     "col": 1,
+     "lin": 4,
+     "req": [
+      "ladainha",
+      "reliquias"
+     ],
+     "icone": "solo_sagrado",
+     "niveis": 2,
+     "uso": "círculos consagrados",
+     "efeito": "Com um relicário, cria um círculo de solo sagrado por um tempo: os mortos não entram."
+    },
+    {
+     "id": "exorcista",
+     "nome": "Exorcista",
+     "col": 0,
+     "lin": 5,
+     "req": [
+      "consagrar",
+      "bencao_arma"
+     ],
+     "icone": "selo",
+     "niveis": 1,
+     "uso": "—",
+     "efeito": "O golpe final num necrótico o derruba de vez: não se levanta mais."
+    }
+   ]
+  }
+ ]
+}
