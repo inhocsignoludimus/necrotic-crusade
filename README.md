@@ -449,3 +449,9 @@ Traçadas por A* (`src/mundo/estradas.js`): reaproveitam estradas existentes, co
 ### Lugares
 
 Cada lugar fica em `mundo.lugares` com um `tipo` (`cidade`, `aldeia`, `vila`, `castelo`, `mosteiro`, `capela`, `igreja`, `torre`, `fazenda`, `oasis`), e cada tile tem uma região (`mundo.getBioma`). As próximas etapas usam isso para o saque, o solo sagrado e a zona segura.
+
+## Licença
+
+**Todos os direitos reservados** © 2026 Rodrigo Torquato Mazzoli — In Hoc Signo Ludimus.
+
+O código e os recursos deste repositório estão disponíveis para consulta e para jogar online, mas **não** podem ser copiados, modificados ou redistribuídos sem autorização por escrito. Todos os jogos do estúdio In Hoc Signo Ludimus são de propriedade exclusiva de Rodrigo Torquato Mazzoli, sem licença de código aberto. As fontes Alegreya, Cinzel, Cormorant Garamond e Unifraktur Maguntia mantêm a licença SIL Open Font License 1.1, nos arquivos `assets/fonts/OFL-*.txt`.
