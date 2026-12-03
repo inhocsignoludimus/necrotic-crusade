@@ -1,5 +1,10 @@
 # Changelog
 
+## v8.3 — Leitura (retorno da jam) — 3 dez 2026
+- Conversas: o painel abre ao lado do personagem (não mais no canto de cima), com letra maior; no celular, letra e botões ainda maiores.
+- Criação de personagem: os botões Voltar/Começar ficam sempre visíveis embaixo (fixos), letras das opções maiores.
+- Cola de comandos no canto com letra maior.
+
 ## v8.2 — Tudo no mesmo estilo + caça — 1º dez 2026
 - Celular: os botões do HUD do lado esquerdo (mochila, diário, habilidades, frascos, mãos, globo de vida) não respondiam ao toque — o toque virava o analógico de andar. Agora toque em cima do HUD é sempre botão.
 - Capuz de couro (o do Frade) agora é pardo e só cobre o alto e a volta da cabeça; o rosto aparece. Antes era verde-musgo e cobria a cabeça toda, e o frade parecia um necrótico.

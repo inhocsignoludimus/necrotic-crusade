@@ -47,16 +47,18 @@ const CSS = `
 #menus .amostras button { width: 24px; height: 24px; min-width: 0; padding: 0; margin: 0; border-radius: 4px; border: 2px solid rgba(0,0,0,0.5); }
 #menus .amostras button.sel { border-color: #e8c86a; box-shadow: 0 0 0 1px #000; }
 #menus .opcs { display: flex; gap: 4px; }
-#menus .opcs button { flex: 1; margin: 2px 0; padding: 6px 4px; font-size: 13px; }
+#menus .opcs button { flex: 1; margin: 2px 0; padding: 6px 4px; font-size: 15px; min-height: 40px; }
 #menus .opcs button.sel { background: rgba(201,162,60,0.35); border-color: #e8c86a; }
-#menus .rot { font-size: 12px; color: #9a8f78; margin-top: 6px; }
+#menus .rot { font-size: 14px; color: #a99d84; margin-top: 6px; }
+#menus .acoes { position: sticky; bottom: 0; margin: 16px calc(-1 * clamp(18px, 3vw, 34px)) calc(-1 * clamp(18px, 3vw, 34px)); box-sizing: border-box; padding: 8px clamp(18px, 3vw, 34px) 10px; background: rgba(24,20,15,0.98); border-top: 1px solid #6a5636; z-index: 2; }
+@media (max-height: 600px) { #menus .rodape { display: none; } #menus .caixa { max-height: calc(100vh - 16px); } #menus .acoes button { min-height: 40px; padding: 8px; margin: 2px 0; } #menus .previa canvas { width: 96px; height: 120px; } }
 #menus input[type=text] { font: 16px system-ui, sans-serif; width: 100%; padding: 10px 12px; min-height: 44px; color: #efe3c4;
   background: rgba(0,0,0,0.4); border: 1px solid #8a7650; box-sizing: border-box; }
-#menus label { display: block; font-size: 13px; color: #b9ab8c; margin: 12px 0 4px; }
+#menus label { display: block; font-size: 14px; color: #b9ab8c; margin: 12px 0 4px; }
 #menus .origens { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 #menus .origem { text-align: left; padding: 10px 12px; margin: 0; font-weight: 400; }
 #menus .origem b { display: block; font: 600 16px "Palatino Linotype", Georgia, serif; }
-#menus .origem small { color: #b9ab8c; font-size: 12px; }
+#menus .origem small { color: #b9ab8c; font-size: 13.5px; }
 #menus .origem.sel { background: rgba(201,162,60,0.25); border-color: #f0d070; }
 #menus .kit { font-size: 13px; color: #cfc2a2; margin-top: 8px; min-height: 40px; }
 #menus .slot { text-align: left; display: flex; gap: 12px; align-items: center; }
@@ -243,7 +245,7 @@ export class Menus {
         ]),
         el('div', {}, [el('label', { texto: 'Origem', style: 'margin-top:0' }), lista, kit, el('label', { texto: 'Espaço de salvamento' }), slots]),
       ]),
-      el('div', { class: 'linha', style: 'margin-top:16px' }, [
+      el('div', { class: 'linha acoes' }, [
         el('button', { texto: 'Voltar', on: { click: () => this.titulo() } }),
         el('button', { class: 'prim', texto: 'Começar', on: { click: () => {
           apagarSave(espaco);

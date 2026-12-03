@@ -159,8 +159,8 @@ export class Hud {
     // dicas de controle (no começo)
     if (this.tempoDicas > 0 && !jogo.toque?.ativo) {
       ctx.save(); ctx.globalAlpha = Math.min(1, this.tempoDicas / 2);
-      ctx.font = F.alegreya(T, 17, 500);
-      const w = Math.max(...DICAS_CONTROLE.map((t) => ctx.measureText(t).width)) + 12 * s, lh = 7 * s;
+      ctx.font = F.alegreya(T, 24, 500);
+      const w = Math.max(...DICAS_CONTROLE.map((t) => ctx.measureText(t).width)) + 12 * s, lh = 9.6 * s;
       const x = T.l - w - 6 * s, y = T.Y.b(282) - DICAS_CONTROLE.length * lh - 8 * s;
       nove(ctx, T, 'tooltip', x, y, w, DICAS_CONTROLE.length * lh + 8 * s, 4);
       DICAS_CONTROLE.forEach((t, i) => texto(ctx, T, t, x + 6 * s, y + 4 * s + i * lh, COR.claro, 'left', 'top'));
