@@ -16,7 +16,7 @@ const P = (nome, espaco, icone, protecao, peso, extra = {}) => ({ nome, espaco, 
 // cores: [base, sombra, brilho]
 const COURO = ['#6b4a2e', '#4a311d', '#8c6542'];
 const MALHA = ['#8d939a', '#5d636a', '#b9bec4'];
-const PLACA = ['#a9b0b8', '#6c737b', '#e2e6ea'];
+const PLACA = ['#8e959e', '#5a6068', '#c4cad0'];   // aço: claro sem parecer branco
 const VALDE = ['#3d4148', '#23262b', '#7d848d'];   // aço escurecido do set
 const PANO_ = ['#7a6a52', '#544836', '#9a8a6c'];
 const CAPUZ_ = ['#5e4a34', '#3c2e20', '#7a6446'];   // couro pardo (o verde-musgo parecia pele de necrótico)

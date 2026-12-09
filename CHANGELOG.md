@@ -1,5 +1,10 @@
 # Changelog
 
+## v8.4 — Bonecos no estilo limpo — 8 dez 2026
+- Todos os personagens (jogador, NPCs, recrutas, necróticos, chefe) num corpo base novo (src/render/corpo.js): sem contorno preto, cabeça grande, tronco quadrado, braços por fora, cores suaves e poucos detalhes, no espírito do After Light (código novo).
+- Animais de caça também sem contorno.
+- Armaduras ajustadas ao corpo novo: capuz que emoldura o rosto e cai nos ombros, cota de malha em fileiras (sem xadrez), placas em aço cinza (antes quase branco).
+
 ## v8.3 — Leitura (retorno da jam) — 3 dez 2026
 - Conversas: o painel abre ao lado do personagem (não mais no canto de cima), com letra maior; no celular, letra e botões ainda maiores.
 - Criação de personagem: os botões Voltar/Começar ficam sempre visíveis embaixo (fixos), letras das opções maiores.

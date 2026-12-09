@@ -7,158 +7,57 @@
 //   animais:    40×32 por quadro, pés em (20,28), 12 quadros
 // =====================================================================
 import { folhaPorCodigo, contornar } from './boneco.js';
+import { desenharCorpo } from './corpo.js';
 
 const ESCURO = '#1a1012', DENTE = '#d8d0b0', SANGUE = '#5a1410', SANGUE2 = '#7a1c14';
 
-// [sombra, base, luz]
+// Necróticos: o mesmo corpo limpo dos vivos (render/corpo.js), com pele de morto,
+// trapos, olhos acesos e a postura de cada tipo. [escuro, base, claro]
 const NEC = {
-  comum: {
-    pele: ['#3f4a3a', '#5f6f55', '#7f8f72'], roupa: ['#3a2e24', '#54432f', '#6b5640'], calca: ['#2e2a26', '#433c34', '#575046'],
-    olho: '#c9c08a', cabelo: '#2a2420', larg: 10, curva: 1, torto: 1,
-  },
-  noturno: {
-    pele: ['#2c3038', '#454b57', '#606878'], roupa: ['#121216', '#1e1e26', '#2e2e38'], calca: ['#121216', '#1e1e26', '#2e2e38'],
-    olho: '#ff3b22', cabelo: '#0e0e12', larg: 8, curva: 2, torto: 0, garras: true, bracoLongo: 1,
-  },
-  inchado: {
-    pele: ['#5c5a36', '#86844c', '#a8a664'], roupa: ['#3e3424', '#5a4a30', '#6e5c3e'], calca: ['#3e3424', '#5a4a30', '#6e5c3e'],
-    olho: '#e0d890', cabelo: '#3e3a22', larg: 14, curva: 1, torto: 0, barriga: true,
-  },
-  arauto: {
-    pele: ['#8a8890', '#b8b6be', '#e0dee6'], roupa: ['#18121a', '#2a1e2c', '#3e2c40'], calca: ['#18121a', '#2a1e2c', '#3e2c40'],
-    olho: '#eaf2ff', cabelo: null, larg: 10, curva: 0, torto: 0, manto: true, capuz: true, runa: '#9a1a1a', alto: 2, maosAlto: true,
-  },
-  cavaleiro: {
-    pele: ['#3f4a3a', '#5f6f55', '#7f8f72'], roupa: ['#4a1414', '#7a2020', '#9a3030'], calca: ['#4a4e54', '#70767e', '#9aa0a8'],
-    malha: ['#4a4e54', '#70767e', '#9aa0a8'], olho: '#ff4a2a', cabelo: null, larg: 10, curva: 0, torto: 0, elmo: 'nasal', cruz: '#c8b88a', espada: true,
-  },
-  montado: {
-    pele: ['#2c3038', '#454b57', '#606878'], roupa: ['#3a0e0e', '#6a1414', '#8a2020'], calca: ['#1e1e24', '#34343e', '#4e4e5a'],
-    malha: ['#1e1e24', '#34343e', '#4e4e5a'], placa: true, olho: '#ff3b22', cabelo: null, larg: 12, curva: 0, torto: 0, elmo: 'coroa',
-    capa: true, espada: true, alto: 1,
-  },
+  comum: { pele: ['#4a5a44', '#6a7a5c', '#8a9a78'], roupa: ['#3e3226', '#584834', '#6e5c44'], calca: ['#2e2a26', '#433c34'],
+    cabelo: ['#1e1a16', '#2e2620'], estilo: 'ralo', olho: '#d8d090', boca: '#2a1410', curva: 1, torta: 1, rasgo: true, bracosFrente: true },
+  noturno: { pele: ['#2e333c', '#4a5260', '#646e80'], roupa: ['#111116', '#1c1c24', '#2a2a34'], calca: ['#111116', '#1c1c24'],
+    olho: '#ff3b22', boca: '#3a0a08', curva: 2, magro: true, bracoLongo: 1, bracosFrente: true, garras: true },
+  inchado: { pele: ['#6a6838', '#8e8c50', '#aeac6a'], roupa: ['#3e3424', '#5a4a30', '#6e5c3e'], calca: ['#3e3424', '#5a4a30'],
+    cabelo: ['#3e3a22', '#4e4a2c'], estilo: 'ralo', olho: '#e8e0a0', boca: '#3a1a10', largo: true, tipoRoupa: 'camisa', curva: 1, pustulas: true },
+  arauto: { pele: ['#9a98a0', '#c0bec6', '#e4e2ea'], roupa: ['#16101a', '#261c2a', '#382a3e'], calca: ['#16101a', '#261c2a'],
+    estilo: 'capuz', cobertura: ['#16101a', '#261c2a', '#382a3e'], olho: '#eaf2ff', boca: '#3a2a3a', tipoRoupa: 'habito', runa: '#a01a1a', maosAlto: true },
+  cavaleiro: { pele: ['#4a5a44', '#6a7a5c', '#8a9a78'], roupa: ['#5a1616', '#7a2020', '#9a3030'], calca: ['#545a62', '#767c86'],
+    olho: '#ff4a2a', boca: '#2a1410', tipoRoupa: 'tunica', elmo: ['#545a62', '#767c86', '#9aa0aa'], cruz: '#d8c890', espada: true },
+  montado: { pele: ['#2e333c', '#4a5260', '#646e80'], roupa: ['#1e1e24', '#34343e', '#4e4e5a'], calca: ['#1e1e24', '#34343e'],
+    olho: '#ff3b22', boca: '#1a0a0a', tipoRoupa: 'tunica', elmo: ['#1e1e24', '#34343e', '#4e4e5a'], coroa: '#c8a040', capa: ['#4a1010', '#7a1a1a'], espada: true },
 };
 
 function necQuadro(g, t, dir, q) {
-  const P = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
-  const { pele, roupa, calca } = t;
-  const sobe = t.alto ?? 0;                          // corpo mais alto (cabeça começa mais acima)
-  const lA = q === 1 ? 1 : 0, lB = q === 2 ? 1 : 0;   // perna que arrasta/levanta
-  const hy = 17 - sobe + t.curva;                     // topo da cabeça (curvado = mais baixo)
-  const cw = t.cabeca ?? 8;
-  const tronco = t.malha ?? roupa;
-  if (dir === 0 || dir === 3) {
-    const costas = dir === 3;
-    const x0 = 20 - t.larg / 2, larg = t.larg;
-    // capa atrás (de frente só aparecem as bordas)
-    if (t.capa) P(x0 - 1, 24 - sobe, larg + 2, costas ? 13 : 11, roupa[costas ? 1 : 0]);
-    // pernas
-    if (!t.manto) {
-      const gr = t.barriga ? 4 : 3, eL = t.barriga ? 15 : 16, eR = t.barriga ? 21 : 21;
-      P(eL, 32, gr, 5 - lA, calca[1]); P(eR, 32, gr, 5 - lB, calca[1]);
-      P(eL, 32, 1, 5 - lA, calca[0]); P(eR, 32, 1, 5 - lB, calca[0]);
-      P(eL, 37 - lA, gr, 2, t.placa ? calca[0] : pele[0]); P(eR, 37 - lB, gr, 2, t.placa ? calca[0] : pele[0]);
-    } else {   // manto até o chão, com a barra puída
-      P(x0 - 1, 31, larg + 2, 7, roupa[1]);
-      for (let x = x0 - 1; x < x0 + larg + 1; x++) if ((x + q) % 3 === 0) P(x, 38, 1, 1, roupa[0]);
-      P(17, 38 - lA, 2, 1, pele[0]); P(21, 38 - lB, 2, 1, pele[0]);
-    }
-    // tronco
-    const ty = 24 - sobe;
-    if (t.barriga) {
-      P(x0, ty - 1, larg, 10, pele[1]);
-      for (let y = 27; y <= 32; y++) { const a = y < 30 ? 1 : y < 32 ? 1 : 0; P(x0 - a, y, larg + a * 2, 1, pele[1]); }
-      P(x0 + 2, 26, larg - 4, 6, pele[2]); P(x0 + 3, 31, larg - 6, 1, pele[0]);
-      P(x0, 31, larg, 2, roupa[1]); P(x0, 31, larg, 1, roupa[0]);                     // tanga
-      for (const [a, b] of [[x0 + 2, 25], [x0 + 9, 27], [x0 + 5, 29], [x0 + 11, 30]]) { P(a, b, 2, 1, '#b8c070'); P(a, b + 1, 1, 1, SANGUE); }
-    } else {
-      P(x0, ty, larg, 32 - ty, tronco[1]);
-      P(x0, ty, larg, 1, tronco[2]);
-      if (t.malha && !t.placa) for (let y = ty + 1; y < 32; y++) for (let x = x0; x < x0 + larg; x++) if ((x + y) % 2) P(x, y, 1, 1, tronco[0]);
-      if (t.placa) { P(x0, ty + 4, larg, 1, tronco[0]); P(19, ty, 2, 8, tronco[2]); }
-      if (t.malha && !costas) {   // sobreveste rasgada por cima da malha
-        P(x0 + 2, ty + 1, larg - 4, 8, roupa[1]);
-        for (let x = x0 + 2; x < x0 + larg - 2; x++) if (x % 2) P(x, ty + 9, 1, 1, roupa[0]);
-        if (t.cruz) { P(19, ty + 2, 2, 5, t.cruz); P(18, ty + 3, 4, 1, t.cruz); }
-        if (t.placa) P(x0 + 2, ty + 1, larg - 4, 1, '#b8933a');
-      }
-      if (!t.malha) {
-        P(x0, 31, larg, 1, tronco[0]);
-        for (let x = x0; x < x0 + larg; x++) if ((x * 7) % 3 === 0) P(x, 32, 1, 1, tronco[1]);   // barra rasgada
-        if (!costas) { P(x0 + 2, ty + 3, 2, 2, pele[1]); P(x0 + larg - 4, ty + 6, 2, 1, pele[1]); }   // rasgos mostram a pele
-        else { P(19, ty + 1, 2, 6, pele[1]); for (let y = ty + 1; y < ty + 7; y += 2) P(19, y, 2, 1, pele[2]); }   // espinha à mostra
-        if (t.runa && !costas) { P(19, ty + 2, 2, 6, t.runa); P(17, ty + 4, 6, 1, t.runa); }
-        if (!t.runa && !costas) P(x0 + larg - 3, ty + 2, 2, 2, SANGUE);
-      }
-    }
-    // braços
-    const bL = x0 - 2, bR = x0 + larg, bl = t.bracoLongo ?? 0;
-    if (t.maosAlto) {   // arauto: mãos erguidas no rito
-      P(bL, ty - 3, 2, 6, roupa[0]); P(bR, ty - 3, 2, 6, roupa[0]);
-      P(bL, ty - 5 + lB, 2, 2, pele[2]); P(bR, ty - 5 + lA, 2, 2, pele[2]);
-    } else {
-      const manga = t.malha ?? (t.barriga ? pele : roupa);
-      P(bL, ty + lB, 2, 5, manga[0]); P(bR, ty + lA, 2, 5, manga[0]);
-      P(bL, ty + 5 + lB, 2, 2 + bl, pele[1]); P(bR, ty + 5 + lA, 2, 2 + bl, pele[1]);
-      if (t.garras) { P(bL, ty + 7 + bl + lB, 1, 1, DENTE); P(bR + 1, ty + 7 + bl + lA, 1, 1, DENTE); }
-      if (t.espada && !costas) { P(bR + 2, ty - 3 + lA, 1, 12, '#c8ccd2'); P(bR + 1, ty + 4 + lA, 3, 1, '#6a5030'); }
-    }
-    // cabeça
-    const hx = 20 - cw / 2 + t.torto;
-    P(hx, hy, cw, 7, pele[1]); P(hx, hy + 6, cw, 1, pele[0]); P(hx + 1, hy, cw - 2, 1, pele[2]);
-    if (!costas) {
-      P(hx + 1, hy + 3, 2, 2, ESCURO); P(hx + cw - 3, hy + 3, 2, 2, ESCURO);
-      P(hx + 1, hy + 3, 1, 1, t.olho); P(hx + cw - 2, hy + 3, 1, 1, t.olho);
-      P(hx + cw / 2 - 2, hy + 5, 4, 2, ESCURO); P(hx + cw / 2 - 1, hy + 5, 1, 1, DENTE); P(hx + cw / 2, hy + 6, 1, 1, SANGUE2);
-    }
-    if (t.cabelo) for (const x of [0, 1, 3, 6]) if (x < cw) P(hx + x, hy - 1, 1, x === 1 ? 2 : 1, t.cabelo);
-    if (t.capuz) { P(hx - 1, hy - 2, cw + 2, 3, roupa[1]); P(hx - 1, hy + 1, 1, 7, roupa[1]); P(hx + cw, hy + 1, 1, 7, roupa[1]); if (costas) P(hx, hy, cw, 7, roupa[1]); }
-    if (t.elmo) {
-      const m = t.malha;
-      P(hx - 1, hy - 1, cw + 2, costas ? 8 : 3, m[1]); P(hx - 1, hy - 1, cw + 2, 1, m[2]);
-      if (!costas) { P(hx - 1, hy + 2, 1, 5, m[0]); P(hx + cw, hy + 2, 1, 5, m[0]); P(hx + cw / 2 - 1, hy + 2, 2, 3, m[0]); }
-      if (t.elmo === 'coroa') { for (let x = hx - 1; x < hx + cw + 1; x += 2) P(x, hy - 3, 1, 2, '#b8933a'); P(hx - 1, hy - 1, cw + 2, 1, '#b8933a'); if (!costas) { P(hx, hy + 3, cw, 1, ESCURO); P(hx + 1, hy + 3, 2, 1, t.olho); P(hx + cw - 3, hy + 3, 2, 1, t.olho); } }
-    }
-    return;
-  }
-
-  // ---- de lado (virado para a direita): curvado, braço esticado para a frente ----
-  const fr = q === 1 ? 1 : q === 2 ? -1 : 0;
-  const x0 = 20 - Math.round(t.larg * 0.6 / 2), larg = Math.round(t.larg * 0.6) + (t.barriga ? 3 : 0);
-  const ty = 24 - sobe;
-  if (t.capa) P(x0 - 2, ty, 3, 13, roupa[1]);
-  if (!t.manto) {
-    P(x0 + 1 + fr, 32, 3, 5, calca[0]); P(x0 + 1 - fr, 32, 3, 5, calca[1]);
-    P(x0 + 1 + fr, 37, 4, 2, t.placa ? calca[0] : pele[0]); P(x0 + 1 - fr, 37, 4, 2, t.placa ? calca[0] : pele[0]);
-  } else { P(x0 - 1, 31, larg + 2, 7, roupa[1]); P(x0 + 1 + fr, 38, 3, 1, pele[0]); }
-  if (t.barriga) { P(x0, ty - 1, larg, 10, pele[1]); P(x0 + larg, 27, 2, 5, pele[1]); P(x0 + larg - 1, 28, 2, 3, pele[2]); P(x0, 31, larg + 1, 2, roupa[1]); P(x0 + 2, 26, 2, 1, '#b8c070'); }
-  else {
-    P(x0, ty, larg, 32 - ty, tronco[1]); P(x0, ty, larg, 1, tronco[2]);
-    if (t.malha && !t.placa) for (let y = ty + 1; y < 32; y++) for (let x = x0; x < x0 + larg; x++) if ((x + y) % 2) P(x, y, 1, 1, tronco[0]);
-    if (t.malha) P(x0 + 1, ty + 1, larg - 1, 8, roupa[1]);
-    if (!t.malha) { P(x0, 31, larg, 1, tronco[0]); P(x0 + 1, ty + 4, 2, 2, pele[1]); }
-  }
-  // braço para a frente (o noturno com garras; o arauto com a mão erguida)
-  const by = ty + 2 + (q === 0 ? 0 : (q === 1 ? 1 : 0));
-  if (t.maosAlto) { P(x0 + larg - 1, ty - 3, 2, 6, roupa[0]); P(x0 + larg - 1, ty - 5, 2, 2, pele[2]); }
-  else {
-    const manga = t.malha ?? (t.barriga ? pele : roupa);
-    P(x0 + larg - 2, by, 5, 2, manga[0]); P(x0 + larg + 3, by, 2 + (t.bracoLongo ?? 0), 2, pele[1]);
-    if (t.garras) P(x0 + larg + 5, by + 1, 1, 1, DENTE);
-    if (t.espada) { P(x0 + larg + 4, by - 8, 1, 10, '#c8ccd2'); P(x0 + larg + 3, by + 1, 3, 1, '#6a5030'); }
-  }
-  // cabeça projetada para a frente
-  const hx = x0 + larg - 3 + (t.curva > 0 ? 1 : 0), hw = Math.min(cw, 7);
-  P(hx, hy, hw, 7, pele[1]); P(hx, hy + 6, hw, 1, pele[0]); P(hx + 1, hy, hw - 2, 1, pele[2]);
-  P(hx + hw - 2, hy + 3, 1, 2, ESCURO); P(hx + hw - 2, hy + 3, 1, 1, t.olho);
-  P(hx + hw - 2, hy + 5, 2, 2, ESCURO); P(hx + hw - 1, hy + 5, 1, 1, DENTE);
-  if (t.cabelo) { P(hx, hy - 1, 2, 1, t.cabelo); P(hx + 3, hy - 1, 1, 1, t.cabelo); }
-  if (t.capuz) { P(hx - 1, hy - 2, hw + 1, 3, roupa[1]); P(hx - 1, hy + 1, 3, 7, roupa[1]); }
+  const OX = 4, OY = 2, Q = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x + OX, y + OY, w, h); };
+  const lado = dir === 2, costas = dir === 3;
+  // capa atrás do corpo
+  if (t.capa) { if (lado) Q(10, 22, 4, 12, t.capa[1]); else if (costas) Q(10, 22, 12, 12, t.capa[1]); else { Q(10, 23, 1, 9, t.capa[0]); Q(21, 23, 1, 9, t.capa[0]); } }
+  desenharCorpo(g, {
+    pele: t.pele, cabelo: t.cabelo, roupa: t.roupa, calca: t.calca, bota: [t.pele[0]],
+    estilo: t.estilo, cobertura: t.cobertura, tipoRoupa: t.tipoRoupa ?? 'tunica', olho: t.olho, boca: t.boca,
+    curva: t.curva, torta: t.torta, magro: t.magro, largo: t.largo, bracoLongo: t.bracoLongo,
+    bracosFrente: t.bracosFrente, rasgos: t.rasgo ? t.pele : null,
+  }, dir, q, OX, OY);
+  const hy = 16 + (t.curva ?? 0), hx = (lado ? 13 + (t.bracosFrente ? 1 + (t.curva ?? 0) : 0) : 13 + (t.torta ?? 0));
+  // trapos: a barra da roupa puída
+  if (t.rasgo && !lado) for (let x = 11; x < 21; x += 3) Q(x, 30, 1, 1, t.calca[1]);
+  if (t.garras) { if (lado) Q(hx + 9, 26, 1, 1, '#d8d0b0'); else { Q(11, 31, 1, 1, '#d8d0b0'); Q(20, 31, 1, 1, '#d8d0b0'); } }
+  if (t.pustulas && !costas) { Q(lado ? 20 : 12, 25, 1, 1, '#c8d070'); Q(lado ? 18 : 19, 27, 1, 1, '#c8d070'); Q(lado ? 21 : 15, 28, 1, 1, '#7a3020'); }
+  if (t.runa && !costas && !lado) { Q(15, 23, 2, 5, t.runa); Q(14, 24, 4, 1, t.runa); }
+  if (t.maosAlto && !lado) { Q(9, 19, 2, 3, t.pele[1]); Q(21, 19, 2, 3, t.pele[1]); }      // mãos erguidas no rito
+  if (t.cruz && !costas && !lado) { Q(15, 23, 2, 5, t.cruz); Q(14, 24, 4, 1, t.cruz); }
   if (t.elmo) {
-    const m = t.malha;
-    P(hx - 1, hy - 1, hw + 1, 3, m[1]); P(hx - 1, hy - 1, hw + 1, 1, m[2]); P(hx - 1, hy + 2, 3, 5, m[1]);
-    if (t.elmo === 'nasal') P(hx + hw - 1, hy + 2, 1, 3, m[0]);
-    if (t.elmo === 'coroa') { for (let x = hx - 1; x < hx + hw; x += 2) P(x, hy - 3, 1, 2, '#b8933a'); P(hx + 2, hy + 3, hw - 2, 1, ESCURO); P(hx + hw - 2, hy + 3, 1, 1, t.olho); }
+    const [mE, mB, mC] = t.elmo;
+    Q(hx - 1, hy - 1, 8, 3, mB); Q(hx - 1, hy - 1, 8, 1, mC);
+    if (costas) Q(hx - 1, hy + 2, 8, 4, mB);
+    else if (lado) { Q(hx - 1, hy + 2, 3, 4, mB); Q(hx + 5, hy + 2, 1, 2, mE); }
+    else { Q(hx - 1, hy + 2, 1, 4, mE); Q(hx + 6, hy + 2, 1, 4, mE); Q(hx + 2, hy + 2, 2, 2, mE); }
+    if (t.coroa) for (let x = hx - 1; x < hx + 7; x += 2) Q(x, hy - 3, 1, 2, t.coroa);
+  }
+  if (t.espada && !costas) {
+    const sx = lado ? hx + 6 : 22, sy = lado ? 18 : 20;
+    Q(sx, sy, 1, 11, '#c8ccd2'); Q(sx - 1, sy + 9, 3, 1, '#6a5030');
   }
 }
 
@@ -231,14 +130,14 @@ function carcaca(a) {
   const corpoY = 28 - a.pata - a.alt;   // base do corpo vai para o chão
   g.fillStyle = SANGUE; g.fillRect(12, 26, 16, 3); g.fillStyle = SANGUE2; g.fillRect(15, 27, 7, 1);
   g.save(); g.translate(0, 27 + corpoY); g.scale(1, -1); g.drawImage(tmp, 0, 0); g.restore();
-  contornar(c);
+  // sem contorno, como o resto
   return c;
 }
 
 // Põe toda a arte por código no lugar da arte antiga (chaves do manifesto)
 export function gerarArteCodigo(assets) {
   const put = (k, s) => { assets.sprites[k] = { ...(assets.sprites[k] ?? {}), ...s }; };
-  for (const [tipo, t] of Object.entries(NEC)) put(`nec_${tipo}`, folhaPorCodigo(40, 44, [20, 38], (g, dir, q) => necQuadro(g, t, dir, q)));
+  for (const [tipo, t] of Object.entries(NEC)) put(`nec_${tipo}`, folhaPorCodigo(40, 44, [20, 38], (g, dir, q) => necQuadro(g, t, dir, q)));   // sem contorno, como os vivos
   for (const [id, a] of Object.entries(ANIMAIS_ARTE)) {
     put(`animal_${id}`, folhaPorCodigo(40, 32, [20, 28], (g, dir, q) => animalQuadro(g, a, dir, q)));
     put(`animal_${id}_morto`, { imagens: [carcaca(a)], ancora: [20, 28] });

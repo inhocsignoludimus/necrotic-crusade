@@ -71,7 +71,7 @@ export function quadroVestido(s, idSprite, idx, direcao, equip, visual = null) {
     if (L < 0.07) return;                        // contorno fica
     const [base, sombra, brilho] = v.cor.map(hex);
     let cor = L < 0.28 ? sombra : L > 0.62 ? brilho : base;
-    if (v.tipo === 'malha' || v.tipo === 'pernas' && v.cor[0] === '#8d939a') cor = (x + y) % 2 ? base : sombra;
+    if (v.tipo === 'malha' || v.tipo === 'pernas' && v.cor[0] === '#8d939a') cor = y === y0 ? brilho : (y % 2 === 0 && (x + (y >> 1)) % 2) ? sombra : base;   // fileiras de anéis, sem xadrez
     if (v.tipo === 'placa') {
       const borda = d[i - 1] === 0 || d[i + 7] === 0;   // alfa do vizinho da esquerda e da direita
       cor = borda ? sombra : base;
@@ -118,13 +118,26 @@ export function quadroVestido(s, idSprite, idx, direcao, equip, visual = null) {
       const i = px(x, y);
       if (d[i + 3] === 0) continue;
       if (cab.tipo === 'capuz' && y > linha(16) && direcao !== 3) {
-        const borda = direcao === 0 ? (x <= xa + 1 || x >= xb - 1) : direcao === 2 ? x <= xa + 2 : x >= xb - 2;
+        // de frente o rosto fica todo de fora; de lado, só a nuca é coberta
+        const borda = direcao === 0 ? false : direcao === 2 ? x <= xa + 1 : x >= xb - 1;
         if (!borda) continue;
       }
       if (cab.tipo === 'elmo' && y > linha(17)) continue;
       if (cab.tipo === 'elmo_fechado' && direcao !== 3 && y === linha(18)) { d[i] = 20; d[i + 1] = 20; d[i + 2] = 24; continue; }   // fenda
       pintar(x, y, cab, y0);
       }
+    }
+    // capuz: o pano passa 1 px para fora da cabeça (lados e topo) e cai nos ombros
+    if (cab.tipo === 'capuz') {
+      const [cb, cs] = cab.cor.map(hex);
+      const por = (x, y, c) => { if (x < 0 || x >= qw || y < 0 || y >= qh) return; const i = px(x, y); if (d[i + 3]) return; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; };
+      const ext = [];
+      for (let y = y0; y <= y1; y++) { let xa = 0, xb = qw - 1; while (xa < qw && !d[px(xa, y) + 3]) xa++; while (xb >= 0 && !d[px(xb, y) + 3]) xb--; ext.push([y, xa, xb]); }
+      const [, ta, tb] = ext[0];
+      for (let x = ta; x <= tb; x++) por(x, y0 - 1, cb);
+      for (const [y, xa, xb] of ext) if (xa <= xb) { por(xa - 1, y, direcao === 2 ? cb : cs); por(xb + 1, y, direcao === 1 ? cb : cs); }
+      const yo = linha(22);   // gola sobre os ombros
+      for (let x = 0; x < qw; x++) { const i = px(x, yo); if (d[i + 3]) { const c = cb; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; } }
     }
     // nasal do elmo, de frente
     if (cab.tipo === 'elmo' && direcao === 0) { const cx = Math.floor(qw / 2); for (const y of [linha(18), linha(19)]) { const i = px(cx, y); if (d[i + 3]) { const c2 = hex(cab.cor[0]); d[i] = c2[0]; d[i + 1] = c2[1]; d[i + 2] = c2[2]; } } }
