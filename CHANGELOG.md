@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.5 — Tutorial, campanha e final — 11 dez 2026
+- Tutorial opcional (9 passos: andar, correr, pegar, mochila, comer, lutar, construir, mapa), oferecido no começo de um jogo novo; "Pular tutorial" a qualquer hora. Textos próprios para teclado e para toque.
+- Campanha em 7 capítulos, com quadro de objetivo no canto (seta e distância) e marca dourada no minimapa: falar com o Capitão Ordonho → tomar uma casa e construir → sobreviver à primeira noite → 3 páginas do rito em Valmorto → derrotar o Cavaleiro do Cavalo Morto (sinete) → acender o altar do rito no coração de Valmorto → vigília de 2 minutos contra ondas de mortos.
+- Final: o rito quebrado derruba os mortos em volta e abre a tela de vitória (dias, necróticos abatidos, lendários); dá para continuar jogando.
+- Jogo novo começa ao meio-dia (antes 6h): o tutorial e a base ficam prontos perto do pôr do sol, e a primeira noite cai nos primeiros 10–15 minutos.
+- Correção: amostras de cor apareciam por baixo dos botões fixos na criação de personagem.
+
 ## v8.4 — Bonecos no estilo limpo — 8 dez 2026
 - Todos os personagens (jogador, NPCs, recrutas, necróticos, chefe) num corpo base novo (src/render/corpo.js): sem contorno preto, cabeça grande, tronco quadrado, braços por fora, cores suaves e poucos detalhes, no espírito do After Light (código novo).
 - Animais de caça também sem contorno.

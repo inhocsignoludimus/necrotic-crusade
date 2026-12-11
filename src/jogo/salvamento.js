@@ -40,6 +40,8 @@ export function salvar(jogo) {
     jogador: { x: j.x, y: j.y, arma: j.arma, escudo: j.escudo, angulo: j.angulo, conjunto: j.conjunto, reserva: j.reserva, agachado: j.agachado, equip: j.equip },
     horda: jogo.horda?.paraSalvar(),
     fauna: jogo.fauna?.paraSalvar(),
+    campanha: jogo.campanha?.paraSalvar(),
+    tutorial: jogo.tutorial?.paraSalvar(),
     construcao: jogo.construcao.paraSalvar(),
     faccao: jogo.faccao?.paraSalvar(),
     setGanho: jogo.setGanho, sineteGanho: jogo.sineteGanho, lendariosAchados: [...(jogo.lendariosAchados ?? [])],
@@ -78,6 +80,8 @@ export function aplicarSave(jogo, d) {
   if (d.jogador.equip) Object.assign(j.equip, d.jogador.equip);
   jogo.horda?.carregar(d.horda);
   if (d.fauna) jogo.fauna?.carregar(d.fauna);
+  jogo.campanha?.carregar(d.campanha);
+  jogo.tutorial?.carregar(d.tutorial ?? { feito: true });
   jogo.setGanho = d.setGanho ?? []; jogo.sineteGanho = !!d.sineteGanho;
   if (d.lendariosAchados) jogo.lendariosAchados = [...d.lendariosAchados];   // (lista, como em combate.largarLendario)
   if (d.faccao) carregarPessoas(jogo, d.faccao);

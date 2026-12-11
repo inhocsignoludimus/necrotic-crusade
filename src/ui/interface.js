@@ -225,6 +225,7 @@ export class Interface {
 
   botao(id) {
     const j = this.jogo;
+    if (id === 'pularTut') { j.tutorial?.pular(); return; }
     if (id === 'inventario') this.alternarInventario();
     else if (id === 'diario') this.alternarEsquerdo('diario');
     else if (id === 'habilidades') this.alternarEsquerdo('habilidades');

@@ -50,7 +50,8 @@ const CSS = `
 #menus .opcs button { flex: 1; margin: 2px 0; padding: 6px 4px; font-size: 15px; min-height: 40px; }
 #menus .opcs button.sel { background: rgba(201,162,60,0.35); border-color: #e8c86a; }
 #menus .rot { font-size: 14px; color: #a99d84; margin-top: 6px; }
-#menus .acoes { position: sticky; bottom: 0; margin: 16px calc(-1 * clamp(18px, 3vw, 34px)) calc(-1 * clamp(18px, 3vw, 34px)); box-sizing: border-box; padding: 8px clamp(18px, 3vw, 34px) 10px; background: rgba(24,20,15,0.98); border-top: 1px solid #6a5636; z-index: 2; }
+#menus .caixa:has(.acoes) { padding-bottom: 0; }
+#menus .acoes { position: sticky; bottom: 0; margin: 16px calc(-1 * clamp(18px, 3vw, 34px)) 0; box-sizing: border-box; padding: 8px clamp(18px, 3vw, 34px) 10px; background: rgba(24,20,15,0.98); border-top: 1px solid #6a5636; z-index: 2; }
 @media (max-height: 600px) { #menus .rodape { display: none; } #menus .caixa { max-height: calc(100vh - 16px); } #menus .acoes button { min-height: 40px; padding: 8px; margin: 2px 0; } #menus .previa canvas { width: 96px; height: 120px; } }
 #menus input[type=text] { font: 16px system-ui, sans-serif; width: 100%; padding: 10px 12px; min-height: 44px; color: #efe3c4;
   background: rgba(0,0,0,0.4); border: 1px solid #8a7650; box-sizing: border-box; }

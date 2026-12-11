@@ -22,6 +22,11 @@ import { Construcao, PECAS, PLANTAS, custoReal, temMaterial, tipoConteiner, plan
 import { DEF_OBJ, OBJ } from '../mundo/tiles.js';
 import { Horda } from './horda.js';
 import { Fauna } from './fauna.js';
+import { Campanha } from './campanha.js';
+// jogo novo começa ao meio-dia (o relógio parte das 6h; 1 h de jogo = 60 s)
+const HORA_INICIAL = (12 - 6) * 60;
+import { Tutorial } from './tutorial.js';
+import { mostrarVitoria } from '../ui/objetivos.js';
 import { Combate } from './combate.js';
 import { ARMADURAS, resumoEquip, ESPACOS_EQUIP } from './armaduras.js';
 import { horaDoJogo, ehNoite, escuridao, corDoVeu } from './ciclo.js';
@@ -200,6 +205,7 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
       // Relíquias: com um relicário na mochila a água ruim faz menos mal
       const resistencia = b.reliquia && inventario.contar('reliquia') ? 1 - 0.35 * b.reliquia : 1;
       const msg = sobrevivencia.consumir(s.id, { ...b, resistencia });
+      jogo.tutorial?.marco('usou_item');
       inventario.removerDoEspaco(i, 1);
       if (def.vira && !inventario.adicionar(def.vira, 1)) jogo.largarNoChao(def.vira, 1, jogador.x, jogador.y);
       hud.avisar(msg);
@@ -246,6 +252,9 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
   prepararPessoas(jogo);
   const ui = new Interface(jogo);
   jogo.ui = ui;
+  jogo.campanha = new Campanha(jogo);
+  jogo.tutorial = new Tutorial(jogo);
+  jogo.campanha.aoVencer = (d) => mostrarVitoria(d);
   if (toque) toque.sobreUi = (x, y) => ui.regioes.some((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
   render.definirMundo(mundo);
   if (save) {
@@ -259,8 +268,18 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
     // cinto inicial: o que der para usar do kit
     const ids = [...new Set(inventario.espacos.filter((s) => s && USAVEL.has(ITENS[s.id].tipo)).map((s) => s.id))];
     ids.slice(0, 4).forEach((id, k) => (jogo.cinto[k] = id));
+    jogo.tempo = HORA_INICIAL;           // começa ao meio-dia: 6 min até o pôr do sol, 8 até a noite
     jogo.escrever('inicio');
     jogo.baseAnotada = null;
+    // primeira vez: oferece o tutorial (dá para pular a qualquer hora)
+    ui.abrirConversa({
+      titulo: 'Bem-vindo', sub: 'Necrotic Crusade',
+      texto: 'Primeira vez por estas terras? Posso mostrar o básico: andar, pegar, comer, lutar e construir. Leva uns três minutos.',
+      opcoes: [
+        { texto: 'Quero o tutorial', fn: () => { ui.fecharEsquerdo(); jogo.tutorial.comecar(); } },
+        { texto: 'Já sei jogar', fn: () => { ui.fecharEsquerdo(); jogo.tutorial.feito = true; hud.avisar('O objetivo atual fica no canto de cima, com a seta.'); } },
+      ],
+    });
   }
   camera.centrar(jogador.x, jogador.y);
   mundo.registrando = true;            // a partir daqui, mudanças no mundo vão para o save
@@ -367,6 +386,8 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
       jogo.combate.atualizar(dt);
       jogo.horda.atualizar(dt);
       jogo.fauna.atualizar(dt);
+      jogo.campanha.atualizar(dt);
+      jogo.tutorial.atualizar(dt);
       atualizarPessoas(jogo, dt);
     }
     if (jogador.rezando) {
@@ -472,6 +493,7 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
           const r = construcao.construir(inventario, habilidades.bonus());
           if (r?.ok) {
             hud.avisar(r.texto);
+            jogo.campanha.marco('construiu');
             for (const a of habilidades.registrar('peca_base')) hud.avisar(a);
             if (peca.custo.madeira) for (const a of habilidades.registrar('peca_madeira')) hud.avisar(a);
           } else if (r) hud.avisar(r);
@@ -520,6 +542,10 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
       else {
         const bicho = jogo.fauna.carcacaPerto(jogador.x, jogador.y);
         if (bicho) jogo.interacao = { tipo: 'esfolar', ref: bicho, texto: `Esfolar ${bicho.def.artigo} ${bicho.def.nome.toLowerCase()}` };
+        else if (jogo.campanha.pertoDoAltar(jogador.x, jogador.y) && !jogo.campanha.vigilia && !jogo.campanha.marcos.has('rito_quebrado')) {
+          const f = jogo.campanha.falta();
+          jogo.interacao = { tipo: 'altar', texto: f.length ? 'Altar do rito (falta ' + f.join(', ') + ')' : 'Acender o altar e começar a vigília' };
+        }
       }
     }
     for (const tecla of ['E', 'R']) {
@@ -541,6 +567,10 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
         continue;
       }
       if (alvo.tipo === 'obra') { if (tecla === 'E') comecarPeca(alvo.obra, false); continue; }
+      if (alvo.tipo === 'altar') {
+        if (tecla === 'E') jogo.campanha.acenderAltar();
+        continue;
+      }
       if (alvo.tipo === 'esfolar') {
         if (tecla !== 'E') continue;
         const bicho = alvo.ref;
@@ -595,6 +625,7 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
     jogo.entidades = [jogador];
     for (const n of jogo.horda.lista) if (n.x > v.x0 - T * 4 && n.x < v.x1 + T * 4 && n.y > v.y0 - T * 4 && n.y < v.y1 + T * 4) jogo.entidades.push(n);
     for (const n of jogo.fauna.lista) if (n.x > v.x0 - T * 2 && n.x < v.x1 + T * 2 && n.y > v.y0 - T * 2 && n.y < v.y1 + T * 2) jogo.entidades.push(n);
+    { const al = jogo.campanha.entidade(); if (al && al.x > v.x0 - T * 3 && al.x < v.x1 + T * 3 && al.y > v.y0 - T * 3 && al.y < v.y1 + T * 3) jogo.entidades.push(al); }
     jogo.entidades.push(...jogo.combate.entidadesDesenho(), jogo.horda.entidadeRastros());
     for (const n of jogo.npcs) if (n.x > v.x0 && n.x < v.x1 && n.y > v.y0 && n.y < v.y1) jogo.entidades.push(n.ent);
     for (const r of jogo.faccao.recrutas) jogo.entidades.push(r);

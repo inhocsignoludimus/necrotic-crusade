@@ -9,6 +9,7 @@
 // =====================================================================
 import { CONFIG } from '../config.js';
 import { folhaDe } from '../render/boneco.js';
+import { desenharObjetivo, desenharTutorial, desenharVigilia, marcaNoMinimapa } from './objetivos.js';
 import { PECAS, PLANTAS, pecasDaPlanta, custoReal, temMaterial, descontoPlanta } from '../jogo/construcao.js';
 import { ITENS } from '../jogo/itens.js';
 import { zonaEm } from '../jogo/regras.js';
@@ -141,7 +142,11 @@ export class Hud {
     // minimapa + relógio (some com o inventário aberto)
     if (!ui.direito) this.desenharMinimapa(ctx, T, jogo, r);
     // recrutas (quando existirem)
+    // objetivo do capítulo (TL) e os recrutas logo abaixo
+    this.alturaObjetivo = ui.esquerdo == null && !ui.direito ? desenharObjetivo(ctx, T, jogo) : 0;
     if (ui.esquerdo == null) this.desenharRecrutas(ctx, T, jogo, assets);
+    desenharVigilia(ctx, T, jogo);
+    if (ui.esquerdo !== 'conversa') desenharTutorial(ctx, T, jogo, ui);
 
     // registro de eventos (BL, acima do globo de vida)
     const cores = { som: '#BECDC8', habilidade: COR.ouro, perigo: '#E07A5A', item: COR.claro };
@@ -245,6 +250,7 @@ export class Hud {
     }
     if (r.noite) { ctx.fillStyle = 'rgba(0,4,16,0.4)'; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
     ctx.restore();
+    marcaNoMinimapa(ctx, jogo, cx, cy, R, k, s);
     // seta do jogador
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(j.angulo + Math.PI / 2);
     ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(0, -5 * s); ctx.lineTo(4 * s, 4 * s); ctx.lineTo(0, 2 * s); ctx.lineTo(-4 * s, 4 * s); ctx.closePath(); ctx.fill();
@@ -263,7 +269,7 @@ export class Hud {
     const lista = jogo.faccao?.recrutas ?? [];
     const s = T.s;
     lista.slice(0, 6).forEach((rec, i) => {
-      const x = T.X.tl(6), y = T.Y.t(22 + i * 32);   // abaixo do selo do VibeJam
+      const x = T.X.tl(6), y = T.Y.t(22 + (this.alturaObjetivo ?? 0) + i * 32);   // abaixo do selo do VibeJam e do objetivo
       nove(ctx, T, 'slot_' + (rec.atacado && Math.floor(jogo.tempo * 4) % 2 ? 'bloqueado' : 'normal'), x, y, 26 * s, 26 * s, 3);
       const spr = folhaDe(assets, rec.sprite, rec.visual).s;
       if (spr?.imagens) ctx.drawImage(spr.imagens[0], 8, 6, 16, 20, x + 5 * s, y + 3 * s, 16 * s, 20 * s);
