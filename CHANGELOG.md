@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.7 — Som de verdade — 11 dez 2026
+- Efeitos gravados (ElevenLabs): golpe, acerto, acerto em metal, bloqueio, dor, grito, rosnado, queda, passos, porta, porta quebrando, sino, relincho, galope, água benta e morte do chefe; 4 variações cada, com tom levemente sorteado.
+- Ambiente em loop: vento e pássaros de dia, grilos e gemidos distantes à noite, com troca suave às 20h.
+- Música: tema do menu, exploração de dia, tensão à noite e batalha quando um chefe desperta por perto. O volume da música é a faixa "Música" nas Opções.
+- Se um arquivo falhar, volta o som sintetizado de antes.
+
 ## v8.6 — Cavaleiros Errantes — 11 dez 2026
 - Depois do primeiro sinete, surgem Cavaleiros Errantes: de Cinzas, Sangrento (mais dano), da Geada (mais vida) e da Peste (golpes adoecem). Aparecem um de cada vez, bem longe do jogador (135 a 225 m), e esperam parados; é preciso explorar o mapa para achá-los (a caveira vermelha na borda do minimapa aponta a direção).
 - Cada errante derrotado deixa o próximo 15% mais resistente e 10% mais forte; largam moedas, uma armadura e têm boa chance de lendário (sobe a cada um). O próximo só vem uns 15 min depois (10 min depois do rito quebrado).

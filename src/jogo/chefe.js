@@ -129,7 +129,7 @@ export class CavaleiroMontado {
       const parou = Math.hypot(this.x - x0, this.y - y0) < v * 0.3;
       if (parou) { this.atord = 1.8; this.mudar('cansado'); jogo.camera.tremer(0.6); som.tocar('queda', { dist: d / T }); jogo.hud.avisar('Ele bateu no muro! Agora!'); }
       else if (this.tEstado > 1.3) this.mudar('cansado');
-      if (this.tEstado % 0.33 < dt) som.tocar('galope', { dist: d / T, vol: 0.8 });
+      if (this.tEstado % 1.2 < dt) som.tocar('galope', { dist: d / T, vol: 0.8 });
     } else if (this.estado === 'cansado') {
       this.andar(m, j, 1.0, dt);
       if (this.tEstado > 1.6) { this.mudar('rodear'); this.sentidoRodear = Math.random() < 0.5 ? 1 : -1; }

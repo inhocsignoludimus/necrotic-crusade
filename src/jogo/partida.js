@@ -401,6 +401,10 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
     }
     // perigo por perto (borda vermelha da HUD) e noite com eles (bestiário)
     const h = horaDoJogo(jogo.tempo);
+    // ambiente e música acompanham a hora; luta contra chefe por perto troca a música
+    const chefePerto = jogo.horda.lista.some((n) => n.chefe && !n.morto && n.desperto && Math.hypot(n.x - jogador.x, n.y - jogador.y) < 30 * T);
+    som.ambiente(ehNoite(h) ? 'noite' : 'dia');
+    som.musica(chefePerto ? 'chefe' : ehNoite(h) ? 'noite' : 'dia');
     jogo.perigoPerto = jogo.horda.lista.some((n) => !n.morto && (n.estado === 'perseguir' || n.estado === 'atacar') && Math.hypot(n.x - jogador.x, n.y - jogador.y) < 10 * T);
     if (ehNoite(h)) for (const n of jogo.horda.lista) if (!n.morto && Math.hypot(n.x - jogador.x, n.y - jogador.y) < 12 * T) jogo.noiteComTipos.add(n.tipo);
     // ---- frio: à noite ao relento sobe; fogo, abrigo e sol fazem descer ----

@@ -4,7 +4,7 @@
 const CHAVE = 'necrotic_opcoes';
 
 export const PADRAO = {
-  volume: 0.8,          // 0..1 (sons gerados em WebAudio)
+  volume: 0.8,          // 0..1 (efeitos e ambiente)
   miraAssistida: false, // computador: arco/besta puxam para o necrótico perto do cursor (no celular é sempre ligada)
   musica: 0.5,
   zoomInicial: 2,       // um dos ZOOM_DEGRAUS

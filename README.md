@@ -203,7 +203,7 @@ como mais um ponto de vazamento.)
 - **Ritos:** água benta atirada (clique direito ou cinto) queima os mortos e acaba com o Arauto caído; com o nó Bênção da Arma e arma de corpo a corpo na mão, unge a lâmina (dano em dobro). Incenso cria um círculo de fumaça que os mortos evitam. Relicário + nó Consagrar o Chão: círculo de solo sagrado.
 - **Dia e noite** (`src/jogo/ciclo.js`, `src/render/luz.js`): escurece das 18h às 20h30 e clareia das 4h30 às 6h30. Você enxerga um pouco em volta; vela e lanterna na mochila iluminam mais; fogueiras e lareiras de lugares habitados iluminam.
 - **Armaduras** (`src/jogo/armaduras.js`): cabeça, costas, tronco, mãos, cintura, pernas e pés no boneco do inventário. Proteção soma (teto 75%), tira dano e chance de sangrar; armadura pesada cansa e deixa mais lento (o conjunto de Valdemonte completo não). O personagem muda: a peça é pintada por cima da folha (`src/render/armadura.js`), sem precisar de folha nova.
-- **Sons** (`src/nucleo/som.js`): tudo gerado em WebAudio (golpes, acertos, bloqueio, flecha, besta, portas, gemidos, grito do Arauto, cavalo, estouro do Inchado, passos), com volume nas Opções.
+- **Sons** (`src/nucleo/som.js`): efeitos gravados em `assets/som` (16 sons com 4 variações, tom levemente sorteado), ambiente de dia e de noite em loop e 4 músicas (menu, dia, noite e chefe) que trocam sozinhas com a hora e com a luta. Flecha, besta, gemido e estouro continuam gerados em WebAudio, que também serve de reserva se um arquivo não carregar. Volume geral e de música nas Opções.
 
 ## Interface (HUD v2)
 
@@ -300,6 +300,10 @@ placeholder (`forma` + `cor`) e um campo `src`:
 - `src: ["a.png", "b.png"]` → variações sorteadas por tile.
 - Personagens e armas: o sprite deve **olhar para a direita (+x)**; o jogo gira.
 - `escala` multiplica o tamanho (1 = um tile). Árvores usam ~2.
+
+## Áudio
+
+**Crédito:** efeitos, ambientes e músicas gerados com **ElevenLabs** (Sound Effects e Eleven Music) na conta do autor, em dezembro de 2026, durante a jam.
 
 ## Arte atual: pacote em pixel art do Outremer
 

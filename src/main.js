@@ -44,6 +44,7 @@ async function iniciar() {
     toque.ligar(usarToque(opcoes) && !!jogo);
     canvas.style.cursor = usarToque(opcoes) ? 'default' : 'none';
     som.definirVolume(opcoes.volume);
+    som.definirMusica(opcoes.musica ?? 0.5);
     if (jogo) { jogo.hud.mostrarFps = opcoes.fps; jogo.camera.semTremor = !opcoes.tremor; }
   };
 
@@ -57,7 +58,7 @@ async function iniciar() {
     opcoes: (o) => { salvarOpcoes(o); aplicarOpcoes(); },
     continuar: () => { pausado = false; menus.fechar(); },
     salvar: () => (jogo ? salvar(jogo) : false),
-    sair: () => { jogo = null; pausado = false; toque.ligar(false); menus.titulo(); },
+    sair: () => { jogo = null; pausado = false; toque.ligar(false); som.ambiente(null); som.musica('menu'); menus.titulo(); },
   });
 
   // Gera o mundo e começa (a geração leva ~0,6 s: mostra um aviso antes)
@@ -110,6 +111,7 @@ async function iniciar() {
 
   telaCarregando.remove();
   await menus.abertura();
+  som.musica('menu');   // toca assim que o primeiro clique liberar o áudio
   menus.titulo();
 }
 
