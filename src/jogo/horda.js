@@ -14,7 +14,8 @@
 import { CONFIG } from '../config.js';
 import { OBJ, DEF_OBJ } from '../mundo/tiles.js';
 import { Necrotico, CampoDistancia, passavel } from './necroticos.js';
-import { CavaleiroMontado } from './chefe.js';
+import { CavaleiroMontado, ERRANTES } from './chefe.js';
+import { zonaEm } from './regras.js';
 import { ehNoite, horaDoJogo } from './ciclo.js';
 import { som } from '../nucleo/som.js';
 
@@ -32,6 +33,9 @@ export class Horda {
     this.portas = new Map();      // tile -> golpes recebidos
     this.chefe = null;
     this.chefeVoltaEm = 0;        // jogo.tempo em que o chefe volta (0 = já está)
+    this.errante = null;          // cavaleiro errante vagando pelo mapa (um por vez)
+    this.errantesMortos = 0;      // cada um derrotado deixa o próximo mais forte
+    this.erranteEm = 120;         // jogo.tempo do próximo (depois que o sinete foi ganho)
     this.circulos = [];           // { x, y, r, ate, tipo: 'incenso' | 'consagrado' }
     this.pegadas = [];            // { x, y, ang, t, lado } — só aparecem com Ler Rastros
     this.tRastro = 0;
@@ -106,6 +110,7 @@ export class Horda {
 
     // chefe
     this.cuidarDoChefe();
+    this.cuidarDosErrantes();
 
     // círculos (incenso, consagrado)
     this.circulos = this.circulos.filter((c) => c.ate > jogo.tempo);
@@ -279,8 +284,45 @@ export class Horda {
   }
 
   // ---------- save ----------
-  paraSalvar() { return { chefeVoltaEm: this.chefeVoltaEm }; }
-  carregar(d) { if (d) this.chefeVoltaEm = d.chefeVoltaEm ?? 0; }
+  // Cavaleiros errantes: depois do primeiro sinete, um de cada vez aparece
+  // bem longe (90–150 tiles, ~135–225 m), fora do Burgo e do solo sagrado, e
+  // espera parado lá: o jogador tem que explorar o mapa para achá-lo. Não some
+  // por distância. O próximo só vem uns 15 min depois de derrotado (10 após o rito).
+  cuidarDosErrantes() {
+    const jogo = this.jogo, j = jogo.jogador;
+    if (!jogo.sineteGanho) return;
+    const e = this.errante;
+    if (e) {
+      if (e.morto) { if ((e.somir ?? 0) <= 0) this.errante = null; return; }
+      return;
+    }
+    if (jogo.tempo < this.erranteEm) return;
+    const m = jogo.mundo;
+    for (let tent = 0; tent < 80; tent++) {
+      const rMin = tent < 50 ? 90 : 65;   // mapa estreito: se não couber, aceita um pouco mais perto
+      const a = Math.random() * Math.PI * 2, r = rMin + Math.random() * 60;
+      const tx = Math.floor(j.x / T + Math.cos(a) * r), ty = Math.floor(j.y / T + Math.sin(a) * r);
+      if (tx < 6 || ty < 6 || tx >= m.largura - 6 || ty >= m.altura - 6) continue;
+      if (!passavel(m, tx, ty) || m.getObj(tx, ty) || m.predioEm?.(tx, ty) || zonaEm(m, tx, ty)) continue;
+      const ids = Object.keys(ERRANTES), v = ids[Math.floor(Math.random() * ids.length)];
+      const c = new CavaleiroMontado((tx + 0.5) * T, (ty + 0.5) * T, v, this.errantesMortos);
+      this.errante = c; this.lista.push(c);
+      som.tocar('relincho', { dist: 20, vol: 0.8 });
+      jogo.hud.avisar(`Um galope ecoa ao longe: o ${ERRANTES[v].nome} vaga pela região (marca vermelha no mapa).`, 'perigo');
+      return;
+    }
+    this.erranteEm = jogo.tempo + 30;   // não achou lugar: tenta de novo daqui a pouco
+  }
+
+  // chamado pelo combate quando um errante cai
+  erranteCaiu() {
+    const jogo = this.jogo;
+    this.errantesMortos++;
+    this.erranteEm = jogo.tempo + (jogo.ritoQuebrado ? 600 : 900);
+  }
+
+  paraSalvar() { return { chefeVoltaEm: this.chefeVoltaEm, errantesMortos: this.errantesMortos, erranteEm: this.erranteEm }; }
+  carregar(d) { if (d) { this.chefeVoltaEm = d.chefeVoltaEm ?? 0; this.errantesMortos = d.errantesMortos ?? 0; this.erranteEm = d.erranteEm ?? 120; } }
 }
 
 export { horaDoJogo };

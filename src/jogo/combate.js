@@ -288,7 +288,16 @@ export class Combate {
       if (r < 0.22) larga('elmo_nasal'); else if (r < 0.32) larga('calcas_malha'); else if (r < 0.38) larga('cota_malha'); else if (r < 0.55) larga('arma_espada');
       if (Math.random() < CHANCE_LENDARIO.cavaleiro) this.largarLendario('cavaleiro', larga);
     }
-    if (n.chefe) {
+    if (n.chefe && n.errante) {
+      // cavaleiro errante: moedas, uma armadura, boa chance de lendário (maior a cada um)
+      larga('moedas', 15 + Math.floor(Math.random() * 20));
+      larga(['placas', 'cota_malha', 'elmo_fechado', 'botas_placas', 'manoplas', 'calcas_malha'][Math.floor(Math.random() * 6)]);
+      const forca = jogo.horda.errantesMortos;
+      if (Math.random() < Math.min(0.85, 0.45 + 0.05 * forca)) this.largarLendario('chefe', larga);
+      if (Math.random() < 0.3) larga('reliquia');
+      jogo.horda.erranteCaiu();
+      jogo.hud.avisar(`O ${n.def.nome} caiu! (${jogo.horda.errantesMortos}º errante)`, 'habilidade');
+    } else if (n.chefe) {
       const ganhas = jogo.setGanho ?? (jogo.setGanho = []);
       const nova = PECAS_SET.find((p) => !ganhas.includes(p));
       if (nova) { ganhas.push(nova); larga(nova); }
@@ -296,6 +305,7 @@ export class Combate {
       if (!jogo.sineteGanho) { jogo.sineteGanho = true; larga('sinete_valdemonte'); }
       if (Math.random() < CHANCE_LENDARIO.chefe) this.largarLendario('chefe', larga);
       jogo.horda.chefeVoltaEm = jogo.tempo + 3 * DURACAO_DIA;
+      if (!jogo.horda.errantesMortos) jogo.horda.erranteEm = Math.max(jogo.horda.erranteEm, jogo.tempo + 240);   // o primeiro errante vem uns 4 min depois
       jogo.hud.avisar('O Cavaleiro do Cavalo Morto caiu!', 'habilidade');
       jogo.escrever('chefe');
     }

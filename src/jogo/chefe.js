@@ -21,17 +21,36 @@ import { som } from '../nucleo/som.js';
 
 const T = CONFIG.TILE;
 
-export const DEF_MONTADO = { nome: 'Cavaleiro do Cavalo Morto', sprite: 'nec_montado', peso: 8, armadura: true, raio: 0.6 };
+export const DEF_MONTADO = { nome: 'Cavaleiro do Cavalo Morto', nomePe: 'O Cavaleiro de Valdemonte, a pé', sprite: 'nec_montado', peso: 8, armadura: true, raio: 0.6 };
+
+// CAVALEIROS ERRANTES: o mesmo cavaleiro em outras cores, que vagam pelo mapa
+// depois que o de Valdemonte cai pela primeira vez (horda.cuidarDosErrantes).
+// Cada um derrotado deixa o próximo mais forte (forca). Arte: arteCodigo.js.
+export const ERRANTES = {
+  cinzas: { nome: 'Cavaleiro de Cinzas', nomePe: 'O Cavaleiro de Cinzas, a pé', sprite: 'nec_montado_cinzas', vida: 1.0, dano: 1.0,
+    cavalo: { pelo: '#6a6662', sombra: '#4a4744', osso: '#e0dccc', oco: '#2a2826', crina: '#8a8680', olho: '#ffb03a' } },
+  sangue: { nome: 'Cavaleiro Sangrento', nomePe: 'O Cavaleiro Sangrento, a pé', sprite: 'nec_montado_sangue', vida: 1.15, dano: 1.25,
+    cavalo: { pelo: '#4a1e1a', sombra: '#2e1210', osso: '#d8b8a0', oco: '#1a0806', crina: '#2a0a08', olho: '#ff2a1a' } },
+  geada: { nome: 'Cavaleiro da Geada', nomePe: 'O Cavaleiro da Geada, a pé', sprite: 'nec_montado_geada', vida: 1.35, dano: 1.05,
+    cavalo: { pelo: '#8a9aa8', sombra: '#5e6e7c', osso: '#eef4f8', oco: '#2e3a44', crina: '#c8d8e4', olho: '#7ae0ff' } },
+  peste: { nome: 'Cavaleiro da Peste', nomePe: 'O Cavaleiro da Peste, a pé', sprite: 'nec_montado_peste', vida: 1.25, dano: 1.1, doenca: 0.25,
+    cavalo: { pelo: '#4a5230', sombra: '#2e3420', osso: '#c8c890', oco: '#1a1e10', crina: '#2e3420', olho: '#c8ff3a' } },
+};
 
 export class CavaleiroMontado {
-  constructor(x, y) {
+  constructor(x, y, variante = null, forca = 0) {
     this.tipo = 'montado'; this.def = DEF_MONTADO; this.chefe = true;
+    const v = variante ? ERRANTES[variante] : null;
+    this.errante = variante; this.var = v;
+    if (v) this.def = { ...DEF_MONTADO, nome: v.nome, nomePe: v.nomePe, sprite: v.sprite };
+    this.mDano = (v?.dano ?? 1) * (1 + 0.1 * forca);
+    const mVida = (v?.vida ?? 1) * (1 + 0.15 * forca);
     this.x = this.px = x; this.y = this.py = y;
     this.casa = { x, y };
     this.raio = 0.6 * T;
     this.fase = 1;
-    this.vidaCavalo = this.vidaCavaloMax = 260;
-    this.vida = this.vidaMax = 300;
+    this.vidaCavalo = this.vidaCavaloMax = Math.round(260 * mVida);
+    this.vida = this.vidaMax = Math.round(300 * mVida);
     this.estado = 'aguarda'; this.tEstado = 0;
     this.angulo = Math.PI / 2;
     this.recarga = 0; this.preparo = 0; this.golpes = 0; this.tAvanco = 3;
@@ -62,7 +81,7 @@ export class CavaleiroMontado {
       if (d < 11 * T && linhaLivre(m, this.x, this.y, j.x, j.y)) {
         this.mudar('rodear'); this.viu = true;
         som.tocar('relincho', { dist: d / T, vol: 1.5 });
-        jogo.hud.avisar('O Cavaleiro do Cavalo Morto desperta!', 'perigo');
+        jogo.hud.avisar(`O ${this.def.nome} desperta!`, 'perigo');
         jogo.anotarBestiario?.('encontro', 'montado');
       }
       return;
@@ -105,7 +124,7 @@ export class CavaleiroMontado {
       this.movendo = true;
       if (!this.acertouInvestida && d < this.raio + j.raio + T * 0.5) {
         this.acertouInvestida = true;
-        jogo.combate.ferirJogador(this, 26, { ang: this.angulo, empurrao: 2.2, sangue: 0.5 });
+        jogo.combate.ferirJogador(this, 26 * this.mDano, { doenca: this.var?.doenca ?? 0,  ang: this.angulo, empurrao: 2.2, sangue: 0.5 });
       }
       const parou = Math.hypot(this.x - x0, this.y - y0) < v * 0.3;
       if (parou) { this.atord = 1.8; this.mudar('cansado'); jogo.camera.tremer(0.6); som.tocar('queda', { dist: d / T }); jogo.hud.avisar('Ele bateu no muro! Agora!'); }
@@ -123,7 +142,7 @@ export class CavaleiroMontado {
   golpeMontado(jogo, angJ) {
     this.recarga = 1.6; this.angulo = angJ;
     som.tocar('golpe', { dist: this.distJog(jogo) });
-    jogo.combate.ferirJogador(this, 16, { ang: angJ, empurrao: 1.2, sangue: 0.4 });
+    jogo.combate.ferirJogador(this, 16 * this.mDano, { doenca: this.var?.doenca ?? 0,  ang: angJ, empurrao: 1.2, sangue: 0.4 });
   }
 
   // ---------- a pé ----------
@@ -135,7 +154,7 @@ export class CavaleiroMontado {
       if (this.tEstado > 0.7 && !this.girou) {
         this.girou = true;
         som.tocar('golpe', { dist: d / T, vol: 1.5 });
-        if (d < 2.1 * T) jogo.combate.ferirJogador(this, 20, { ang: angJ, empurrao: 1.6, sangue: 0.5 });
+        if (d < 2.1 * T) jogo.combate.ferirJogador(this, 20 * this.mDano, { doenca: this.var?.doenca ?? 0,  ang: angJ, empurrao: 1.6, sangue: 0.5 });
       }
       if (this.tEstado > 1.0) { this.mudar('perseguir'); this.girou = false; }
       return;
@@ -145,7 +164,7 @@ export class CavaleiroMontado {
       moverComColisao(m, this, Math.cos(this.angulo) * v, Math.sin(this.angulo) * v);
       this.movendo = true;
       if (this.tEstado > 0.4) {
-        if (d < 1.8 * T) jogo.combate.ferirJogador(this, 22, { ang: this.angulo, empurrao: 1.4, sangue: 0.5 });
+        if (d < 1.8 * T) jogo.combate.ferirJogador(this, 22 * this.mDano, { doenca: this.var?.doenca ?? 0,  ang: this.angulo, empurrao: 1.4, sangue: 0.5 });
         som.tocar('golpe', { dist: d / T });
         this.mudar('perseguir'); this.recarga = 1.2;
       }
@@ -156,7 +175,7 @@ export class CavaleiroMontado {
       this.preparo -= dt;
       if (this.preparo <= 0) {
         som.tocar('golpe', { dist: d / T });
-        if (d < 1.9 * T && Math.abs(difAng(angJ, this.angulo)) < 1.2) jogo.combate.ferirJogador(this, 24, { ang: angJ, empurrao: 1.3, sangue: 0.5 });
+        if (d < 1.9 * T && Math.abs(difAng(angJ, this.angulo)) < 1.2) jogo.combate.ferirJogador(this, 24 * this.mDano, { doenca: this.var?.doenca ?? 0,  ang: angJ, empurrao: 1.3, sangue: 0.5 });
         this.recarga = 1.5;
       }
       return;
@@ -233,7 +252,7 @@ export class CavaleiroMontado {
         const [ax, ay] = cc.ancora ?? [48, 52];
         ctx.save(); ctx.translate(Math.round(this.cadaver.x), Math.round(this.cadaver.y)); ctx.scale(ESC_CAVALEIRO * this.cadaver.lado, ESC_CAVALEIRO);
         ctx.drawImage(cc.imagens[0], -ax, -ay); ctx.restore();
-      } else desenharCavaloMorto(ctx, this.cadaver.x, this.cadaver.y, this.cadaver.lado);
+      } else desenharCavaloMorto(ctx, this.cadaver.x, this.cadaver.y, this.cadaver.lado, this.var?.cavalo);
     }
     if (this.morto) { ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (this.somir ?? 0) / 5)); this.desenharCavaleiro(ctx, assets, x, y + 4, dir, true); ctx.restore(); return; }
     const passo = this.movendo ? Math.floor(this.distPassos / 5) % 4 : 0;
@@ -253,7 +272,7 @@ export class CavaleiroMontado {
         ctx.drawImage(fC, idx * cw, ch, cw, ch, -hx, -hy, cw, ch);
         ctx.restore();
       } else {
-        desenharCavalo(ctx, x, y, dir, passo, empina, this.piscar > 0);
+        desenharCavalo(ctx, x, y, dir, passo, empina, this.piscar > 0, this.var?.cavalo);
         this.desenharCavaleiro(ctx, assets, x, y - Math.round((10 + empina) * ESC_CAVALO), dir);
       }
     } else {
@@ -286,13 +305,13 @@ function px(ctx, cor, x, y, w, h) { ctx.fillStyle = cor; ctx.fillRect(x, y, w, h
 
 const ESC_CAVALO = 1;
 const ESC_CAVALEIRO = 1;   // o cavaleiro por código já vem no tamanho de um homem
-function desenharCavalo(ctx, x0, y0, dir, passo, empina, branco) {
+function desenharCavalo(ctx, x0, y0, dir, passo, empina, branco, cores) {
   ctx.save(); ctx.translate(x0, y0); ctx.scale(ESC_CAVALO, ESC_CAVALO);
-  desenharCavaloBase(ctx, 0, 0, dir, passo, empina, branco);
+  desenharCavaloBase(ctx, 0, 0, dir, passo, empina, branco, cores);
   ctx.restore();
 }
-function desenharCavaloBase(ctx, x, y, dir, passo, empina, branco) {
-  const C = branco ? { pelo: '#fff', sombra: '#eee', osso: '#fff', oco: '#ddd', crina: '#fff', olho: '#fff' } : COR_C;
+function desenharCavaloBase(ctx, x, y, dir, passo, empina, branco, cores) {
+  const C = branco ? { pelo: '#fff', sombra: '#eee', osso: '#fff', oco: '#ddd', crina: '#fff', olho: '#fff' } : (cores ?? COR_C);
   const pernas = [0, 1, 0, -1][passo];
   if (dir === 1 || dir === 2) {
     const s = dir === 2 ? 1 : -1;      // lado
@@ -327,13 +346,14 @@ function desenharCavaloBase(ctx, x, y, dir, passo, empina, branco) {
   }
 }
 
-function desenharCavaloMorto(ctx, x, y, lado) {
+function desenharCavaloMorto(ctx, x, y, lado, cores) {
+  const C = cores ?? COR_C;
   ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(lado * ESC_CAVALO, ESC_CAVALO);
   px(ctx, 'rgba(60,10,8,0.5)', -14, -2, 28, 5);
-  px(ctx, COR_C.pelo, -11, -8, 22, 7); px(ctx, COR_C.oco, -4, -7, 8, 4);
-  for (let i = -3; i <= 3; i += 2) px(ctx, COR_C.osso, i, -7, 1, 4);
-  px(ctx, COR_C.pelo, 10, -6, 6, 4); px(ctx, COR_C.osso, 14, -6, 4, 3);
-  px(ctx, COR_C.sombra, -8, -12, 2, 5); px(ctx, COR_C.sombra, -4, -11, 2, 4); px(ctx, COR_C.sombra, 4, -12, 2, 5);
+  px(ctx, C.pelo, -11, -8, 22, 7); px(ctx, C.oco, -4, -7, 8, 4);
+  for (let i = -3; i <= 3; i += 2) px(ctx, C.osso, i, -7, 1, 4);
+  px(ctx, C.pelo, 10, -6, 6, 4); px(ctx, C.osso, 14, -6, 4, 3);
+  px(ctx, C.sombra, -8, -12, 2, 5); px(ctx, C.sombra, -4, -11, 2, 4); px(ctx, C.sombra, 4, -12, 2, 5);
   ctx.restore();
 }
 

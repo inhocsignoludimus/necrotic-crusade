@@ -27,6 +27,14 @@ const NEC = {
   montado: { pele: ['#2e333c', '#4a5260', '#646e80'], roupa: ['#1e1e24', '#34343e', '#4e4e5a'], calca: ['#1e1e24', '#34343e'],
     olho: '#ff3b22', boca: '#1a0a0a', tipoRoupa: 'tunica', elmo: ['#1e1e24', '#34343e', '#4e4e5a'], coroa: '#c8a040', capa: ['#4a1010', '#7a1a1a'], espada: true },
 };
+// cavaleiros errantes: o montado em outras cores
+const ERR = {
+  cinzas: { roupa: ['#4a4846', '#6a6764', '#8a8682'], calca: ['#3a3836', '#4a4846'], elmo: ['#5a5856', '#7a7774', '#a09c98'], capa: ['#3a3836', '#5a5856'], coroa: '#a09080', olho: '#ffb03a' },
+  sangue: { roupa: ['#3a0a0a', '#5a1010', '#7a1a1a'], calca: ['#2a0808', '#3a0a0a'], elmo: ['#4a1010', '#6a1818', '#8a2a2a'], capa: ['#1a0606', '#3a0a0a'], coroa: '#c8a040', olho: '#ff2a1a' },
+  geada: { roupa: ['#5e6e7c', '#8a9aa8', '#b8c8d4'], calca: ['#4e5e6c', '#6e7e8c'], elmo: ['#7e8e9c', '#a8b8c4', '#dce8f0'], capa: ['#2e4a64', '#4a6e8e'], coroa: '#dce8f0', olho: '#7ae0ff' },
+  peste: { roupa: ['#2e3420', '#4a5230', '#666e44'], calca: ['#24281a', '#363c26'], elmo: ['#3e4428', '#5a6238', '#7a8450'], capa: ['#3a2a14', '#5a4420'], coroa: '#8a8a40', olho: '#c8ff3a', pele: ['#4a5a30', '#6a7a44', '#8a9a5c'] },
+};
+for (const [id, v] of Object.entries(ERR)) NEC['montado_' + id] = { ...NEC.montado, ...v };
 
 function necQuadro(g, t, dir, q) {
   const OX = 4, OY = 2, Q = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x + OX, y + OY, w, h); };

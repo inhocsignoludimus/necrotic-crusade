@@ -1,5 +1,10 @@
 # Changelog
 
+## v8.6 — Cavaleiros Errantes — 11 dez 2026
+- Depois do primeiro sinete, surgem Cavaleiros Errantes: de Cinzas, Sangrento (mais dano), da Geada (mais vida) e da Peste (golpes adoecem). Aparecem um de cada vez, bem longe do jogador (135 a 225 m), e esperam parados; é preciso explorar o mapa para achá-los (a caveira vermelha na borda do minimapa aponta a direção).
+- Cada errante derrotado deixa o próximo 15% mais resistente e 10% mais forte; largam moedas, uma armadura e têm boa chance de lendário (sobe a cada um). O próximo só vem uns 15 min depois (10 min depois do rito quebrado).
+- O Cavaleiro de Valdemonte continua voltando a cada 3 dias de jogo; o jogo segue depois do final.
+
 ## v8.5 — Tutorial, campanha e final — 11 dez 2026
 - Tutorial opcional (9 passos: andar, correr, pegar, mochila, comer, lutar, construir, mapa), oferecido no começo de um jogo novo; "Pular tutorial" a qualquer hora. Textos próprios para teclado e para toque.
 - Campanha em 7 capítulos, com quadro de objetivo no canto (seta e distância) e marca dourada no minimapa: falar com o Capitão Ordonho → tomar uma casa e construir → sobreviver à primeira noite → 3 páginas do rito em Valmorto → derrotar o Cavaleiro do Cavalo Morto (sinete) → acender o altar do rito no coração de Valmorto → vigília de 2 minutos contra ondas de mortos.

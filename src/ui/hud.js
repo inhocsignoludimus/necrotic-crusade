@@ -251,6 +251,15 @@ export class Hud {
     if (r.noite) { ctx.fillStyle = 'rgba(0,4,16,0.4)'; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
     ctx.restore();
     marcaNoMinimapa(ctx, jogo, cx, cy, R, k, s);
+    // cavaleiro errante: caveira vermelha (presa na borda quando longe)
+    const er = jogo.horda?.errante;
+    if (er && !er.morto) {
+      let ex = (er.x / 16 - j.tx) * k, ey = (er.y / 16 - j.ty) * k; const dd = Math.hypot(ex, ey), lim = R - 4 * s;
+      if (dd > lim) { ex *= lim / dd; ey *= lim / dd; }
+      ctx.fillStyle = '#000'; ctx.fillRect(cx + ex - 3.5 * s, cy + ey - 3.5 * s, 7 * s, 7 * s);
+      ctx.fillStyle = '#d8402a'; ctx.fillRect(cx + ex - 2.5 * s, cy + ey - 2.5 * s, 5 * s, 4 * s);
+      ctx.fillStyle = '#000'; ctx.fillRect(cx + ex - 1.5 * s, cy + ey - 1.2 * s, s, s); ctx.fillRect(cx + ex + 0.5 * s, cy + ey - 1.2 * s, s, s);
+    }
     // seta do jogador
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(j.angulo + Math.PI / 2);
     ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(0, -5 * s); ctx.lineTo(4 * s, 4 * s); ctx.lineTo(0, 2 * s); ctx.lineTo(-4 * s, 4 * s); ctx.closePath(); ctx.fill();

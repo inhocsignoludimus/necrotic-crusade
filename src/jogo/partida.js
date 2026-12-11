@@ -732,8 +732,9 @@ function escolherAlvo(jogo, ref, cone, alcance) {
 
 // Barra do chefe no alto da tela (sem números)
 function desenharBarraChefe(ctx, render, jogo) {
-  const c = jogo.horda.chefe;
-  if (!c || c.morto || !c.desperto || c.distJog(jogo) > 26) return;
+  const ativo = (c) => c && !c.morto && c.desperto && c.distJog(jogo) <= 26;
+  const c = ativo(jogo.horda.chefe) ? jogo.horda.chefe : ativo(jogo.horda.errante) ? jogo.horda.errante : null;
+  if (!c) return;
   const s = Math.max(1, Math.floor(Math.min(render.largura / 640, render.altura / 360)));
   const w = 200 * s, x = Math.round(render.largura / 2 - w / 2), y = 40 * s;
   ctx.save(); ctx.setTransform(render.dpr, 0, 0, render.dpr, 0, 0);
@@ -741,8 +742,9 @@ function desenharBarraChefe(ctx, render, jogo) {
   const fr = c.fase === 1 ? c.vidaCavalo / c.vidaCavaloMax : c.vida / c.vidaMax;
   ctx.fillStyle = c.fase === 1 ? '#5a4a3e' : '#8a1f16'; ctx.fillRect(x, y, Math.max(0, w * fr), 6 * s);
   ctx.font = `700 ${7 * s}px Cinzel, Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-  ctx.fillStyle = '#000'; ctx.fillText(c.fase === 1 ? 'O Cavaleiro do Cavalo Morto' : 'O Cavaleiro de Valdemonte, a pé', x + w / 2 + 1, y - 3 * s + 1);
-  ctx.fillStyle = '#e6d6b0'; ctx.fillText(c.fase === 1 ? 'O Cavaleiro do Cavalo Morto' : 'O Cavaleiro de Valdemonte, a pé', x + w / 2, y - 3 * s);
+  const nome = c.fase === 1 ? 'O ' + c.def.nome : c.def.nomePe;
+  ctx.fillStyle = '#000'; ctx.fillText(nome, x + w / 2 + 1, y - 3 * s + 1);
+  ctx.fillStyle = '#e6d6b0'; ctx.fillText(nome, x + w / 2, y - 3 * s);
   ctx.restore();
 }
 
