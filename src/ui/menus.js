@@ -165,6 +165,7 @@ export class Menus {
       logo ? el('img', { src: logo.src, style: 'max-width:100%;image-rendering:pixelated;margin-bottom:8px' })
         : el('h1', { texto: 'Necrotic Crusade' }),
       el('div', { class: 'sub', texto: 'Cruciata Mortuorum' }),
+      el('p', { style: 'margin:2px 0 12px;font-style:italic;opacity:.85;font-size:1.05em', texto: 'RPG de sobrevivência: evolua seu cruzado, recrute companheiros e quebre o rito.' }),
       saves.length ? el('button', { class: 'prim', texto: `Continuar — ${saves[0].nome}, dia ${saves[0].dia}`, on: { click: () => this.f.carregar(saves[0].espaco) } }) : null,
       el('button', { class: saves.length ? '' : 'prim', texto: 'Novo jogo', on: { click: () => { this.fechar(); mostrarHistoria(this.assets).then(() => this.selecao()); } } }),
       el('button', { texto: 'Carregar', disabled: saves.length ? undefined : 'true', on: { click: () => this.carregar(() => this.titulo()) } }),
@@ -305,6 +306,7 @@ export class Menus {
       el('h2', { texto: 'Opções' }),
       op('Volume geral', faixa('volume', 0, 1, 0.05)),
       op('Música', faixa('musica', 0, 1, 0.05)),
+      op('Tamanho da interface', escolha('interface', [[0.85, 'Pequeno'], [1, 'Normal'], [1.15, 'Grande']])),
       op('Zoom inicial da câmera', escolha('zoomInicial', CONFIG.ZOOM_DEGRAUS.map((z) => [z, z + '×']))),
       op('Tremor de tela', marca('tremor')),
       op('Dicas de controle', marca('dicas')),

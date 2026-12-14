@@ -72,6 +72,8 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
   jogador.arma = origem.arma;
   jogador.escudo = origem.escudo;
   for (const [id, q] of origem.kit) inventario.adicionar(id, q);
+  // bolsa do peregrino: todo mundo começa com um pouco mais para não morrer na primeira briga (o save, se houver, substitui)
+  for (const [id, q] of [['atadura', 2], ['pao', 1]]) inventario.adicionar(id, q);
   for (const id of origem.veste ?? []) jogador.equip[ARMADURAS[id].espaco] = id;
   habilidades.niveis[origem.no] = 1; habilidades.usos[origem.no] = 0;
 
@@ -128,6 +130,20 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
       const perto = mundo.itensChao.find((it) => it.id === id && Math.hypot(it.x - x, it.y - y) < T * 0.6 && it.qtd + qtd <= ITENS[id].pilha);
       if (perto) perto.qtd += qtd;
       else mundo.itensChao.push({ id, qtd, x: x + (Math.random() - 0.5) * T * 0.6, y: y + (Math.random() - 0.5) * T * 0.6 });
+    },
+
+    // Experiência do personagem. Subir de nível: +1 ponto de habilidade,
+    // +3% de dano, cura parte da vida e o fôlego, e um aviso grande na tela.
+    ganharXp(q, motivo) {
+      if (!q) return;
+      hud.mostrarXp?.(q, motivo);
+      const subiu = habilidades.ganharXp(q);
+      if (!subiu) return;
+      sobrevivencia.vida = Math.min(100, sobrevivencia.vida + 35);
+      sobrevivencia.folego = 100;
+      som.tocar('sino'); som.tocar('agua_benta', { vol: 0.6 });
+      hud.subiuNivel?.(habilidades.nivelPersonagem);
+      hud.avisar(`Nível ${habilidades.nivelPersonagem}! +1 ponto de habilidade (K) e +3% de dano`, 'habilidade');
     },
 
     // Bestiário: cada nota nova vale 1 ponto de habilidade
@@ -605,6 +621,7 @@ export function criarPartida({ assets, entrada, render, toque, opcoes, personage
       jogo.lugaresVistos.add(lugar.nome);
       const msg = habilidades.lugarDescoberto();
       if (msg) hud.avisar(msg);
+      if (jogo.lugaresVistos.size > 1) jogo.ganharXp(8, 'lugar novo');
       const r = hud.relogio(jogo);
       diario.visitar(lugar.nome, lugar.tipo, r.dia);
       const g = ['capela', 'igreja', 'mosteiro'].includes(lugar.tipo) ? 'lugar_sagrado' : lugar.tipo === 'cidade' ? 'lugar_cidade'

@@ -11,6 +11,7 @@
 import { CONFIG } from '../config.js';
 import { Necrotico, passavel } from './necroticos.js';
 import { som } from '../nucleo/som.js';
+import { Recruta } from '../entidades/recruta.js';
 
 const T = CONFIG.TILE;
 const DURACAO_VIGILIA = 120;        // s
@@ -123,7 +124,7 @@ export class Campanha {
     if (this.t < 0.5 || this.fim) return;
     this.t = 0;
     let avancou = false;
-    while (this.capitulo && this.capitulo.pronto(jogo, this)) { this.i++; avancou = true; this.aoComecar(); }
+    while (this.capitulo && this.capitulo.pronto(jogo, this)) { this.i++; avancou = true; jogo.ganharXp?.(40, 'capítulo'); this.aoComecar(); }
     if (avancou) {
       som.tocar('sino');
       const c = this.capitulo;
@@ -134,7 +135,18 @@ export class Campanha {
   aoComecar() {
     const c = this.capitulo;
     if (c?.id === 'noite') this.diaInicio = this.jogo.diasVividos ?? 0;
-    if (c?.id === 'abrigo') this.pecasInicio = this.pecas;
+    if (c?.id === 'abrigo') { this.pecasInicio = this.pecas; this.darEscudeiro(); }
+  }
+
+  // Depois da conversa com o capitão, um soldado do Burgo passa a seguir o
+  // jogador: ensina cedo a parte de companheiros e ajuda na primeira noite.
+  darEscudeiro() {
+    const jogo = this.jogo, F = jogo.faccao;
+    if (this.marcos.has('escudeiro') || !F) return;
+    this.marco('escudeiro');
+    const j = jogo.jogador;
+    F.recrutas.push(new Recruta({ nome: 'Baltasar', sprite: 'pers_guard_1', x: j.x + T, y: j.y + T, arma: 'lanca', moral: 3 }));
+    jogo.hud.avisar('O capitão mandou o soldado Baltasar com você. E perto dele dá ordens.', 'habilidade');
   }
 
   // ---------- altar e vigília ----------

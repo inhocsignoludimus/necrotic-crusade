@@ -103,7 +103,20 @@ export class Habilidades {
     this.pontos = FONTES_DE_PONTOS.INICIAIS;
     this.ganhos = { dias: 0, lugares: 0, bestiario: 0 };   // de onde vieram os pontos
     this.lugaresDescobertos = 0;
+    this.xp = 0;               // experiência dentro do nível atual
+    this.nivelPersonagem = 1;
   }
+
+  // ---- nível do personagem (XP de abates, capítulos, chefes, recrutas) ----
+  xpParaSubir(n = this.nivelPersonagem) { return 40 + 35 * (n - 1); }
+  // devolve quantos níveis subiu (0 se nenhum)
+  ganharXp(q) {
+    this.xp += q; let subiu = 0;
+    while (this.xp >= this.xpParaSubir()) { this.xp -= this.xpParaSubir(); this.nivelPersonagem++; this.pontos++; subiu++; }
+    return subiu;
+  }
+  // cada nível acima do 1 dá +3% de dano
+  get bonusNivel() { return 1 + 0.03 * (this.nivelPersonagem - 1); }
 
   nivel(id) { return this.niveis[id] ?? 0; }
   tem(id) { return this.nivel(id) > 0; }
@@ -188,6 +201,6 @@ export class Habilidades {
     };
   }
 
-  paraSalvar() { return { niveis: this.niveis, usos: this.usos, pontos: this.pontos, ganhos: this.ganhos, lugaresDescobertos: this.lugaresDescobertos }; }
+  paraSalvar() { return { niveis: this.niveis, usos: this.usos, pontos: this.pontos, ganhos: this.ganhos, lugaresDescobertos: this.lugaresDescobertos, xp: this.xp, nivelPersonagem: this.nivelPersonagem }; }
   carregar(d) { Object.assign(this, d); }
 }

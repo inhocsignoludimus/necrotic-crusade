@@ -65,8 +65,10 @@ export class Horda {
       const b = m.getBioma(tx, ty)?.tipo;
       d = { pantano: 1.3, floresta: 0.9, planicie: 0.7, colinas: 0.6, deserto: 0.35, montanha: 0.3, planalto: 0.5, desfiladeiro: 0.6, costa: 0.6 }[b] ?? 0.6;
     }
-    return d * (noite ? 1.8 : 1);
+    return d * (noite ? 1.8 : 1) * this.graca();
   }
+  // trégua dos primeiros dias: os 2 primeiros dias têm menos necróticos (e mordem mais fraco, ver combate)
+  graca() { return (this.jogo.diasVividos ?? 0) < 2 ? 0.65 : 1; }
 
   sortearTipo(tx, ty, noite) {
     const m = this.jogo.mundo, l = m.lugarEm(tx, ty), b = m.getBioma(tx, ty)?.tipo;

@@ -28,9 +28,15 @@ export const BORDA = {
   botao: 3, botao_ativo: 3, botao_premido: 3, aba_ativa: 6, aba_inativa: 6, tooltip: 4, barra_moldura: 3, faixa_lugar: 12,
 };
 
-// Tela da UI para este quadro: escala e origens das âncoras (px CSS)
+// Tamanho da interface escolhido nas Opções (multiplica a escala automática)
+let MULT_UI = 1;
+export function definirEscalaUi(m) { MULT_UI = m || 1; }
+
+// Tela da UI para este quadro: escala e origens das âncoras (px CSS).
+// A escala acompanha o tamanho da janela em degraus de 0,25 (antes era só
+// inteira: numa janela de notebook ficava em 1× e tudo minúsculo).
 export function tela(l, a) {
-  const s = Math.max(1, Math.floor(Math.min(l / 640, a / 360)));
+  const s = Math.max(1, Math.round(Math.min(l / 640, a / 360) * MULT_UI * 4) / 4);
   const ox = Math.round((l - 640 * s) / 2);      // âncoras de centro (BC, TC, C)
   const oxR = l - 640 * s;                        // âncoras da direita (TR, BR)
   const oyB = a - 360 * s;                        // âncoras de baixo (BL, BC, BR)
@@ -44,7 +50,11 @@ export function tela(l, a) {
 
 // Fonte em px de tela a partir do tamanho da spec
 export function fonte(T, tam, familia = 'Alegreya', peso = 400, italico = false) {
-  const px = Math.max(8, Math.round((tam * T.s) / 3));
+  // textos miúdos da spec (12–19) crescem mais que os grandes: legíveis no PC
+  // (só a partir da escala 1,5: no celular as caixas foram medidas para o tamanho original)
+  const k = Math.min(1, Math.max(0, (T.s - 1) / 0.75));
+  const t = tam < 20 ? tam + (20 - (20 - tam) * 0.45 - tam) * k : tam;
+  const px = Math.max(T.s >= 1.5 ? 10 : 8, Math.round((t * T.s) / 3));
   return `${italico ? 'italic ' : ''}${peso} ${px}px "${familia}", Georgia, serif`;
 }
 export const F = {
@@ -85,7 +95,8 @@ export function paragrafo(ctx, T, s, x, y, larg, cor, entre, sombra = false) {
 export function nove(ctx, T, nome, x, y, w, h, b = BORDA[nome] ?? 4) {
   const img = UI.mold(nome);
   if (!img) { ctx.fillStyle = 'rgba(20,16,12,0.9)'; ctx.fillRect(x, y, w, h); return; }
-  const s = T.s, W = img.width, H = img.height, bs = b * s;
+  const s = T.s, W = img.width, H = img.height, bs = Math.round(b * s);
+  x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
   const cw = W - 2 * b, ch = H - 2 * b;
   const sx = [0, b, W - b], sw = [b, cw, b], dx = [x, x + bs, x + w - bs], dw = [bs, w - 2 * bs, bs];
   const sy = [0, b, H - b], sh = [b, ch, b], dy = [y, y + bs, y + h - bs], dh = [bs, h - 2 * bs, bs];
@@ -99,7 +110,8 @@ export function nove(ctx, T, nome, x, y, w, h, b = BORDA[nome] ?? 4) {
 export function tres(ctx, T, nome, x, y, w, h, b = BORDA[nome] ?? 6) {
   const img = UI.mold(nome);
   if (!img) return;
-  const s = T.s, W = img.width, H = img.height, bs = b * s;
+  const s = T.s, W = img.width, H = img.height, bs = Math.round(b * s);
+  x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
   ctx.drawImage(img, 0, 0, b, H, x, y, bs, h);
   ctx.drawImage(img, b, 0, W - 2 * b, H, x + bs, y, w - 2 * bs, h);
   ctx.drawImage(img, W - b, 0, b, H, x + w - bs, y, bs, h);
@@ -110,7 +122,7 @@ export function img(ctx, T, nome, x, y, alfa = 1) {
   const im = UI.mold(nome);
   if (!im) return;
   if (alfa !== 1) { ctx.save(); ctx.globalAlpha *= alfa; }
-  ctx.drawImage(im, x, y, im.width * T.s, im.height * T.s);
+  ctx.drawImage(im, Math.round(x), Math.round(y), Math.round(im.width * T.s), Math.round(im.height * T.s));
   if (alfa !== 1) ctx.restore();
 }
 

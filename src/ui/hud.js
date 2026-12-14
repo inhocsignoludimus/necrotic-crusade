@@ -24,6 +24,8 @@ export class Hud {
   constructor() {
     this.lugarAtual = null;
     this.banner = null;           // { titulo, sub, cor, t }
+    this.ganhosXp = [];           // { q, t } — "+6 XP" subindo
+    this.nivelFx = 0; this.nivelNovo = 1;
     this.versiculo = null;        // { v, t, lugar }
     this.baralho = [];            // versículos ainda não sorteados
     this.versoVisto = new Map();  // lugar -> dia em que o versículo apareceu
@@ -75,6 +77,9 @@ export class Hud {
   atualizar(dt, entrada) {
     if (entrada.apertou('F3')) this.mostrarDebug = !this.mostrarDebug;
     if (this.banner) { this.banner.t += dt; if (this.banner.t > 4.8) this.banner = null; }
+    for (const g of this.ganhosXp) g.t += dt;
+    this.ganhosXp = this.ganhosXp.filter((g) => g.t < 1.6);
+    if (this.nivelFx > 0) this.nivelFx = Math.max(0, this.nivelFx - dt);
     if (this.versiculo) { this.versiculo.t += dt; if (this.versiculo.t > 6.6) this.versiculo = null; }
     for (const m of this.mensagens) m.t += dt;
     this.mensagens = this.mensagens.filter((m) => m.t < 5);
@@ -138,6 +143,7 @@ export class Hud {
       if (this.banner) this.desenharFaixa(ctx, T);
       if (this.versiculo) this.desenharVersiculo(ctx, T);
     }
+    if (this.nivelFx > 0) this.desenharNivel(ctx, T);
 
     // minimapa + relógio (some com o inventário aberto)
     if (!ui.direito) this.desenharMinimapa(ctx, T, jogo, r);
@@ -150,11 +156,13 @@ export class Hud {
 
     // registro de eventos (BL, acima do globo de vida)
     const cores = { som: '#BECDC8', habilidade: COR.ouro, perigo: '#E07A5A', item: COR.claro };
-    ctx.font = F.italico(T, 19);
+    ctx.font = F.alegreya(T, 23, 500);
     const n = this.mensagens.length;
     this.mensagens.forEach((m, k) => {
-      const y = T.Y.b(278 - (n - 1 - k) * 10);
+      const y = T.Y.b(276 - (n - 1 - k) * 11);
       ctx.save(); ctx.globalAlpha = Math.min(1, (5 - m.t) * 1.5, m.t * 6);
+      const w = ctx.measureText(m.texto).width;
+      ctx.fillStyle = 'rgba(12,8,4,0.55)'; ctx.fillRect(T.X.tl(67), y - s, w + 6 * s, 10 * s);   // fundo para ler sobre o chão
       texto(ctx, T, m.texto, T.X.tl(70), y, cores[m.tipo] ?? COR.claro, 'left', 'top');
       ctx.restore();
     });
@@ -272,6 +280,40 @@ export class Hud {
     icone(ctx, T, r.noite ? 'lua' : 'sol', X(568), Y(72.5));
     ctx.font = F.alegreya(T, 17, 700);
     texto(ctx, T, `Dia ${r.dia} · ${r.fase} · ${r.hora}h`, X(585), Y(80.5), this.avisoNoite > 0 ? '#E0553C' : COR.claro, 'left', 'middle');
+    // nível do personagem e barra de experiência
+    const h = jogo.habilidades, fr = h.xp / h.xpParaSubir();
+    nove(ctx, T, 'tooltip', X(566), Y(89), 74 * s, 15 * s, 4);
+    ctx.font = F.cinzel(T, 16, 700);
+    const brilho = this.nivelFx > 0 ? 0.5 + 0.5 * Math.sin(this.nivelFx * 12) : 0;
+    texto(ctx, T, `Nv ${h.nivelPersonagem}`, X(569.5), Y(96.5), brilho ? '#FFF2C0' : COR.ouro, 'left', 'middle');
+    barra(ctx, T, X(590), Y(94.5), 46 * s, 4 * s, fr, COR.pal.ouro[4]);
+    if (h.pontos > 0) {
+      ctx.font = F.alegreya(T, 16, 700);
+      texto(ctx, T, `${h.pontos} ponto${h.pontos > 1 ? 's' : ''} para gastar (K)`, X(638), Y(110), Math.floor(jogo.tempo * 2) % 2 ? '#FAE8B4' : COR.ouro, 'right', 'middle');
+    }
+    // +XP subindo ao lado da barra
+    ctx.font = F.alegreya(T, 18, 700);
+    for (const g of this.ganhosXp) {
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - g.t / 1.6);
+      texto(ctx, T, `+${g.q} XP`, X(562), Y(97 - g.t * 10), COR.ouro, 'right', 'middle');
+      ctx.restore();
+    }
+  }
+
+  mostrarXp(q) { this.ganhosXp.push({ q, t: 0 }); if (this.ganhosXp.length > 4) this.ganhosXp.shift(); }
+  subiuNivel(n) { this.nivelFx = 2.5; this.nivelNovo = n; }
+
+  // aviso grande no centro: "Nível N"
+  desenharNivel(ctx, T) {
+    const s = T.s, t = 2.5 - this.nivelFx;
+    const alfa = t < 0.3 ? t / 0.3 : this.nivelFx < 0.6 ? this.nivelFx / 0.6 : 1;
+    ctx.save(); ctx.globalAlpha = alfa;
+    const y = T.Y.c(110) - t * 4 * s;
+    ctx.font = F.fraktur(T, 60);
+    texto(ctx, T, `Nível ${this.nivelNovo}`, this.cx, y, '#FFE39A', 'center', 'middle');
+    ctx.font = F.italico(T, 22);
+    texto(ctx, T, '+1 ponto de habilidade (K) · +3% de dano · vida e fôlego renovados', this.cx, y + 20 * s, COR.claro, 'center', 'middle');
+    ctx.restore();
   }
 
   desenharRecrutas(ctx, T, jogo, assets) {

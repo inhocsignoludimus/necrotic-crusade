@@ -68,7 +68,7 @@ Entra pelo manifesto, sem mexer no código. Com `src: null`, o jogo usa o texto 
 
 ## Opções
 
-Volume e música (o som chega na Etapa 2), zoom inicial, tremor de tela, dicas, controles de toque (automático, sempre ou nunca), qualidade (alta ou leve, para celular fraco) e contador de FPS. Ficam guardadas no navegador (`src/jogo/opcoes.js`).
+Volume e música, tamanho da interface (Pequeno, Normal, Grande; a escala já acompanha o tamanho da janela), zoom inicial, tremor de tela, dicas, controles de toque (automático, sempre ou nunca), qualidade (alta ou leve, para celular fraco) e contador de FPS. Ficam guardadas no navegador (`src/jogo/opcoes.js`).
 
 ## Modo mobile
 

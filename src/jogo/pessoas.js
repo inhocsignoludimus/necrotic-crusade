@@ -182,6 +182,7 @@ function recrutar(jogo, n) {
   F.mudarRep('andarilhos', 5);
   for (const a of jogo.habilidades.registrar('recrutado')) jogo.hud.avisar(a);
   jogo.hud.avisar(`${n.nome} agora segue você (E perto dele dá ordens)`, 'habilidade');
+  jogo.ganharXp?.(15, 'companheiro');
   jogo.escrever('recrutado', { quem: n.nome });
   jogo.ui.fecharEsquerdo();
 }

@@ -2,6 +2,7 @@
 // NECROTIC CRUSADE: CRUCIATA MORTUORUM
 // PONTO DE ENTRADA — abertura, menus, partida, pausa, morte e salvamento.
 // =====================================================================
+import { definirEscalaUi } from './ui/ui9.js';
 import { carregarAssets } from './assets/carregador.js';
 import { gerarArteCodigo } from './render/arteCodigo.js';
 import { iniciarLoop } from './nucleo/loop.js';
@@ -45,6 +46,7 @@ async function iniciar() {
     canvas.style.cursor = usarToque(opcoes) ? 'default' : 'none';
     som.definirVolume(opcoes.volume);
     som.definirMusica(opcoes.musica ?? 0.5);
+    definirEscalaUi(opcoes.interface ?? 1);
     if (jogo) { jogo.hud.mostrarFps = opcoes.fps; jogo.camera.semTremor = !opcoes.tremor; }
   };
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.8 — Leitura, níveis e um começo mais justo — 14 dez 2026
+- Interface maior no PC: a escala acompanha a janela em degraus de 0,25 (antes só subia em números inteiros e ficava em 1× em notebooks). Nova opção "Tamanho da interface" (Pequeno, Normal, Grande). Textos miúdos e avisos ficaram maiores e com fundo.
+- Níveis do personagem: XP por necrótico abatido, capítulo concluído, chefe, companheiro recrutado e lugar novo. Barra "Nível" abaixo do relógio, "+XP" na tela e aviso grande ao subir: +1 ponto de habilidade, +3% de dano, vida e fôlego renovados.
+- Começo mais justo: nos 2 primeiros dias há menos necróticos e as mordidas doem menos; todos começam com 2 ataduras e 1 pão a mais; depois da conversa com o Capitão Ordonho, o soldado Baltasar passa a seguir você.
+- Telhados ficam translúcidos quando você chega perto da casa ou passa atrás dela (e somem ao entrar).
+- Menu diz o que o jogo é: RPG de sobrevivência.
+
 ## v8.7 — Som de verdade — 11 dez 2026
 - Efeitos gravados (ElevenLabs): golpe, acerto, acerto em metal, bloqueio, dor, grito, rosnado, queda, passos, porta, porta quebrando, sino, relincho, galope, água benta e morte do chefe; 4 variações cada, com tom levemente sorteado.
 - Ambiente em loop: vento e pássaros de dia, grilos e gemidos distantes à noite, com troca suave às 20h.

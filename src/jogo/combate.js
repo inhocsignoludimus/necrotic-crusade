@@ -26,6 +26,10 @@ const GRAU = Math.PI / 180;
 const MUNICAO = { flecha: 'flechas', virote: 'virotes' };
 const PECAS_SET = ['peitoral_valdemonte', 'elmo_valdemonte', 'manoplas_valdemonte', 'grevas_valdemonte'];
 
+
+// experiência por necrótico abatido (chefes à parte)
+const XP_ABATE = { comum: 6, noturno: 10, inchado: 10, arauto: 22, cavaleiro: 30 };
+
 export class Combate {
   constructor(jogo) {
     this.jogo = jogo;
@@ -94,7 +98,7 @@ export class Combate {
       acertou++;
       const evento = EVENTO_ACERTO[j.arma] ?? EVENTO_ACERTO[arma.base];
       const no = { acerto_lamina: 'laminas', acerto_impacto: 'impacto', acerto_haste: 'haste' }[evento];
-      let dano = arma.dano * (0.9 + Math.random() * 0.2) * (1 + 0.12 * (no ? hab.nivel(no) : 0));
+      let dano = arma.dano * (0.9 + Math.random() * 0.2) * (1 + 0.12 * (no ? hab.nivel(no) : 0)) * hab.bonusNivel;
       // só a Bênção da Arma dobra o dano; arma/set lendário "benta" apenas conta como bento
       const bento = this.armaBenta || !!arma.benta || !!jogo.equipResumo?.bento;
       if (this.armaBenta) dano *= 2;
@@ -221,7 +225,7 @@ export class Combate {
   // ---------- dano no sobrevivente ----------
   morder(n) {
     const d = n.def;
-    this.ferirJogador(n, d.dano * (0.85 + Math.random() * 0.3), { ang: Math.atan2(this.jogo.jogador.y - n.y, this.jogo.jogador.x - n.x), empurrao: 0.4, sangue: d.mordida.sangue, doenca: d.mordida.doenca });
+    this.ferirJogador(n, d.dano * (0.85 + Math.random() * 0.3) * ((this.jogo.diasVividos ?? 0) < 2 ? 0.7 : 1), { ang: Math.atan2(this.jogo.jogador.y - n.y, this.jogo.jogador.x - n.x), empurrao: 0.4, sangue: d.mordida.sangue, doenca: d.mordida.doenca });
   }
 
   ferirJogador(fonte, dano, { ang = 0, empurrao = 0, sangue = 0, doenca = 0 } = {}) {
@@ -270,6 +274,7 @@ export class Combate {
   // ---------- mortes e achados ----------
   aoMorrer(n, opts = {}) {
     const jogo = this.jogo, hab = jogo.habilidades;
+    jogo.ganharXp?.(n.errante ? 100 : n.chefe ? 150 : (XP_ABATE[n.tipo] ?? 6), n.chefe ? 'chefe' : null);
     som.tocar(n.tipo === 'inchado' ? 'estouro' : 'queda', { dist: n.distJog(jogo) });
     jogo.anotarBestiario?.('abate', n.tipo);
     jogo.faccao?.evento('abate', n.tipo);

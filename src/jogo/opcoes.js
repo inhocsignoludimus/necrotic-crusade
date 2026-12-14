@@ -13,6 +13,7 @@ export const PADRAO = {
   toque: 'auto',        // 'auto' | 'sempre' | 'nunca'
   qualidade: 'alta',    // 'alta' (tela retina) | 'leve' (1x, para celular fraco)
   fps: false,           // contador de fps no canto
+  interface: 1,         // tamanho da interface: 0.85 | 1 | 1.15 (sobre a escala automática)
 };
 
 export function carregarOpcoes() {

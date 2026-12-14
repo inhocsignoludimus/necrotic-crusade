@@ -275,14 +275,18 @@ export class Renderizador {
     const dentroDe = this.mundo.predioEm(Math.floor(jx / T), Math.floor(jy / T));
     const k = 1 - Math.exp(-10 * dt);
     const beiral = Math.round(T * 0.25);
+    const perto = 1.5 * T;   // a esta distância da casa (ou atrás dela) o telhado fica translúcido
     for (const p of this.mundo.predios) {
       const alvo = p === dentroDe ? 0 : 1;
-      p.alfaTelhado += (alvo - p.alfaTelhado) * k;
+      p.alfaTelhado += (alvo - p.alfaTelhado) * k;   // a luz usa este (dentro x fora)
       const x = p.x * T - beiral, y = p.y * T - beiral * 2, w = p.w * T + beiral * 2, h = p.h * T + beiral * 2;
+      const junto = jx > x - perto && jx < x + w + perto && jy > y - perto && jy < y + h + perto;
+      const alvoVis = p === dentroDe ? 0 : junto ? 0.35 : 1;
+      p.alfaVisivel = (p.alfaVisivel ?? 1) + (alvoVis - (p.alfaVisivel ?? 1)) * k;
       if (x > v.x1 || y > v.y1 || x + w < v.x0 || y + h < v.y0) continue;
-      if (!p.telhado || p.alfaTelhado < 0.02) continue;
+      if (!p.telhado || p.alfaVisivel < 0.02) continue;
       ctx.save();
-      ctx.globalAlpha = p.alfaTelhado;
+      ctx.globalAlpha = p.alfaVisivel;
       this.assets.desenharTelhado(ctx, p.telhado, x, y, w, h, T, { cruz: p.tipo === 'capela' || p.tipo === 'igreja' });
       ctx.restore();
     }
