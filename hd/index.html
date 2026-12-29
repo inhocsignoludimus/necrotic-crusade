@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head
+    ><script src="js/storage09.js"></script>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" /><meta
+      name="apple-mobile-web-app-capable"
+      content="yes"
+    /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0c0a09" /><link rel="apple-touch-icon" href="assets/icon-192.png" /><link rel="icon" type="image/png" href="assets/icon-192.png" />
+    <title>Necrotic Crusade · Cruciata Mortuorum</title>
+    <link rel="stylesheet" href="css/estilo-01.css" />
+    <link rel="stylesheet" href="css/estilo-02.css" />
+  <link rel="stylesheet" href="css/mapa61.css"><link rel="stylesheet" href="css/papel62.css"></head>
+  <body>
+    <script src="js/bootstrap.js"></script>
+
+    <div id="screen-splash" class="front">
+      <div class="logo-wrap">
+        <img id="logo-seal" src="assets/logo-seal.png" alt="In Hoc Signo Ludimus seal" />
+        <div class="logo-name">IN HOC SIGNO</div>
+        <div class="logo-sub">LUDIMUS</div>
+        <div class="logo-motto">neste sinal, jogamos</div>
+        <div class="presents">presents</div>
+      </div>
+    </div>
+
+    <div id="screen-title" class="front">
+      <canvas id="title-art"></canvas>
+      <div class="title-box">
+        <h1 class="game-title">NECROTIC CRUSADE</h1>
+        <div class="tagline">The grid is dead. Only people remain.</div>
+        <div class="menu">
+          <button id="t-new">New Game</button>
+          <button id="t-saves">Saved Game</button>
+          <button id="t-options">Options</button>
+          <button id="t-credits">Credits</button>
+          <button id="t-fs">⛶ Fullscreen</button>
+        </div>
+      </div>
+      <div class="studio-tag">In Hoc Signo Ludimus · v1.14.2</div>
+      <div id="front-saves" class="front-pop"
+        ><div class="create-box">
+          <h2>Saved Game</h2><p id="saves-info"></p>
+          <button class="start alt" id="btn-continue" style="display: none">Continue</button>
+          <button class="linkbtn" id="btn-import-title">Import a save file…</button>
+          <button class="linkbtn" id="saves-close">Close</button>
+        </div></div
+      >
+      <div id="front-options" class="front-pop"
+        ><div class="create-box">
+          <h2>Options</h2>
+          <label class="opt"><input type="checkbox" id="o-shake" /> Screen shake</label>
+          <label class="opt"><input type="checkbox" id="o-blood" /> Blood effects</label>
+          <label class="opt"><input type="checkbox" id="o-tips" /> Show tips</label>
+          <label class="opt"
+            >Driving
+            <select id="o-steer"
+              ><option value="easy">Easy — point where to go</option
+              ><option value="classic">Classic — W gas, A/D steer</option></select
+            ></label
+          >
+          <div class="slider-row"
+            >Sound volume <input type="range" id="o-vol" min="0" max="100" step="5" /><b id="o-vol-v"
+              >70%</b
+            ></div
+          >
+          <div class="slider-row"
+            >Loot amount <input type="range" id="o-loot" min="10" max="300" step="10" /><b id="o-loot-v"
+              >100%</b
+            ></div
+          >
+          <label class="opt"
+            >Day length
+            <select id="o-day"
+              ><option value="normal">Normal (8 min)</option
+              ><option value="long">Long (16 min)</option></select
+            ></label
+          >
+          <div class="controls-help"
+            >Keyboard & mouse: WASD move · Shift run · E use / talk / drive · hold RIGHT mouse to aim, LEFT to
+            attack · I bag · B build · C craft · M map · H health · Shift+H home · Esc menu<br />Loot amount changes how
+            much you find in every container you search (affects searches from now on).<br />Touch: drag on
+            the left to move · USE · ATTACK · RUN · on-screen buttons</div
+          >
+          <button class="linkbtn" id="options-close">Close</button>
+        </div></div
+      >
+      <div id="front-credits" class="front-pop"
+        ><div class="create-box credits">
+          <img
+            src="assets/logo-seal.png"
+            alt=""
+            style="
+              width: 96px;
+              display: block;
+              margin: 0 auto 10px;
+              filter: drop-shadow(0 0 12px rgba(255, 140, 80, 0.35));
+            "
+          />
+          <h2>Credits</h2>
+          <p
+            ><b>AFTER LIGHT</b><br />an In Hoc Signo Ludimus game<br /><i
+              style="font-family: &quot;Cormorant Garamond&quot;, serif; color: #9a8e7c"
+              >neste sinal, jogamos</i
+            ></p
+          >
+          <p>Created by<br /><b>Rodrigo Torquato Mazzoli</b></p>
+          <p>Prototype programming and pixel art generated with Claude (Anthropic)</p>
+          <p>Fonts: Pixelify Sans (Google Fonts)</p>
+          <button class="linkbtn" id="credits-close">Close</button>
+        </div></div
+      >
+    </div>
+
+    <div id="screen-story" class="front">
+      <div class="story-box">
+        <canvas id="story-art" width="320" height="150"></canvas>
+        <div id="story-text"></div>
+        <div class="story-nav"
+          ><span id="story-step"></span><button class="linkbtn" id="story-skip">Skip</button
+          ><button class="start" id="story-next">Next ▸</button></div
+        >
+      </div>
+    </div>
+
+    <div id="screen-create" style="display: none">
+      <div class="create-box">
+        <h1>AFTER LIGHT</h1>
+        <div class="subtitle">The grid is dead. Only people remain.</div>
+        <label>Character Name</label>
+        <input type="text" id="char-name" maxlength="20" value="Alex" />
+        <label>Character</label>
+        <div class="look-row">
+          <button class="seg" id="sex-m">Male</button><button class="seg" id="sex-f">Female</button>
+          <button class="seg rand" id="btn-rand">🎲 Randomize</button>
+        </div>
+        <div class="look-box"
+          ><canvas id="preview" width="96" height="38"></canvas><div id="look-desc"></div
+        ></div>
+        <label>Difficulty</label>
+        <div class="look-row" id="diff-row"
+          ><button class="seg" data-d="casual">Casual</button
+          ><button class="seg" data-d="normal">Normal</button
+          ><button class="seg" data-d="survivor">Survivor</button></div
+        >
+        <div id="diff-desc" class="diff-desc"></div>
+        <label>Starting Location</label>
+        <div class="spawn-row"
+          ><canvas id="spawn-map" width="150" height="211"></canvas>
+          <div class="spawn-side"
+            ><select id="spawn-sel"></select
+            ><div id="spawn-desc"></div></div
+        ></div>
+        <label>Choose up to 2 Professions</label>
+        <div class="selected-count" id="selected-count">0 / 2 selected</div>
+        <div class="professions" id="professions"></div>
+        <button class="start" id="btn-start" disabled>Start Surviving</button>
+        <button class="linkbtn" id="create-back">◂ Back to the title screen</button>
+        <div class="controls-help" id="controls-help">
+          WASD — move &nbsp;·&nbsp; Shift — run &nbsp;·&nbsp; E — open / search<br />
+          Hold RIGHT mouse — aim &nbsp;·&nbsp; LEFT click — attack (hold to keep attacking)<br />
+          1 ranged · 2 melee · 3–0 supplies · F lantern · R ammo · I — bag · B — build (Q switches category) · C — craft · M — map · H — health · Shift+H — home ·
+          Esc — menu / save<br />
+          E next to a vehicle — drive / trunk / fuel · in a vehicle: W/S throttle, A/D steer, E get out · E
+          next to people — talk / trade / recruit
+        </div>
+      </div>
+    </div>
+
+    <div id="hud"><div id="prayer04" hidden></div>
+      <div id="stats" class="panel">
+        <div id="who">Alex<small>—</small></div>
+        <div class="stats-row"
+          ><div class="stats-bars">
+            <div class="stat"
+              >HEALTH<div class="bar"><div id="bar-health"></div></div
+            ></div>
+            <div class="stat"
+              >THIRST<div class="bar"><div id="bar-thirst"></div></div
+            ></div>
+            <div class="stat"
+              >HUNGER<div class="bar"><div id="bar-hunger"></div></div
+            ></div>
+            <div class="stat"
+              >STAMINA<div class="bar"><div id="bar-stamina"></div></div
+            ></div> </div
+          ><canvas id="mini-body" width="64" height="92" title="Body — tap for health details"></canvas
+        ></div>
+        <div id="conds"></div>
+        <div id="weap">—</div>
+      </div>
+      <div id="clock" class="panel">
+        <span id="clock-day">Day 1</span> · <span id="clock-time">17:00</span>
+        <small id="clock-period">Evening</small>
+        <small id="clock-place">—</small>
+        <div class="hudbtns"
+          ><button id="btn-map">MAP</button><button id="btn-bag">BAG</button
+          ><button id="btn-build">BUILD</button><button id="btn-craft">CRAFT</button
+          ><button id="btn-menu">MENU</button><button id="btn-skip">+3h</button
+          ><button id="btn-fs" title="Fullscreen">⛶</button></div
+        >
+      </div>
+      <div id="toasts"></div>
+      <div id="tip"><b>TIP</b><span id="tip-text"></span><button id="tip-x">✕</button></div>
+      <div id="build-info"></div>
+      <div id="hotbar" class="panel"></div>
+      <div id="touch">
+        <div id="joy"><div id="knob"></div></div>
+        <div id="joy-hint">drag here to move</div>
+        <div class="tbtn" id="btn-atk">ATTACK</div>
+        <div class="tbtn" id="btn-use">USE</div>
+        <div class="tbtn" id="btn-run">RUN</div>
+        <div class="tbtn" id="btn-scope">SCOPE</div>
+      </div>
+    </div>
+
+    <div id="dead">
+      <div class="create-box">
+        <h1>YOU DIDN'T MAKE IT</h1>
+        <p id="dead-text"></p>
+        <div id="dead-stats"></div>
+        <button class="start" id="btn-respawn">Get up again</button>
+        <p id="dead-note"></p>
+        <button class="linkbtn" id="btn-again">Quit to the title screen</button>
+      </div>
+    </div>
+
+    <canvas id="game"></canvas>
+    <canvas id="worldmap"></canvas>
+    <div id="map-ui"
+      ><span>WORLD MAP</span><button id="map-zout">−</button><button id="map-zoom">Zoom: world</button
+      ><button id="map-zin">+</button><button id="map-home">Mark home here (Shift+H)</button
+      ><button id="map-close">Close (M)</button
+      ><span class="legend">Tap: drop / remove a marker · Pinch, scroll or +/− to zoom · Drag to move</span>
+      <span class="legend"
+        ><i style="background: #6ad06a"></i>Home/community <i style="background: #e04a3a"></i>Raider camp
+        <i style="background: #e8c050"></i>Trader <i style="background: #f0e6d6"></i>City
+        <i style="background: #cfc4b4"></i>Town <i style="background: #e8c070"></i>Gated community
+        <i style="background: #9ab060"></i>Military base
+        <i style="background: #ff4a3a; border-radius: 50%"></i>You</span
+      ></div
+    >
+    <div id="hurt"></div>
+    <div id="fade"></div>
+    <input
+      type="file"
+      id="import-file"
+      accept=".json,.txt,application/json,text/plain"
+      style="display: none"
+    />
+
+    <div id="inv-panel" class="gpanel"
+      ><div class="gbox wide">
+        <div class="ghead"
+          ><b>CRUSADER</b
+          ><span class="tabs"
+            ><button class="tab on" id="inv-tab-bag">Inventory</button
+            ><button class="tab" id="inv-tab-health">Health</button
+            ><button class="tab" id="inv-to-craft">Crafting (C)</button></span
+          ><button id="inv-close">Close (I)</button></div
+        >
+        <div class="inv-cols">
+          <div class="icol body-col" id="inv-health">
+            <div class="health-wrap">
+              <div
+                ><canvas id="body-cv" width="128" height="184"></canvas
+                ><div class="hint">Tap a body part, then a treatment</div></div
+              >
+              <div class="health-side"
+                ><div id="body-vitals"></div><div class="glabel">TREAT</div><div id="med-acts"></div
+              ></div>
+            </div>
+          </div>
+          <div class="icol main-col" id="inv-main">
+            <div class="gear-row" id="inv-wear"></div>
+            <div class="glabel">SHORTCUTS <small>Drag or select + press 1–0 · Right-click to clear 3–0</small></div><div class="grid" id="quick20"></div><div class="glabel">POCKETS</div
+            ><div class="grid" id="inv-hot"></div>
+            <div class="glabel bag-head"
+              ><span id="bag-label">BACKPACK</span><button id="inv-sort">⇅ Sort</button></div
+            ><div class="grid" id="inv-bag"></div>
+            <div id="bag-note"></div>
+            <div id="inv-detail"
+              ><div id="inv-icon"></div><div><div id="inv-info"></div><div id="inv-acts"></div></div
+            ></div>
+          </div>
+          <div class="icol store-col" id="inv-store-wrap"
+            ><div class="glabel" id="inv-store-title">STORAGE</div><div class="grid g6" id="inv-store"></div
+            ><div id="inv-store-acts"></div
+          ></div>
+        </div> </div
+    ></div>
+    <div id="trade-panel" class="gpanel"
+      ><div class="gbox wide">
+        <div class="ghead"
+          ><b id="trade-title">TRADING</b><span id="trade-cash"></span
+          ><button id="trade-close">Close</button></div
+        >
+        <div class="inv-cols"
+          ><div class="icol main-col"
+            ><div class="glabel">THEIR GOODS</div><div id="trade-buy" class="tlist"></div
+          ></div>
+          <div class="icol main-col"
+            ><div class="glabel">YOUR ITEMS</div><div id="trade-sell" class="tlist"></div></div
+        ></div> </div
+    ></div>
+    <div id="act-panel" class="gpanel"
+      ><div class="gbox narrow"
+        ><div class="ghead"><b id="act-title">—</b><button id="act-close">✕</button></div
+        ><div id="act-list"></div></div
+    ></div>
+
+    <div id="craft-panel" class="gpanel"
+      ><div class="gbox">
+        <div class="ghead"><b>CRAFTING</b><button id="craft-close">Close (C)</button></div>
+        <div class="tabs ctabs" id="craft-tabs"></div>
+        <div id="craft-list"></div> </div
+    ></div>
+
+    <div id="menu-panel" class="gpanel"
+      ><div class="gbox narrow">
+        <div class="ghead"><b>PAUSED</b></div>
+        <button class="mbtn" id="m-resume">Resume</button>
+        <button class="mbtn" id="m-sites44" style="display:none">Community businesses (F7)</button>
+        <button class="mbtn" id="m-save">Save game (F5)</button>
+        <button class="mbtn" id="m-load">Load last save</button>
+        <button class="mbtn" id="m-export">Export save file</button>
+        <button class="mbtn" id="m-import">Import save file</button>
+        <button class="mbtn" id="m-home">Mark this place as home (Shift+H)</button>
+        <button class="mbtn" id="m-skip">Skip 3 hours (testing)</button>
+        <div class="slider-row"
+          >Sound <input type="range" id="m-vol" min="0" max="100" step="5" /><b id="m-vol-v">70%</b></div
+        >
+        <div class="slider-row"
+          >Loot <input type="range" id="m-loot" min="10" max="300" step="10" /><b id="m-loot-v">100%</b></div
+        >
+        <button class="mbtn" id="m-quit">Quit to title</button>
+        <div id="save-status">Not saved yet this session.</div>
+        <div id="export-box" style="display: none">
+          <textarea id="export-text" readonly></textarea
+          ><button class="mbtn" id="export-copy">Copy save text</button
+          ><button class="mbtn" id="export-file">Save as .txt file</button></div
+        >
+      </div></div
+    >
+
+    <script src="js/world.js"></script>
+    <script src="js/vehicles.js"></script>
+    <script src="js/decor.js"></script>
+    <script src="js/survival.js"></script>
+    <script src="js/npc.js"></script>
+    <script src="js/game18.js"></script>
+    <script src="js/life.js"></script>
+    <script src="js/military.js"></script>
+    <script src="js/attach.js"></script>
+    <script src="js/qol.js"></script>
+    <script src="assets/audio27/bank-gpt.js"></script>
+    <script src="js/captions32.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/zombies15.js"></script>
+    <script src="js/lawyer.js"></script>
+    <script src="js/towers.js"></script>
+    <script src="js/trade.js"></script>
+    <script src="js/expand.js"></script>
+    <script src="js/island3.js"></script>
+    <script src="js/factions.js"></script>
+    <script src="js/recife_data.js"></script>
+    <script src="js/recife.js"></script>
+    <script src="js/saves.js"></script>
+    <script src="js/base.js"></script>
+    <script src="js/arms.js"></script>
+    <script src="js/skills.js"></script>
+    <script src="js/base2.js"></script>
+    <script src="js/anim18.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/fuel.js"></script>
+    <link rel="stylesheet" href="css/estilo-03.css" />
+    <script src="js/ambient09.js"></script>
+    <link rel="stylesheet" href="css/estilo-04.css" />
+    <div id="al03" hidden
+      ><section
+        ><header>AFTER LIGHT / CEDAR 62</header><h2>Movement study</h2>
+        <canvas width="184" height="55"></canvas
+        ><div>Front · Right · Back · Left</div><button>Run</button
+        ><button>AK-47</button><button>Back to game</button
+        ><small>Preview only. Press F3 to toggle.</small></section
+      ></div
+    >
+    <script src="js/study18.js"></script>
+<link rel="stylesheet" href="css/parish.css"><script src="js/parish09.js"></script><script src="js/launch09.js"></script>
+<script src="js/terrain05.js"></script>
+<script src="js/edges06.js"></script><script src="js/castle06.js"></script>
+<script src="js/military06.js"></script>
+<script src="js/bridges09.js"></script>
+<script src="js/roofs07.js"></script><script src="js/port07.js"></script><script src="js/rail07.js"></script><script src="js/plaza07.js"></script>
+<script src="js/lojas08.js"></script><script src="js/civicos08.js"></script><script src="js/exterior09.js"></script><script src="js/hall09.js"></script>
+<script src="js/beto09.js"></script><script src="js/public09.js"></script><script src="js/shops09.js"></script><script src="js/roof09.js"></script>
+<script src="js/district09.js"></script>
+<script src="js/med10.js"></script><script src="js/cops10.js"></script><script src="js/stores10.js"></script><script src="js/fire10.js"></script><script src="js/tour10.js"></script>
+<script src="js/people15.js"></script>
+<script src="js/homes13.js"></script>
+<script src="js/aftermath14.js"></script>
+<script src="js/access16.js"></script>
+<script src="js/levels17.js"></script>
+<link rel="stylesheet" href="css/hud19.css"><script src="js/hud19.js"></script>
+<link rel="stylesheet" href="css/work21.css"><script src="js/work21.js"></script>
+  <script src="js/weather18.js"></script><script src="js/catalog22.js"></script><link rel="stylesheet" href="css/survivor24.css"><script src="js/survivor24.js"></script><link rel="stylesheet" href="css/field25.css"><script src="js/field25.js"></script><link rel="stylesheet" href="css/front26.css"><script src="js/interiors33.js"></script><script src="js/evac38.js"></script><script src="js/verges37.js"></script><script src="js/shelters42.js"></script><script src="js/rooms43.js"></script><script src="js/streets39.js"></script><script src="js/blackridge50.js"></script><script src="js/commerce44.js"></script><script src="js/community45.js"></script><script src="js/moon55.js"></script><script src="js/night36.js"></script><script src="js/night34.js"></script><script src="js/blackridge51.js"></script><script src="js/blackridge52.js"></script><script src="js/receipts54.js"></script><script src="js/performance54.js"></script><script src="js/contractArt56.js"></script><script src="js/grid53.js"></script><script src="js/dispatchArt55.js"></script><script src="js/service55.js"></script><script src="js/cargoArt57.js"></script><script src="js/cargo57.js"></script><script src="js/diretor60.js"></script><script src="js/legado60.js"></script><script src="js/luz61.js"></script><script src="js/igreja61.js"></script><script src="js/mapa61.js"></script><script src="js/familia61.js"></script><script src="js/defesas62.js"></script><script src="js/encontros62.js"></script><script src="js/base62.js"></script><script src="js/troca62.js"></script><script src="js/necro01.js"></script><script src="js/necro_mapa.js"></script><script src="js/necro02.js"></script><script src="js/necro03.js"></script><script src="js/necro04.js"></script><script src="js/necro05.js"></script><script src="js/necro06.js"></script><script src="js/necro07.js"></script><script src="js/necro08.js"></script><script src="js/necro09.js"></script><script src="js/necro10.js"></script><script src="js/necro11.js"></script><script src="js/necro12.js"></script><script src="js/necro13.js"></script><script src="js/necro14.js"></script><script src="js/necro15.js"></script>
+    <script src="js/front26.js"></script><script src="js/transacao58.js"></script><link rel="stylesheet" href="css/necro-hud.css"></body>
+</html>

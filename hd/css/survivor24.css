@@ -1,0 +1,48 @@
+#inv-panel{background:#070d0eb8;backdrop-filter:blur(3px)}
+#inv-panel .gbox.wide{width:min(1050px,95vw);background:#111819f7;color:#ece9dc;border:1px solid #596362;border-radius:13px;box-shadow:0 20px 70px #0009;font:clamp(14px,1vw,17px) Arial;padding:1.45em;max-height:92vh}
+#inv-panel .gbox:has(#inv-store-wrap[style*="block"]){width:min(1300px,96vw)}
+#inv-panel .ghead{font:inherit;letter-spacing:.14em;color:#e9e7da;padding-bottom:.9em;border-bottom:1px solid #435051;margin-bottom:1em}
+#inv-panel button,#inv-panel .slot{font:inherit;font-size:.95em;background:#1a2224;border:1px solid #3b4646;color:#d5d6ca;cursor:pointer;border-radius:6px;padding:.5em .8em}
+#inv-panel :is(button,.slot):hover,#inv-panel :is(.on,.sel,.eq,.main,.active24){background:#392f20;border-color:#d7a552;color:#f4c37a}
+#inv-panel .slot{display:flex;align-items:center;justify-content:center;padding:0;width:100%;height:auto;aspect-ratio:1;position:relative}
+#inv-panel .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.4em}
+#inv-panel .grid.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+#inv-panel .slot .ico19{width:48%;height:48%}
+#inv-panel .ico19{width:1.55em;height:1.55em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#inv-panel .slot .k,#inv-panel .slot .q{font:600 .8em monospace;color:#dfd9c5}
+#inv-panel .glabel,#inv-panel h3{margin:1.1em 0 .7em;font:600 .84em Arial;letter-spacing:.13em;color:#d5b57e;text-transform:uppercase}
+#inv-panel h3,#inv-main>.glabel:first-child{margin-top:0}
+#inv-panel .glabel small{letter-spacing:0;font:normal 1em Arial;color:#9faaa9;text-transform:none;margin-left:1em}
+#inv-panel #quick20 button:nth-child(-n+2){border-color:#95764c}
+#inv-panel #figure24,#inv-panel .store-col,#inv-panel .body-col{background:#161e20;border:1px solid #303c3c;border-radius:9px;box-sizing:border-box;padding:1em}
+#figure24{width:28%}
+#model24,#chart24{background:radial-gradient(ellipse,#34403f,transparent 69%);text-align:center}
+#inv-panel .human24{height:min(24vh,216px);width:auto;stroke:#131c1c;stroke-width:.36;overflow:visible}
+#inv-panel #inv-wear{display:grid;grid-template-columns:1fr 1fr;gap:.45em;margin-top:.7em}
+#inv-panel .gear{display:flex;flex-direction:row;justify-content:flex-start;gap:.5em;font:normal .85em Arial;color:#c4c9c2;letter-spacing:0}
+#inv-panel .gear:last-of-type,#inv-panel .gear:nth-child(5),#inv-panel .cap{grid-column:1/-1}
+#inv-panel .gear .slot{width:2.9em;flex:none}
+#inv-panel .cap{font:normal .9em/1.5 Arial;color:#c7c9bc;min-width:0}
+#inv-panel .wallet{color:#ecc37b}
+#inv-panel .cap .bar{height:3px;margin-bottom:4px}
+#inv-panel .store-col{width:27%}
+#inv-panel #inv-detail{border-top:1px solid #384443;color:#c9cec7;min-height:3em;line-height:1.45}
+#inv-panel #inv-icon{background:none;border:0;color:#ebbc74;font-size:1.6em}
+#inv-panel :is(#inv-info,.desc,#bag-note,#inv-info small){font:normal .94em/1.45 Arial;color:#a6b2ac}
+#inv-panel #inv-info b{color:#f3d4a2;font-size:1.12em}
+#inv-panel #body-cv{display:none}
+#inv-panel .health-wrap{display:grid;grid-template-columns:1fr .95fr 1fr;padding:1em}
+#inv-panel #chart24{align-self:center}
+#chart24 .human24{height:min(46vh,390px);max-width:100%}
+#chart24 path{cursor:pointer}
+#chart24 path:hover,#chart24 path.focus24{stroke:#ffe1a2;stroke-width:.9;filter:brightness(1.18)}
+#inv-panel .vit{font:normal 1em Arial;color:#e5e4d7;gap:.65em;margin:1.2em 0}
+#inv-panel .vit span{width:5em}
+#inv-panel .vit .bar{height:5px}
+#inv-panel .conds i{font:normal 1em Arial;display:block;margin:.6em 0}
+#inspect24 button{display:flex;justify-content:space-between;width:100%;margin:.26em 0}
+#inspect24 .bad24,#inv-panel .conds .bad{color:#ef937f}
+#inv-panel #med-acts button{display:flex;align-items:center;gap:.7em}
+#inspect24 p{color:#abb6af}
+#tip24{position:fixed;z-index:99999;pointer-events:none;border-radius:7px;border:1px solid #777766;background:#0d1415fa;padding:13px 16px;color:#c8cdc6;max-width:255px;font:14px/1.45 Arial;box-shadow:0 5px 28px #0007}
+#tip24 strong{color:#edc080}

@@ -1,0 +1,44 @@
+:is(#act-panel,#trade-panel){background:#060c0eb5;backdrop-filter:blur(3px)}
+:is(#act-panel,#trade-panel) .gbox,#loot25{box-sizing:border-box;background:#11191af7;border:1px solid #536264;border-radius:12px;color:#e4e7df;padding:1.4em;font:clamp(14px,1vw,17px)/1.45 Arial;box-shadow:0 15px 54px #0007;scrollbar-color:#566664 transparent}
+#act-panel .gbox{width:min(650px,91vw);gap:1em;max-height:90vh}
+#act-panel .gbox:has(.field12){width:min(810px,92vw)}
+:is(#act-panel,#trade-panel) .ghead{color:#ede7da;font-size:1.16em;gap:1em;letter-spacing:.04em;border-bottom:1px solid #344043;padding-bottom:.7em;margin:0}
+#act-panel #act-list{gap:.55em}
+#act-panel #act-list .info{font:inherit;font-size:1em;color:#c1cbc7;padding:.45em .3em;white-space:pre-line}
+#act-panel #act-list button,#act-panel #act-close,#trade-panel button{font:inherit;font-size:.96em;line-height:1.3;color:#e2e1d6;border-radius:6px;background:#1b2526;border:1px solid #3c494b;padding:.65em .9em;cursor:pointer}
+#act-panel #act-list button:hover,#trade-panel button:enabled:hover,#trade-panel button.on,#act-panel #act-list:has(canvas):not(:has(.pag62)):not(.field12) button:first-of-type{background:#3e3221;color:#ffd183;border-color:#c69c57}
+#act-panel #act-list:not(.field12):has(canvas):not(:has(.pag62)){display:grid;grid-template-columns:30% 1fr;align-items:start;gap:.7em 1.3em}
+#act-list:not(.field12)>canvas{grid-column:1;grid-row:1/span 9;width:100%!important;height:auto!important;border-radius:7px}
+#act-list:not(.field12):has(canvas):not(:has(.pag62))>:not(canvas){grid-column:2}
+#act-list.field12 header{border-left:3px solid #d9aa62;background:#242924;padding:.6em .9em}
+#act-panel #act-list.field12 header .info{padding:0}
+#act-panel #act-list.field12 header .info:first-child{color:#f2cb89;letter-spacing:.06em;font-weight:bold;margin-bottom:.3em}
+#act-list.field12 section{display:grid;align-items:center;grid-template-columns:5.5em 1fr auto;gap:1.1em;padding:.85em;border:1px solid #303c3e;background:#161f21;border-radius:8px}
+#act-list.field12 canvas,#trade-panel canvas{width:100%!important;height:auto!important;margin:0!important;image-rendering:pixelated;border-radius:5px}
+#act-panel #act-list.field12 section .info{font-size:.92em;padding:0;color:#b2c1bd}
+#act-list.field12 progress{display:block;width:100%;height:4px;margin-top:.65em;appearance:none}
+#act-list.field12 progress::-webkit-progress-bar{background:#344142}
+#act-list.field12 progress::-webkit-progress-value{background:#dbad63}
+#act-list.field12>button{text-align:center}
+.crest25 svg{width:3.1em;height:3.1em;fill:none;stroke:currentColor;stroke-width:1.6}
+#act-panel #act-list .info:has(.crest25){display:flex;align-items:center;gap:1.2em;border:1px solid #374346;background:#172122;padding:.8em;border-radius:7px}
+.crest25+div strong{display:block;color:#f1ecdf}
+#trade-panel .gbox{width:min(1050px,94vw)}
+#trade-panel canvas{width:3.2em!important}
+#trade-panel #trade-title{flex:1}
+#trade-panel #trade-cash{color:#edc681}
+#trade-panel .glabel{display:flex;justify-content:space-between;align-items:center;min-height:3.75em;margin:0;font:600 .86em Arial;letter-spacing:.12em;text-transform:uppercase;color:#dabc85}
+#trade-panel .tlist{max-height:56vh;scrollbar-width:thin;scrollbar-color:#586665 transparent}
+#trade-panel .trow{grid-template-columns:2em 1fr 4em 5em;font:inherit;gap:.65em;padding:.45em .7em;border:0;border-radius:6px;background:#192224}
+#trade-panel .trow small{color:#aab9b7}
+#trade-panel .trow b{color:#e2bd80}
+#trade-panel .trow button{padding:.5em}
+#trade-panel .trow button:disabled{cursor:default;opacity:.48}
+#trade-panel .ico19,#loot25 .ico19{fill:none;stroke:currentColor;stroke-width:1.55;width:1.65em;height:1.65em;stroke-linecap:round;stroke-linejoin:round}
+#hud #loot25{position:absolute;right:var(--pad);top:24%;width:18em;max-height:52vh;overflow:auto;pointer-events:none;padding:1em;background:#11191ae8}
+#loot25 header{font:bold .82em Arial;text-transform:uppercase;letter-spacing:.14em;color:#ecbd75;margin-bottom:.6em}
+#loot25 header.ground25{color:#f49c85;margin-top:.8em}
+#loot25 div{display:flex;align-items:center;gap:.7em;padding:.3em 0;border-top:1px solid #354343}
+#loot25 b{margin-left:auto}
+
+#act-panel #act-list:has(>.route53){display:flex;flex-direction:column;align-items:stretch}#act-list .route53{width:100%;flex:none}

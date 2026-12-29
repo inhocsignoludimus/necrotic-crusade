@@ -1,0 +1,118 @@
+/* Cedar 62 · livro da base e balcão de troca */
+#act-panel.livro62{background:#080503c4;backdrop-filter:none}
+#act-panel.livro62 .gbox{width:min(1120px,95vw);height:min(720px,90vh);max-height:none;padding:14px 16px 16px;gap:0;display:flex;flex-direction:column;background:#4a2f1f;border:0;border-radius:8px 10px 10px 8px;box-shadow:0 26px 70px #000c,inset 0 0 0 2px #2c1a10,inset 0 0 0 4px #6d4a31;color:#33291c}
+#act-panel.livro62 .ghead{border:0;padding:0 6px 10px;color:#ecd9b0}
+#act-panel.livro62 #act-title{font:500 24px "Cinzel",serif;letter-spacing:.05em}
+#act-panel.livro62 #act-close{font:15px "Special Elite",serif;background:none;border:1px solid #a3805a;color:#ecd9b0;border-radius:2px;padding:8px 14px 5px}
+#act-panel.livro62 #act-list{display:flex!important;flex-direction:column;flex:1;min-height:0;gap:0;overflow:visible;max-height:none;padding:0}
+.livro62 .abas62{display:flex;gap:4px;padding:0 18px;flex-wrap:wrap}
+#act-panel.livro62 #act-list .abas62 button{font:16px "Special Elite",serif;background:#c9b88e;color:#4a3b27;border:0;border-radius:4px 4px 0 0;padding:10px 16px 6px;margin:0;width:auto}
+#act-panel.livro62 #act-list .abas62 button:hover{background:#ddcda4}
+#act-panel.livro62 #act-list .abas62 button.on{background:#efe5ca;color:#22190e}
+.livro62 .pag62{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;overflow:auto;scrollbar-width:thin;scrollbar-color:#a08a62 #0000;background:linear-gradient(90deg,#0000 46%,#5b43202e 49.6%,#3d2a1257 50%,#5b43202e 50.4%,#0000 54%) local,#efe5ca;border-radius:2px}
+.livro62 .folha62{padding:22px 34px 26px;font:22px/1.35 "Caveat",cursive;min-width:0}
+.livro62 h4{font:17px "Special Elite",serif;color:#5a4527;margin:0 0 10px}
+.livro62 .lin62{display:flex;align-items:center;gap:12px;border-bottom:1px solid #b9c2c4;padding:7px 2px 3px}
+.livro62 .lin62 b{margin-left:auto;font-weight:400;color:#1f3e6b;text-align:right}
+.livro62 .lin62.mal b{color:#a52f22}
+.livro62 .lin62 canvas{width:22px!important;height:38px!important;image-rendering:auto;border-radius:0!important;margin:-14px 0 0!important;flex:none}
+.livro62 #act-list canvas{grid-column:auto!important}
+.livro62 .verm62{font-size:27px;line-height:1.1;color:#a52f22;border:2px solid #a52f22;border-radius:3px;padding:8px 14px;margin:0 0 16px;transform:rotate(-.6deg)}
+.livro62 .hum62{margin-bottom:14px}
+.livro62 .hum62 small{display:block;font:15px "Special Elite",serif;color:#6b5636}
+.livro62 .hum62 strong{display:block;font:400 46px/1 "Caveat",cursive;color:#1f3e6b;margin:4px 0 8px}
+.livro62 .med62{display:block;height:12px;border:1.5px solid #4a3b27;border-radius:2px;background:repeating-linear-gradient(115deg,#1f3e6b 0 2px,#0000 2px 5px) no-repeat 0 0/var(--v) 100%}
+.livro62 .med62.ruim{background-image:repeating-linear-gradient(115deg,#a52f22 0 2px,#0000 2px 5px)}
+.livro62 .nota62,.livro62 .hab62{margin:0 0 10px;color:#5b4a31}
+#act-panel.livro62 #act-list .folha62 button{display:block;width:100%;text-align:left;font:16px/1.3 "Special Elite",serif;background:#e2d4ae;color:#33291c;border:1px solid #9d8558;border-radius:2px;padding:10px 14px 7px;margin:0 0 9px;cursor:pointer}
+#act-panel.livro62 #act-list .folha62 button:hover:enabled{background:#f7eed6;border-color:#4a3b27;color:#1c140a}
+#act-panel.livro62 button:focus-visible{outline:2px solid #1f3e6b;outline-offset:2px}
+#act-panel.livro62 #act-list .folha62 button.forte{background:#4a3724;color:#f3e6c8;border-color:#2b1e10}
+#act-panel.livro62 #act-list .folha62 button.forte:hover:enabled{background:#624a30;color:#fff4d8}
+#act-panel.livro62 #act-list .folha62 button.fraco{background:none;border-color:#0000;text-decoration:underline;color:#5b4a31;padding-left:2px}
+#act-panel.livro62 #act-list .folha62 button:disabled{opacity:.5;cursor:default}
+.livro62 .tr62{width:62px;height:62px;flex:none;fill:none;stroke:#3a3226;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.livro62 section{display:flex;gap:16px;margin-bottom:18px}
+.livro62 section>div:last-of-type{flex:1;min-width:0}
+.livro62 .prat62{border-bottom:3px solid #8a6c42;padding-bottom:12px}
+.livro62 .prat62 h4{margin:0}
+.livro62 .prat62 .lin62{border:0;padding:0 0 3px}
+.livro62 .tira62{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#act-panel.livro62 #act-list .tira62 button{width:auto;margin:0;padding:7px 10px 4px;font-size:14px}
+#act-panel.livro62 #act-list .of62 button.on{background:#1f3e6b;border-color:#1f3e6b;color:#f5ecd2}
+.livro62 .ficha62{background:#f7f0dc;box-shadow:0 2px 7px #4a3b2745;padding:14px}
+.livro62 .ficha62.fora{opacity:.62}
+.livro62 .foto62{width:84px;flex:none;background:#fffaf0;padding:5px 5px 14px;box-shadow:0 2px 5px #0005;transform:rotate(-1.6deg);align-self:flex-start}
+.livro62 .foto62 canvas{width:100%!important;height:auto!important;margin:0!important;display:block;border-radius:0!important;filter:sepia(.35)}
+.livro62 .ficha62 h4{margin:0;font:27px/1 "Caveat",cursive;color:#1f3e6b}
+.livro62 .hab62{margin:0 0 6px}
+.livro62 .ficha62 button.fraco{margin:6px 0 0!important}
+.livro62 .planta62{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px;border:2px solid #3a3226}
+.livro62 .planta62>div{min-height:124px;border:1px dashed #8a7a5c;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;text-align:center}
+.livro62 .planta62 .feito{border:1px solid #3a3226;background:#e2d4ae66}
+.livro62 .planta62 b{font-weight:400}
+.livro62 .planta62 small{color:#6b5636;font-size:18px}
+.livro62 .obra62{align-items:center;gap:12px;margin:0;border-bottom:1px solid #b9c2c4;padding:7px 0}
+.livro62 .obra62 .tr62{width:42px;height:42px}
+.livro62 .obra62 h4{margin:0}
+.livro62 .obra62 p{margin:0;font-size:19px;line-height:1.05;color:#5b4a31}
+.livro62 .obra62 em{color:#1f3e6b;padding:0 14px}
+#act-panel.livro62 #act-list .obra62 button{width:auto;margin:0;white-space:nowrap;padding:9px 12px 6px}
+.livro62 .dica62{margin:16px 0 0;padding:0 0 0 22px;color:#5b4a31}
+.livro62 .dica62 li{margin-bottom:5px;line-height:1.15}
+.livro62 .dia62{margin:0 0 12px;line-height:1.18}
+.livro62 .dia62 b{color:#1f3e6b;font-weight:400;font-size:25px;margin-right:4px}
+
+#trade-panel.balcao62{background:#080503c4;backdrop-filter:none}
+#trade-panel.balcao62 .gbox{width:min(1180px,96vw);height:min(740px,92vh);max-height:none;display:flex;flex-direction:column;gap:0;padding:0;border:0;border-radius:4px;color:#33291c;overflow:hidden;box-shadow:0 26px 70px #000c;background:repeating-linear-gradient(180deg,#0000 0 78px,#1a0e0673 78px 81px),repeating-linear-gradient(178deg,#0000 0 7px,#2410061f 7px 9px),#6b4629}
+#trade-panel.balcao62 .ghead{position:relative;border:0;background:#2a1a10;padding:14px 18px 10px;color:#ecd9b0;min-height:62px;box-sizing:border-box}
+#trade-panel.balcao62 #trade-title{font:500 24px "Cinzel",serif;letter-spacing:.05em;padding-left:124px}
+#trade-panel.balcao62 #trade-cash{font:18px "Special Elite",serif;color:#f0d9a0}
+#trade-panel.balcao62 button{font:15px "Special Elite",serif;border-radius:2px;background:#e2d4ae;color:#33291c;border:1px solid #2b1a0d;padding:8px 12px 5px;cursor:pointer}
+#trade-panel.balcao62 button:enabled:hover{background:#f7eed6;color:#1c140a;border-color:#2b1a0d}
+#trade-panel.balcao62 button:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+#trade-panel.balcao62 button.on{background:#4a2f1f;color:#f3dfae;border-color:#c79a5c}
+#vend62{display:flex;align-items:flex-end;gap:22px;padding:0 18px;margin-top:-52px;position:relative;min-height:112px;pointer-events:none}
+#foto62{width:96px;flex:none;background:#fbf5e4;padding:6px 6px 6px;box-shadow:0 5px 14px #000a;transform:rotate(-2deg)}
+#trade-panel.balcao62 #foto62 canvas{width:100%!important;height:auto!important;display:block;border-radius:0}
+#vend62 p{margin:0 0 10px;background:#efe5ca;padding:8px 16px;border-radius:3px;font:25px/1.1 "Caveat",cursive;color:#1f3e6b;box-shadow:0 3px 9px #0006}
+#tipos62{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px 12px}
+#trade-panel.balcao62 .inv-cols{flex:1;min-height:0;display:grid!important;grid-template-columns:1fr 230px 1fr;gap:18px;padding:0 18px 18px;align-items:stretch}
+#trade-panel.balcao62 .icol{display:flex;flex-direction:column;min-width:0;min-height:0;width:auto;max-width:none}
+#trade-panel.balcao62 .glabel{font:17px "Special Elite",serif;letter-spacing:0;text-transform:none;color:#f3dfae;min-height:42px}
+#trade-panel.balcao62 .glabel button{font-size:14px;padding:6px 10px 3px}
+#trade-panel.balcao62 .tlist{flex:1;min-height:0;max-height:none;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:2px 8px 8px 2px;font:22px "Caveat",cursive;color:#f3dfae;scrollbar-color:#c79a5c #0000}
+#trade-panel.balcao62 .trow{display:flex;align-items:center;gap:10px;background:#efe5ca;color:#33291c;border-radius:2px;padding:7px 9px;box-shadow:0 3px 6px #0005;font:16px "Special Elite",serif;flex:none}
+#trade-panel.balcao62 .trow .ico19{width:30px;height:30px;color:#3a3226;flex:none}
+#trade-panel.balcao62 .trow span{flex:1;min-width:0;padding-top:4px;line-height:1.15}
+#trade-panel.balcao62 .trow small{color:#6b5636;font-size:14px}
+#trade-panel.balcao62 .trow b{font:25px/1 "Caveat",cursive;color:#a52f22;min-width:46px;text-align:right}
+#trade-panel.balcao62 .trow button{flex:none;min-width:54px;padding:8px 9px 5px}
+#trade-panel.balcao62 .trow .cinco62{min-width:0}
+#nota62{background:#f8f3e4;color:#2c3c58;align-self:start;margin-top:42px;padding:18px 16px 22px;box-shadow:0 5px 14px #0007;transform:rotate(.7deg);font:21px/1.15 "Caveat",cursive;box-sizing:border-box}
+#nota62 h4{font:16px "Special Elite",serif;color:#6b5636;margin:0 0 8px;border-bottom:1px solid #c5b78f;padding-bottom:4px}
+#nota62 div{display:flex;gap:8px;padding:2px 0}
+#nota62 div b{margin-left:auto;font-weight:400;white-space:nowrap}
+#nota62 footer{margin-top:12px;border-top:2px solid #2c3c58;padding-top:7px;font-size:25px}
+.vazio62{margin:4px}
+@media (max-width:900px){
+.livro62 .pag62{grid-template-columns:1fr;background:#efe5ca}
+.livro62 .folha62{padding:16px 18px}
+#trade-panel.balcao62 .inv-cols{grid-template-columns:1fr 1fr;overflow:auto}
+#nota62{grid-column:1/-1;order:3;margin-top:0}
+}
+@media (max-height:620px){
+#act-panel.livro62 .gbox,#trade-panel.balcao62 .gbox{height:96vh}
+#vend62{min-height:72px;margin-top:-26px}
+#foto62{width:62px}
+#trade-panel.balcao62 #trade-title{padding-left:88px}
+#tipos62{padding:8px 18px}
+}
+@media (min-width:1700px) and (min-height:900px){
+#act-panel.livro62 .gbox{zoom:1.35;width:min(1120px,70vw);height:min(720px,66vh)}
+#trade-panel.balcao62 .gbox{zoom:1.35;width:min(1180px,70vw);height:min(740px,67vh)}
+}
+@media (min-width:2400px) and (min-height:1200px){
+#act-panel.livro62 .gbox{zoom:1.8;width:min(1120px,52vw);height:min(720px,50vh)}
+#trade-panel.balcao62 .gbox{zoom:1.8;width:min(1180px,52vw);height:min(740px,50vh)}
+}

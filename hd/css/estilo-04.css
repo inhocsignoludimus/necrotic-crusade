@@ -1,0 +1,50 @@
+#al03 {
+  position: fixed;
+  inset: 0;
+  background: #060c10ef;
+  color: #eee7d7;
+  z-index: 999999;
+  display: grid;
+  place-items: center;
+  font: 16px Arial;
+}
+#al03[hidden] {
+  display: none;
+}
+#al03 section {
+  width: min(940px, 94vw);
+  text-align: center;
+}
+#al03 header {
+  font: bold 16px monospace;
+  letter-spacing: 3px;
+  color: #dba761;
+}
+#al03 h2 {
+  font: 32px Georgia;
+  margin: 12px;
+}
+#al03 canvas {
+  image-rendering: pixelated;
+  width: min(100%, 145vh);
+  max-height: 50vh;
+  object-fit: contain;
+}
+#al03 button {
+  background: #172022;
+  color: #f2e4cb;
+  border: 1px solid #57605d;
+  padding: 10px 16px;
+  margin: 5px;
+  border-radius: 3px;
+  cursor: pointer;
+  font: bold 14px Arial;
+}
+#al03 button:hover {
+  border-color: #e7ad66;
+}
+#al03 small {
+  display: block;
+  color: #c8c4b9;
+  margin-top: 12px;
+}

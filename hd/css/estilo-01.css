@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/pixelify-sans-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/pixelify-sans-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../assets/fonts/cinzel-latin-500-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/cinzel-latin-700-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");
+}
+body.apk #btn-fs,
+body.apk #t-fs {
+  display: none !important;
+}
+/* ---------- v1.9.1.1: menus that don't fit the screen scroll (and never cut off their top) ---------- */
+#screen-create,
+.front,
+.front-pop,
+.gpanel,
+#dead {
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+#screen-create > *,
+.front > *:not(.front-pop):not(.studio-tag),
+.front-pop > *,
+.gpanel > *,
+#dead > * {
+  margin: auto;
+}
+.front-pop {
+  position: fixed;
+}
+.gbox,
+.tlist,
+#trade-buy,
+#trade-sell,
+.create-box {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.gbox {
+  max-height: calc(100dvh - 20px);
+}
+#worldmap {
+  touch-action: none;
+}

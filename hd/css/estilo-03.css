@@ -1,0 +1,70 @@
+#game {
+  filter: saturate(0.9) contrast(1.08) brightness(1.22);
+}
+#hud .panel,
+#hud .slot,
+#hud button,
+#toasts > div {
+  font-family: Arial, sans-serif !important;
+  border: 1px solid #dac5a33b !important;
+  border-radius: 4px !important;
+  background: linear-gradient(120deg, #0e1416ef, #111817bd) !important;
+  box-shadow: 0 5px 18px #0004 !important;
+  color: #e2dac8;
+}
+#hud #stats {
+  top: auto;
+  bottom: 24px;
+  left: 24px;
+}
+#hud #clock {
+  right: 24px;
+  top: 22px;
+}
+#hud #hotbar {
+  bottom: 22px;
+}
+#hud #clock-time {
+  font: bold 23px monospace;
+  color: #f2d6a7;
+}
+#hud #who {
+  letter-spacing: 2px;
+  color: #cda675;
+}
+#hud #toasts {
+  top: 20%;
+  bottom: auto;
+}
+#hud .bar {
+  height: 5px;
+  border: 0;
+}
+#hud .slot.active,
+#hud .slot.sel {
+  outline: 2px solid #ca984b;
+}
+#albrand {
+  position: absolute;
+  left: 25px;
+  top: 25px;
+  font: 700 19px Georgia;
+  letter-spacing: 5px;
+  color: #f3e4c9;
+  text-shadow: 0 2px 5px black;
+  pointer-events: none;
+}
+#albrand small {
+  display: block;
+  font: 11px Arial;
+  letter-spacing: 2px;
+  color: #d6c4a2;
+  margin-top: 7px;
+}
+@media (max-width: 1100px) {
+  #hud #stats {
+    bottom: 100px;
+    transform-origin: left bottom;
+    transform: scale(0.78);
+  }
+}

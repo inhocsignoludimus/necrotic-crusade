@@ -1,0 +1,123 @@
+#town04 {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #443225,
+    #152023 46%,
+    #070e12 85%
+  );
+  text-align: center;
+  color: #f6e6ca;
+  font: 16px Georgia;
+}
+#town04 section {
+  padding: 24px;
+  width: min(95vw, 520px);
+}
+#town04 section div {
+  font-size: 45px;
+  color: #e7bc73;
+  margin-bottom: 16px;
+}
+#town04 h1 {
+  font:
+    700 clamp(34px, 6vw, 68px) Cinzel,
+    Georgia;
+  letter-spacing: 4px;
+  margin: 10px auto 0;
+}
+#town04 h2 {
+  font: italic 27px Georgia;
+  color: #efbf7a;
+  margin: 0 auto 23px;
+}
+#town04 small,
+#town04 footer {
+  font: 12px monospace;
+  letter-spacing: 2px;
+  color: #d1b991;
+}
+#town04 p {
+  line-height: 1.55;
+  color: #dad6c9;
+}
+#town04 button {
+  display: block;
+  font: 600 15px Arial;
+  background: #192224cc;
+  border: 1px solid #aa905b99;
+  color: #f2e5cd;
+  width: 84%;
+  margin: 9px auto;
+  padding: 14px;
+  cursor: pointer;
+}
+#town04 button:hover {
+  background: #ebc080;
+  color: #141a1b;
+}
+#town04 button:disabled {
+  opacity: 0.42;
+}
+#town04 footer {
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+#albrand #parish-info {
+  font: 13px Arial;
+  color: #ffe2ae;
+  letter-spacing: 0.4px;
+  text-shadow: 1px 1px 2px black;
+}
+#town04 .cross04 {
+  position: relative;
+  width: 5px;
+  height: 44px;
+  margin: 0 auto 23px;
+  background: #efc177;
+  box-shadow: 0 0 24px #f7b55044;
+}
+#town04 .cross04:before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 12px;
+  width: 27px;
+  height: 4px;
+  background: #efc177;
+}
+#town04 h1 {
+  font-size: clamp(28px, 6vw, 53px);
+  white-space: nowrap;
+}
+#prayer04 {
+  position: absolute;
+  bottom: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 64vw;
+  color: #ffe6b1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #171410ee 10%,
+    #171410ee 90%,
+    transparent
+  );
+  font: italic 17px Georgia;
+  padding: 10px 55px;
+  pointer-events: none;
+}
+#prayer04[hidden] {
+  display: none;
+}
+#origem05{background:#182326;color:#f1d59c;border:1px solid #917248;padding:10px;width:84%;font:18px Georgia}
+#town04 [hidden]{display:none}

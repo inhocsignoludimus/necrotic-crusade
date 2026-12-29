@@ -1,0 +1,40 @@
+#craft-panel{background:#050a0cb8;backdrop-filter:blur(3px)}
+#craft-panel .gbox,#hud #build-info{font:clamp(13px,1vw,17px) Arial,sans-serif;color:#efeade;background:#11181af7;border:1px solid #69706b;border-radius:12px;box-shadow:0 12px 46px #0008;padding:1.25em;box-sizing:border-box}
+#craft-panel .gbox{width:min(900px,91vw)}
+#craft-panel .ghead{color:#eee8da;font-size:1.2em;letter-spacing:.14em;margin-bottom:1em}
+#craft-panel button,#hud #build-info button{font:inherit;font-size:.94em;background:transparent;border:1px solid transparent;color:#bdbcb4;padding:.64em .85em;cursor:pointer;border-radius:6px}
+#craft-panel .tabs,#hud #build-info .tabs{display:flex;gap:.3em;margin:0 0 .8em;flex-wrap:wrap}
+#craft-panel button:hover,#hud #build-info button:hover{background:#ffffff0c;color:white}
+#craft-panel button.chosen,#hud #build-info button.on{background:#392f20;border-color:#c39a52;color:#ffcf7c}
+#craft-panel #craft-tabs button:last-child{margin-left:auto;border:1px solid #82967c;color:#b5d5ad}
+#craft-list{display:grid;grid-template-columns:41% 1fr;height:min(53vh,29em);gap:1em}
+#craft-list section,#craft-list article{overflow:auto;scrollbar-color:#67706c transparent;scrollbar-width:thin}
+#craft-list section{padding-right:.55em}
+#craft-list button{display:flex;gap:.9em;align-items:center;width:100%;text-align:left;margin-bottom:.25em;min-height:3.5em}
+#craft-list small,#build-info footer{font:600 .76em Arial;letter-spacing:.11em;color:#a1a9a7;text-transform:uppercase}
+#craft-list button small{margin-left:auto}
+#craft-list .can21 small,#craft-list output{color:#b3d8a4}
+#craft-list svg{width:1.65em;height:1.65em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#craft-list article{display:flex;flex-direction:column;padding:1.4em;border-radius:9px;background:#ffffff08;gap:.7em}
+#craft-list header,.need21{display:flex;align-items:center;gap:.7em}
+#craft-list header{font-size:1.5em}
+#craft-list header svg{color:#eabd71}
+#craft-list p{margin:0 0 .35em;color:#c5c3b8;line-height:1.4}
+.need21{color:#c4d8bc;padding:.35em 0;border-top:1px solid #ffffff15}
+.need21.short{color:#efa089}
+.need21 b{margin-left:auto}
+#craft-list article button{margin:auto 0 0;justify-content:center;color:#241c10;background:#edbb6a;font-weight:bold;min-height:2.8em}
+#craft-list article button:disabled{background:#31393b;color:#c1c3bc;cursor:default}
+#hud #build-info{bottom:calc(var(--pad) + var(--cell) + .8em);width:max-content;max-width:68vw;padding:.75em 1em;background:#0c1315ee}
+#hud #build-info .tabs{margin-bottom:.55em}
+#hud #build-info .bdesc{font-size:1em;color:#c8c9c2}
+#build-info strong{font-size:1.16em;color:#f4e8d5;margin-right:.45em}
+#build-info .bdesc>div:last-child{display:flex;justify-content:center;gap:1.3em}
+#build-info .need21{border:none}
+#build-info footer{margin-top:.45em}
+#build-why{font-size:.92em;color:#b5d8ac}
+#build-why.bad{color:#ffa48a}
+body.building #hud #hotbar .slot{width:var(--cell);height:var(--cell);border:1px solid #838378;border-radius:.45em;background:#0c1315e6;display:grid;place-items:center}
+body.building #hud #hotbar .poor{opacity:.72}
+body.building #hud #hotbar .eq{opacity:1}
+body.building #hint19,body.building #tip{display:none!important}

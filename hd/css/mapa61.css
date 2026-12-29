@@ -1,0 +1,22 @@
+@font-face{font-family:"Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/caveat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Special Elite";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/special-elite-latin-400-normal.woff2) format("woff2")}
+#map-ui{background:none!important;color:#d9c9a2!important;font:15px "Special Elite",serif!important;padding:12px}
+#map-ui>span:first-child{letter-spacing:.08em}
+#map-ui button{font:14px "Special Elite",serif!important;background:#e4d6b0!important;color:#3a2e20!important;border:1px solid #8a744c!important;border-radius:2px!important;box-shadow:0 2px 5px #0008!important;padding:6px 11px 4px!important}
+#map-ui button:hover,#map-ui button:focus-visible{background:#f3e8c8!important;outline:none}
+#map-ui .legend{display:none!important}
+#achou61{position:fixed;left:0;right:0;top:56%;z-index:40;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s;color:#ffe9bf;text-shadow:0 0 26px #ffb45a,0 2px 6px #000}
+#achou61.on{opacity:1}
+#achou61 b{display:block;font:500 44px "Cinzel",serif;letter-spacing:.12em}
+#achou61 i{display:block;font:22px "Caveat",cursive;margin-top:10px;color:#f5e2bd}
+#map-ui>span:first-child{background:#e4d6b0;color:#3a2e20;border:1px solid #8a744c;padding:6px 12px 4px;border-radius:2px;box-shadow:0 2px 5px #0008}
+#cena61{position:fixed;inset:0;z-index:125;display:none;align-items:center;justify-content:center;background:#050302d9}
+#cena61.on{display:flex}
+#cena61 .papel,#cena61 .nave{width:min(560px,92vw);padding:26px 30px;text-align:center}
+#cena61 .papel{background:#ece2c6;color:#33291c;box-shadow:0 14px 50px #000;border-radius:3px}
+#cena61 h3{font:500 30px "Cinzel",serif;letter-spacing:.06em;margin-bottom:10px}
+#cena61 p{font:24px/1.25 "Caveat",cursive;margin-bottom:16px}
+#cena61 input{display:block;width:100%;font:30px "Caveat",cursive;text-align:center;background:none;border:0;border-bottom:2px solid #8a744c;color:#20406e;margin-bottom:18px;outline:none}
+#cena61 button{font:16px "Special Elite",serif;padding:10px 20px 7px;background:#4a3724;color:#f3e6c8;border:0;border-radius:2px;cursor:pointer}
+#cena61 .nave{color:#ffe9bf}
+#cena61 canvas{width:100%;image-rendering:pixelated;margin-bottom:16px;box-shadow:0 0 70px #ffae5a40}
