@@ -1,0 +1,70 @@
+/* Abertura em gravura: papel, tinta preta e vermelho */
+#front26{--tinta:#1b1512;--rubro:#8f1d13;--pena:#4a3a2c;background:#d6c49e url(../assets/gravura/papel.webp);color:var(--tinta);accent-color:var(--rubro)}
+#front26:before{display:none}
+#front26>canvas{image-rendering:auto}
+#front26>canvas.night33{object-position:100% 50%}
+#front26:after{content:"";position:absolute;inset:14px;border:3px solid var(--tinta);outline:1px solid var(--tinta);outline-offset:-9px;pointer-events:none;z-index:1}
+#front26.reading33:after,#front26:has(.box26):after{display:none}
+#front26 :is(small,h4,footer),#front26 .home26 footer{color:var(--pena)}
+#front26 article.home26 h1{font-family:"Fraktur",serif!important;font-weight:400!important;font-size:clamp(54px,min(17.5vh,9.6vw),190px)!important;line-height:.98!important;letter-spacing:0!important;text-transform:none;color:var(--tinta);text-shadow:none;margin:.12em 0 .16em}
+#front26 article.home26 h4{font-family:"Cinzel",serif!important;font-weight:700;font-size:clamp(13px,1.45vw,25px)!important;letter-spacing:.12em!important;color:var(--rubro)!important;border:solid var(--rubro);border-width:2px 0;width:max-content;padding:.45em .15em;margin:0 0 1.5em;text-shadow:none}
+/* botões */
+#front26 :is(button,select){background:transparent;border:1.5px solid var(--tinta);color:var(--tinta);border-radius:0;text-shadow:none;box-shadow:none}
+#front26 option{background:#e4d6b4;color:#1b1512}
+#front26 nav button{border:0;border-left:3px solid var(--tinta);font-size:1.25em;padding:.42em .8em;font-weight:600;background:none}
+#front26 nav #new26,#front26 #begin26,#front26 #next33{background:var(--rubro);border-color:var(--rubro);color:#f2e6c8}
+#front26 .home26 footer button{border:0;color:var(--pena)}
+#front26 button:enabled:hover,#front26 button.on{background:var(--tinta);border-color:var(--tinta);color:#f2e6c8}
+#front26 nav #new26:hover,#front26 #begin26:enabled:hover,#front26 #next33:enabled:hover{background:#b0281b;border-color:#b0281b;color:#fff3d8}
+#front26 button:focus-visible{outline:2px solid var(--rubro)}
+#front26 #name26{background:transparent;border:1.5px solid var(--tinta);color:var(--tinta);border-radius:0}
+/* painéis */
+#front26 .box26{background:#e0d0a9 url(../assets/gravura/papel.webp);border:3px solid var(--tinta);border-radius:0;outline:1px solid var(--tinta);outline-offset:-10px;box-shadow:0 10px 40px #0007;color:var(--tinta)}
+#front26 .box26 :is(header,footer){border-color:var(--tinta)}
+#front26 .box26 small{color:var(--rubro)}
+#front26 :is(p,label,.archive35 p){color:#33271d}
+#front26 #look26{background:none;border:1.5px solid var(--tinta)}
+#front26 #colors26 button{border:1px solid var(--tinta)}
+#front26 #colors26 button.on{outline:2px solid var(--rubro);outline-offset:1px}
+#front26 #colors26 button:hover{background-blend-mode:normal}
+#front26 .chapters35 b{color:inherit}#front26 .chapters35 span{color:inherit;opacity:.8}
+#front26 #language32{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+#front26 #preview32:not(:empty){background:#1b1512}
+/* prólogo */
+#front26.reading33{background:#d6c49e url(../assets/gravura/papel.webp)}
+#front26 .story33{padding:18px 18px 0;box-sizing:border-box;justify-items:center}
+#front26 .story33 canvas{width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;image-rendering:auto;border:3px solid var(--tinta);outline:1px solid var(--tinta);outline-offset:3px;box-sizing:border-box;align-self:center}
+#front26 .story33 p{font:500 clamp(17px,2.5vh,27px)/1.4 "Alegreya",Georgia,serif!important;color:var(--tinta);min-height:4.4em}
+#front26 .story33 small{color:var(--rubro)}
+#front26 #skip33{color:var(--pena);border-color:transparent}
+#front26 #skip33:hover{color:#f2e6c8}
+/* de pé (celular): o elmo em cima, o menu embaixo */
+@media(max-aspect-ratio:1/1){
+ #front26>canvas.night33{height:49%;object-position:84% 0;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+ #front26:has(.home26){align-items:flex-end}
+ #front26 .home26{margin:0 0 34px!important}
+ #front26 article.home26 h1{font-size:min(17vw,11vh)!important}
+ #front26 nav{width:100%}
+ #front26 .home26 footer{margin-top:1em}
+ #front26 .story33 p{min-height:9em}
+}
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+ #front26 article.home26 h1{font-size:12.5vh!important}
+ #front26 article.home26 h4{margin-bottom:.6em}
+ #front26 nav button{padding:.2em .8em;font-size:1.05em}
+ #front26 .story33 p{min-height:2.9em;font-size:16px!important;margin:.2em 0}
+ #front26 .story33 section{padding:4px 0 8px}
+}
+@media(max-aspect-ratio:1/1){#front26 main{grid-template-columns:1fr;gap:0}#front26 .create26{align-self:flex-start;max-height:none;margin:12px 0}#front26 .story33{grid-template-rows:auto auto;align-content:center}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#front26 article.home26 small{display:none}#front26 .home26 footer{margin-top:.3em}#front26 article.home26{margin:auto}#front26 article.home26 h1{margin:0 0 .1em}#front26 nav button{font-size:1em}}
+/* partidas salvas */
+#slots-pop .box{background:#e0d0a9 url(../assets/gravura/papel.webp)!important;border:3px solid #1b1512!important;border-radius:0!important;outline:1px solid #1b1512;outline-offset:-10px;color:#1b1512!important;font-family:"Alegreya",Georgia,serif!important}
+#slots-pop .box :is(h1,h2,h3,b,.h){color:#8f1d13!important;font-family:"Cinzel",serif!important}
+#slots-pop .slotrow{background:transparent!important;border:1.5px solid #1b1512!important;border-radius:0!important}
+#slots-pop .box :is(span,.sub,.t,button,a,.linkbtn,div){color:#1b1512!important;font-family:"Alegreya",Georgia,serif}
+#slots-pop .slotrow button{background:transparent!important;border:1.5px solid #1b1512!important;border-radius:0!important}
+#slots-pop .slotrow button:hover{background:#1b1512!important;color:#f2e6c8!important}
+#slots-pop .slotrow button.del{color:#8f1d13!important}
+#front26 .box26 input[type=range]{padding:0;border:0;background:none}
+#front26 #colors26 button.swatch26{border:1px solid var(--tinta);border-radius:50%}
+@media(max-aspect-ratio:1/1){#front26 article.home26 small{display:none}}

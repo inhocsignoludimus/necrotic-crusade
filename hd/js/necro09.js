@@ -248,7 +248,8 @@ function ncDesenharCavalo(g, x, y, dir, fase, caido) {
 
 // barra de vida do chefe no topo da tela
 {
-  let barra = null;
+  let barra = null, quadro = 0;
+  addEventListener("resize", () => { quadro = 0; });
   const _lifeTickB = lifeTick;
   lifeTick = function (dt) {
     _lifeTickB(dt);
@@ -261,6 +262,10 @@ function ncDesenharCavalo(g, x, y, dir, fase, caido) {
     }
     barra.style.display = ver ? "block" : "none";
     if (ver) {
+      if (!(quadro++ % 10)) {   // logo abaixo do objetivo, em qualquer tela
+        const r = document.getElementById("objective19")?.getBoundingClientRect();
+        barra.style.top = Math.round((r && r.height ? r.bottom : 58) + 8) + "px";
+      }
       barra.firstChild.textContent = z.fase === 1 ? NC_CHEFE.nome : NC_CHEFE.nomePe;
       barra.querySelector("s").style.width = Math.max(0, (100 * z.hp) / z.max) + "%";
     }

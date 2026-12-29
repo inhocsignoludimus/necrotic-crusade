@@ -138,3 +138,5 @@ body.gd-hud #inv-panel .gbox :is(.ghead,.glabel,h3,.k,.q){font-family:Cinzel,ser
 body.gd-hud #inv-panel .slot{background:#0b0705!important;border:1px solid #4e3a20!important;border-radius:0!important;box-shadow:inset 0 0 12px #000,inset 0 1px 0 #000!important}
 body.gd-hud #inv-panel .slot:is(.sel,.eq,.lit,:hover){border-color:#c8924a!important;box-shadow:inset 0 0 14px #a8541a80!important}
 body.gd-hud #inv-panel .slot img[src*="hud/ic/"]{width:84%!important;height:84%!important;object-fit:contain}
+/* nome e vida do chefe: em cima, abaixo da bússola, longe da cruz da moldura */
+#nc-chefe{top:66px;bottom:auto;width:min(480px,52vw)}

@@ -49,25 +49,25 @@ function landscape(){
  for(let i=0;i<49000;i++)r(rand()*800,rand()*450,1,1,i%2?'#fff2d610':'#16121418')
 }
 // Use the old illustration only if the HD file is missing.
-const sky33=new Image();let night=night34(root);
+const sky33=new Image();const calma={stop(){},sync(){}};let night=calma;
 sky33.onerror=landscape;sky33.onload=()=>{
  const c=root.firstChild;c.width=sky33.naturalWidth;c.height=sky33.naturalHeight;
  g.drawImage(sky33,0,0);c.classList.add("night33");
 };
-landscape();
+g.fillStyle="#d6c49e";g.fillRect(0,0,800,450);sky33.src="assets/gravura/titulo.webp";
+const CENAS33={tda:["marcha","capela","febre","queda","casinha"],clean:["volta","seca","bando","so"]},gravuras={};
+function gravura33(n){if(!gravuras[n]){gravuras[n]=new Image();gravuras[n].src="assets/gravura/"+n+".webp"}return gravuras[n]}
 function prologue33(done,chapter=mode,replay=false,pt=OPTS.captions32==="pt"){
  night.stop();
  const dead=chapter==="tda";
- const NS=NC_STORY[dead?'tda':'clean'],source=NS.en.map(t=>({art:'ward',text:t}));
- const sunrise="Na noite de 14 de março, o Sol despertou.\nA maior tempestade solar já registrada atingiu a Terra em menos de um dia.";
+ const NS=NC_STORY[dead?'tda':'clean'],source=NS.en.map((t,j)=>({art:CENAS33[dead?'tda':'clean'][j],text:t}));
  const translation=NS.pt;
  const slides=source.map((s,j)=>({art:s.art,text:pt?translation[j]:s.text}));
- const coords={sun:[0,0],grid:[687,0],dark:[0,381],dawn:[687,381],plant:[0,762],ward:[687,762]};
- const atlas=new Image();
+ slides.forEach(s=>gravura33(s.art));
  let i=0,timer,finished=false,chars=0;
  root.classList.add("reading33");
  panel.className="story33";
- panel.innerHTML='<canvas width="679" height="373"></canvas><section><small></small><p></p><div><button id="skip33">Skip prologue</button><button id="prev33">Back</button><button id="next33">Next</button></div></section>';
+ panel.innerHTML='<canvas width="1302" height="620"></canvas><section><small></small><p></p><div><button id="skip33">Skip prologue</button><button id="prev33">Back</button><button id="next33">Next</button></div></section>';
  const cv=panel.firstChild,ink=cv.getContext("2d"),text=panel.querySelector("p");
  text.lang=pt?"pt-BR":"en";
  $("skip33").textContent=replay?(pt?"Sair":"Exit"):(pt?"Pular prólogo":"Skip prologue");
@@ -75,12 +75,13 @@ function prologue33(done,chapter=mode,replay=false,pt=OPTS.captions32==="pt"){
  let reveal;
  function paint(){
   if(finished)return;
-  ink.drawImage(root.firstChild,0,0,800,450,0,0,679,382);   // a paisagem medieval do título
+  const im=gravura33(slides[i].art);
+  if(!im.complete){im.onload=paint;return}
+  if(im.naturalWidth)ink.drawImage(im,0,0,1302,620);
   reveal?.cancel();
   if(!OPTS.still34&&!matchMedia("(prefers-reduced-motion: reduce)").matches && cv.animate){
    reveal=cv.animate([{opacity:.08},{opacity:1}],{duration:720,easing:"ease-out"});
   }
-  cv.classList.toggle("grid33",slides[i].art==="grid");
  }
  function show(){
   clearInterval(timer);chars=0;paint();
@@ -96,7 +97,7 @@ function prologue33(done,chapter=mode,replay=false,pt=OPTS.captions32==="pt"){
   if(finished)return;
   finished=true;clearInterval(timer);window.removeEventListener("keydown",key,true);
   $("skip33").disabled=$("prev33").disabled=$("next33").disabled=true;
-  if(replay){root.classList.remove("reading33");night=night34(root);done();return}
+  if(replay){root.classList.remove("reading33");done();return}
   $("next33").textContent=pt?"Carregando…":"Loading…";setTimeout(done,70);
  }
  function advance(){
@@ -169,6 +170,7 @@ function settings(){
  $('voices31').oninput=e=>{OPTS.voice31=+e.target.value;SFX.voiceLevel32();$('voicesValue31').textContent=OPTS.voice31+'%';saveOpts()};
  $('play29').onclick=()=>{SFX.init();const k=$('cue29').value;SFX.stop31();if(/^(beto_|alex_|marcelo_|radio_|help$|merchant$|loner$|survivor$)/.test(k))return SFX.say31(k);SFX.cue29(k,undefined,undefined,24,k.endsWith('_sup')?.14:.45)};
  $('score27').oninput=e=>{OPTS.score27=+e.target.value;$('scoreLabel27').textContent=OPTS.score27+'%';saveOpts()};
+ $('cue29').parentNode.remove();panel.querySelector('#score27+p')?.remove();   // teste de som era ferramenta de oficina
  $('back26').onclick=()=>{SFX.stop31();home()};$('full26').onclick=toggleFullscreen;
  panel.querySelectorAll('[data-opt]').forEach(c=>c.onchange=()=>{OPTS[c.dataset.opt]=c.checked;night.sync();saveOpts()});
  $('volume26').oninput=e=>{SFX.setVol(+e.target.value);panel.querySelector('output').textContent=OPTS.vol+'%';saveOpts()}
