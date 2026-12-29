@@ -1,5 +1,5 @@
-@font-face{font-family:"Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/caveat-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Special Elite";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/special-elite-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/Alegreya-Italic-VariableFont_wght.ttf)}
+@font-face{font-family:"Special Elite";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/Alegreya-VariableFont_wght.ttf)}
 #map-ui{background:none!important;color:#d9c9a2!important;font:15px "Special Elite",serif!important;padding:12px}
 #map-ui>span:first-child{letter-spacing:.08em}
 #map-ui button{font:14px "Special Elite",serif!important;background:#e4d6b0!important;color:#3a2e20!important;border:1px solid #8a744c!important;border-radius:2px!important;box-shadow:0 2px 5px #0008!important;padding:6px 11px 4px!important}

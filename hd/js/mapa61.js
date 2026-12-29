@@ -238,7 +238,7 @@ const mapa61 = (() => {
     return grao;
   }
   const MAO = (n) => `${Math.round(n * dpr)}px "Caveat", "Segoe Print", cursive`,
-    TIPO = (n) => `${Math.round(n * dpr)}px "Special Elite", "Courier New", serif`;
+    TIPO = (n) => `${Math.round(n * dpr * 1.1)}px "Alegreya", serif`;
   function mancha(g, x, y, r) {
     g.strokeStyle = "rgba(110,72,30,.16)";
     g.lineWidth = r * 0.09;
@@ -301,7 +301,7 @@ const mapa61 = (() => {
     g.shadowColor = "rgba(0,0,0,.7)";
     g.shadowBlur = 26 * dpr;
     g.shadowOffsetY = 8 * dpr;
-    g.fillStyle = tem ? "#eadfbd" : "#ece5d2";
+    g.fillStyle = tem ? "#e6d6aa" : "#e2d2a4";
     g.fillRect(fx, fy, fw, fh);
     g.restore();
     g.save();
@@ -339,7 +339,7 @@ const mapa61 = (() => {
       }
     } else {
       // caderno pautado
-      g.strokeStyle = "rgba(92,126,160,.28)";
+      g.strokeStyle = "rgba(92,126,160,0)";
       g.lineWidth = dpr;
       const p = 22 * Math.max(1, s / 2);
       g.beginPath();
@@ -492,7 +492,7 @@ const mapa61 = (() => {
       g.fillStyle = "#4a3a26";
       g.font = `500 ${Math.round(15 * e)}px "Cinzel", serif`;
       g.fillText("THE ISLAND", 0, -14 * e);
-      g.font = `${Math.round(9 * e)}px "Special Elite", serif`;
+      g.font = `italic ${Math.round(10 * e)}px "Alegreya", serif`;
       g.fillText("ROAD & RAIL MAP · 6TH EDITION", 0, 2 * e);
       g.fillRect(-60 * e, 14 * e, 120 * e, 1.4 * e);
       for (let i = 0; i < 4; i++) if (i % 2) g.fillRect((-60 + 30 * i) * e, 11 * e, 30 * e, 4 * e);
@@ -528,7 +528,7 @@ const mapa61 = (() => {
       player.x = (L.b.x + L.b.w / 2) * T;
       player.y = (L.b.y + L.b.h / 2) * T;
     }
-    const t = temMapa() ? "Road map" : "Your notebook · find a road map to see the whole island";
+    const t = temMapa() ? "Map of the March" : "Your journal · find a Map of the March to see the whole land";
     if (titulo.textContent !== t) titulo.textContent = t;
     try {
       desenhar();

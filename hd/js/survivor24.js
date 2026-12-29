@@ -33,7 +33,7 @@ function describe(node,id,s){
  };
  node.onpointerleave=hide;node.onpointerdown=hide;
  const img=node.querySelector('img');
- if(img){const opacity=img.style.opacity;img.outerHTML=item21(id);node.querySelector('svg').style.opacity=opacity}
+ if(img){const opacity=img.style.opacity;img.outerHTML=item21(id);(node.querySelector('svg,img')||{style:{}}).style.opacity=opacity}
 }
 function model(target,medical){
  const svg=$('body19').querySelector('svg').cloneNode(true);

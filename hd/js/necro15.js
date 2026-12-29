@@ -34,7 +34,7 @@
       }
       // estradas: sulcos de roda e poças de lama
       if (t === TL.ROAD || t === TL.DIRT) {
-        if (h(5) < 0.35) { P(4, 0, 1, 16, "rgba(40,28,16,.28)"); P(11, 0, 1, 16, "rgba(40,28,16,.28)"); }
+        if (t === TL.ROAD && h(5) < 0.18) { const y0 = Math.floor(h(30) * 8); P(4, y0, 1, 6, "rgba(40,28,16,.22)"); P(11, y0 + 2, 1, 6, "rgba(40,28,16,.22)"); }
         if (h(6) < 0.06) { P(3, 5, 8, 4, "rgba(40,32,22,.55)"); P(4, 6, 3, 1, "rgba(150,140,120,.25)"); }
       }
       // gravetos, palha e pedrinhas soltas
@@ -114,7 +114,7 @@
     // névoa baixa: bolhas grandes presas ao mundo, andando devagar com o vento
     const S = 256, drift = now * 0.006;
     g.save();
-    g.globalAlpha = Math.min(0.9, forca);
+    g.globalAlpha = Math.min(0.5, forca * 0.55);
     const x0 = Math.floor((cx + drift) / S) - 1, y0 = Math.floor(cy / S) - 1;
     for (let gy = y0; gy <= y0 + Math.ceil(bh / S) + 1; gy++)
       for (let gx = x0; gx <= x0 + Math.ceil(bw / S) + 1; gx++) {

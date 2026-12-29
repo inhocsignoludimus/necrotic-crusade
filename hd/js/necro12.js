@@ -25,8 +25,8 @@ const NC_CAP = [
     pronto: () => !!BASE },
   { id: "noite", titulo: "The First Night", texto: "Survive until dawn. Shut the door and keep out of the dark.",
     pronto: (c) => day > c.diaInicio && time >= 6 && time < 12 },
-  { id: "paginas", titulo: "Where It All Began", lugar: "Cidade de Valmorto",
-    texto: `Search the Cidade de Valmorto. The pale Heralds carry pages of the rite: bring ${NC_PAGINAS}.`,
+  { id: "paginas", titulo: "The Scattered Pages", semSeta: true,
+    get texto() { return `The Heralds fled Valmorto, each carrying a page of the rite. Hunt them down across the March and bring ${NC_PAGINAS} pages. Rumours: ${ncRumores()}.`; },
     progresso: () => `${Math.min(NC_PAGINAS, countItem("nc_pagina"))}/${NC_PAGINAS} pages`,
     pronto: (c) => countItem("nc_pagina") >= NC_PAGINAS || c.marcos.includes("rito_quebrado") },
   { id: "sinete", titulo: "The Knight's Seal", lugar: "Castelo de Valdemonte",
@@ -83,13 +83,13 @@ function ncPorCapitao() {
     const c = ncCapAtual();
     const falas = !ncCamp?.marcos.includes("falou_capitao")
       ? [
-          ['"So you crawled out of Vau-Velho alive. Good. We need every arm that can hold a blade."', null],
+          ['"So you walked all the way from the Aldeia do Lago alive. Good. We need every arm that can hold a blade."', null],
           ['"It began at the chapel in Valmorto. Some fool priests read a rite over the plague pits, and the pits answered. Valmorto fell in a night."', null],
           ['"The Burgo holds — for now. Find yourself a roof before dark. Take Baltasar; he knows which end of a spear to hold."', null],
           ["\"I'll do what I can, Captain.\"", () => { ncMarco("falou_capitao"); }],
         ]
       : [
-          [`"${c ? c.texto : "The rite is broken. Santa Cruz owes you its life."}"`, null],
+          [`"${c ? (c.id === "paginas" ? "The Heralds ran from Valmorto with the pages of that cursed book. Travellers speak of pale things: " + ncRumores() + "." : c.texto) : "The rite is broken. Santa Cruz owes you its life."}"`, null],
           ['"God keep you, crusader."', null],
         ];
     openActions("Captain Ordonho", falas);
@@ -110,9 +110,11 @@ function ncDarBaltasar() {
 {
   const _kill = killRaider;
   killRaider = function (r, ang) {
-    const arauto = r.zed && r.nc === "arauto";
+    const k = r.zed ? r.ncPagina : undefined;
     _kill(r, ang);
-    if (!arauto) return;
+    if (k === undefined || !ncCamp?.paginas?.[k]) return;
+    ncCamp.paginas[k].pego = true;
+    toast("The Herald falls. A page of the rite is clutched in its fist — search the body.");
     const corpo = zBodies[zBodies.length - 1];
     if (corpo && Math.hypot(corpo.x * T - r.x, corpo.y * T - r.y) < 3 * T) corpo.gear = (corpo.gear || []).concat(["nc_pagina"]);
     else addItem("nc_pagina", 1);
@@ -269,13 +271,13 @@ function ncMarcador() {
   if (!c) return;
   const p = c.progresso ? c.progresso(ncCamp) : "";
   const label = `${c.titulo}${p ? " (" + p + ")" : ""}`;
-  if (a) markers.push({ x: a.x, y: a.y, home: false, ncCamp: true, label });
+  if (a && !c.semSeta) markers.push({ x: a.x, y: a.y, home: false, ncCamp: true, label });
   else markers.push({ x: player.x, y: player.y, home: false, ncCamp: true, label, semSeta: true });
 }
 
 // ---------------- laço da campanha ----------------
 {
-  let t = 0, tArauto = 20;
+  let t = 0, tArauto = 1;
   const _lt = lifeTick;
   lifeTick = function (dt) {
     _lt(dt);
@@ -284,14 +286,7 @@ function ncMarcador() {
     if (!ncAltar || !objs.includes(ncAltar)) ncAcharAltar();
     if (!npcs.some((n) => n.id === NC_ID_CAPITAO)) ncPorCapitao();
     if (ncCamp.vig && ncAltar) ncVigilia(dt);
-    // Arautos em Valmorto enquanto faltam páginas
-    if (ncCapAtual()?.id === "paginas" && regionAt(player.x, player.y)?.name === "Cidade de Valmorto" && (tArauto -= dt) <= 0) {
-      tArauto = 35;
-      if (raiders.filter((r) => r.nc === "arauto").length < 2) {
-        const p = zSpot(player.x, player.y, 14, 22);
-        if (p) spawnZed(p[0], p[1], { nc: "arauto", kind: "civ" });
-      }
-    }
+    if (ncCapAtual()?.id === "paginas" && (tArauto -= dt) <= 0) { tArauto = 2; ncArautosDasPaginas(); }
     if ((t += dt) < 0.5) return;
     t = 0;
     let avancou = false;
@@ -392,4 +387,56 @@ function ncTutPainel(P) {
     ncAltar = null;
     ncTut = null;
   };
+}
+
+// ---------------- as páginas espalhadas pelo mapa ----------------
+// Três lugares sorteados por jogo, longe do começo e longe uns dos outros.
+// Em cada um espera um Arauto com uma página; ele só aparece quando você chega perto.
+const NC_PAG_CAND = ["Capela de São Lázaro", "Ermida de São Jorge", "Atalaia Rubra", "Torre da Costa", "Capela do Oásis Palmeiras",
+  "Herdade do Moinho", "Povoado de Areia Velha", "Capela de Fronteira", "Vila Queimada", "Capela de Areia Velha"];
+function ncSortearPaginas() {
+  const ini = window.WORLD?.ncSpawn || [player.x / T, player.y / T];
+  const cand = NC_PAG_CAND.map((n) => ncRegiao(n)).filter(Boolean).map((r) => ({ n: r.name, x: r.x + r.w / 2, y: r.y + r.h / 2 }))
+    .filter((c) => Math.hypot(c.x - ini[0], c.y - ini[1]) > 400);
+  for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+  const esc = [];
+  for (const c of cand) if (esc.length < NC_PAGINAS && esc.every((e) => Math.hypot(e.x - c.x, e.y - c.y) > 360)) esc.push(c);
+  for (const c of cand) if (esc.length < NC_PAGINAS && !esc.includes(c)) esc.push(c);
+  return esc.map((c) => ({ n: c.n, pego: false }));
+}
+function ncRumores() {
+  if (!ncCamp) return "";
+  if (!ncCamp.paginas) ncCamp.paginas = ncSortearPaginas();
+  const dir = (x, y) => {
+    const a = Math.atan2(y - H / 2, x - W / 2), d = Math.hypot((x - W / 2) / W, (y - H / 2) / H);
+    const nomes = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
+    return (d > 0.33 ? "the far " : "the ") + nomes[(Math.round(a / (Math.PI / 4)) + 8) % 8];
+  };
+  const tipo = (r) => (/Capela|Ermida/.test(r.name) ? "a lonely chapel" : r.nc === "torre" ? "a watchtower" : r.nc === "fazenda" ? "a farmstead" : r.nc === "ruina" ? "a ruined village" : "a lonely place");
+  const falta = ncCamp.paginas.filter((p) => !p.pego);
+  if (!falta.length) return "you have heard all there is to hear";
+  return falta.map((p) => { const r = ncRegiao(p.n); return r ? `${tipo(r)} in ${dir(r.x + r.w / 2, r.y + r.h / 2)}` : ""; }).filter(Boolean).join("; ");
+}
+function ncArautosDasPaginas() {
+  if (!ncCamp.paginas) ncCamp.paginas = ncSortearPaginas();
+  ncCamp.paginas.forEach((p, k) => {
+    if (p.pego) return;
+    const r = ncRegiao(p.n);
+    if (!r) return;
+    const cx = (r.x + r.w / 2) * T, cy = (r.y + r.h / 2) * T, d = Math.hypot(player.x - cx, player.y - cy);
+    const vivo = raiders.find((z) => z.zed && z.ncPagina === k);
+    if (vivo) { if (d > 90 * T) raiders.splice(raiders.indexOf(vivo), 1); return; }
+    if (d > 30 * T) return;
+    for (let a = 0; a < 40; a++) {
+      const ang = Math.random() * 6.283, rr = 2 + Math.random() * 6, tx = Math.floor(cx / T + Math.cos(ang) * rr), ty = Math.floor(cy / T + Math.sin(ang) * rr);
+      if (!inB(tx, ty) || !walk[idx(tx, ty)] || objGrid[idx(tx, ty)] || doors.has(idx(tx, ty))) continue;
+      const z = spawnZed(tx * T + 8, ty * T + 12, { nc: "arauto", kind: "civ", keep: true });
+      z.ncPagina = k;
+      z.hp = z.max = z.max * 1.2;
+      // escolta
+      for (let e = 0; e < 3; e++) spawnZed(tx * T + 8 + (Math.random() - 0.5) * 60, ty * T + 12 + (Math.random() - 0.5) * 60, { nc: Math.random() < 0.3 ? "noturno" : "comum" });
+      if (!p.avisou) { p.avisou = true; toast(`A shriek carries over ${r.name}. One of the Heralds is here.`); }
+      break;
+    }
+  });
 }

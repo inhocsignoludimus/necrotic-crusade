@@ -191,7 +191,7 @@ function create(){
  preview();
  function sync(){
  $('orig26').classList.toggle('on',mode==='clean');$('dead26').classList.toggle('on',mode==='tda');
- $('story26').textContent=mode==='tda'?'DAY 9   /   You wake in a farmhouse at Vau-Velho. The dead are walking.':'DAY 4   /   War, drought and hunger. Bandits hold the roads. You start alone in a small village.';
+ $('story26').textContent=mode==='tda'?'DAY 9   /   You wake at the Aldeia do Lago. The dead are walking.':'DAY 4   /   War, drought and hunger. Bandits hold the roads. You start alone in a small village.';
  $('desc26').textContent=DIFFS[diff].desc;
  $('note26').textContent=slotInfo(slot)?'Overwrite · '+slotLabel(slotInfo(slot))[0]:'Empty slot';
  $('begin26').disabled=!jobs.length;

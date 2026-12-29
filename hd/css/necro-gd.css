@@ -1,0 +1,140 @@
+/* =====================================================================
+   NECROTIC CRUSADE HD — HUD pintado. A arte vem de assets/hud/.
+   Tudo da barra é medido em --cell (1 espaço do cinto).
+   ===================================================================== */
+body.gd-hud{--gd-txt:#c9b78f;--gd-claro:#e9d9b0;--gd-bronze:#b58a4a}
+body.gd-hud #hud{background:linear-gradient(180deg,#0a0705c9,transparent 15%,transparent 78%,#080504d9)}
+body.gd-hud:not(.gd-estreito) :is(#life19 .health19,#vitals19,#nc-nivel){display:none!important}
+body.gd-hud #nc-nivel{display:none!important}
+body.gd-estreito #gd-barra{display:none}
+body.building #gd-barra{display:none}
+img[src*="hud/ic/"],.nc-ico{image-rendering:auto!important;filter:saturate(.82) brightness(.95)}
+
+/* ---------- barra ---------- */
+#gd-barra{--c:var(--cell);position:absolute;bottom:0;left:50%;width:calc(var(--c)*18.6);height:calc(var(--c)*3.7);transform:translateX(-50%);pointer-events:none;z-index:1}
+#gd-barra>img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.86) saturate(.9);z-index:2;user-select:none}
+.gd-orbe{position:absolute;width:calc(var(--c)*2.2);height:calc(var(--c)*2.2);bottom:calc(var(--c)*.26);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 70%,#17100c,#060403 70%);pointer-events:auto;z-index:1}
+#gd-vida{left:calc(var(--c)*.58);cursor:pointer}#gd-vigor{right:calc(var(--c)*.58)}
+.gd-liquido{position:absolute;left:0;right:0;bottom:0;overflow:hidden;transition:height .35s ease-out}
+.gd-liquido i{position:absolute;left:0;bottom:calc(var(--c)*-3.4);width:calc(var(--c)*5.6);height:calc(var(--c)*5.6);background-size:calc(var(--c)*3.4);will-change:transform}
+#gd-vida i{background-image:url(../assets/hud/sangue.webp)}#gd-vigor i{background-image:url(../assets/hud/vigor.webp)}
+.gd-liquido i:first-child{animation:gdcorre 26s linear infinite}
+.gd-liquido i:last-child{left:calc(var(--c)*-3.4);opacity:.45;animation:gdcorre2 19s linear infinite}
+.gd-liquido::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--c)*.3);background:linear-gradient(#ffb08a4d,#ff8a5a12 22%,transparent)}
+#gd-vigor .gd-liquido::after{background:linear-gradient(#ffe0964d,#ffd27012 22%,transparent)}
+@keyframes gdcorre{to{transform:translate(calc(var(--c)*-3.4),calc(var(--c)*-3.4))}}
+@keyframes gdcorre2{to{transform:translate(calc(var(--c)*3.4),calc(var(--c)*-3.4))}}
+.gd-vidro{position:absolute;inset:0;background:url(../assets/hud/vidro.webp) center/100% 100%}
+.gd-num{position:absolute;z-index:3;bottom:calc(var(--c)*1.36);width:calc(var(--c)*2.2);transform:translateY(50%);text-align:center;font:900 calc(var(--c)*.46) Cinzel,serif;color:#e6d6b4;text-shadow:0 0 calc(var(--c)*.12) #000,0 2px 2px #000,0 0 3px #000}
+#gd-hp{left:calc(var(--c)*.58)}#gd-st{right:calc(var(--c)*.58);font-size:calc(var(--c)*.36);opacity:.85}
+.gd-perigo #gd-vida{animation:gdpulso 1.1s ease-in-out infinite}@keyframes gdpulso{50%{filter:brightness(1.9)}}
+.gd-perigo #gd-hp{color:#ff9a80}
+.gd-frasco{position:absolute;bottom:calc(var(--c)*.42);width:calc(var(--c)*.24);height:calc(var(--c)*.96);background:#090605;pointer-events:auto;z-index:1}
+#gd-fome{left:calc(var(--c)*3.05)}#gd-sede{right:calc(var(--c)*3.05)}
+.gd-frasco i{position:absolute;left:0;right:0;bottom:0;transition:height .4s;border-top:1px solid #ffffff40}
+#gd-fome i{background:linear-gradient(90deg,#2c1a06,#a06a22 45%,#2c1a06)}#gd-sede i{background:linear-gradient(90deg,#0c1a22,#3c7288 45%,#0c1a22)}
+.gd-frasco.gd-baixo{animation:gdfalta 1.1s infinite}@keyframes gdfalta{50%{background:#8a1a0e}}
+#gd-xp{position:absolute;left:calc(var(--c)*3.53);right:calc(var(--c)*3.53);bottom:calc(var(--c)*.14);height:calc(var(--c)*.15);background:#080504;pointer-events:auto;z-index:1}
+#gd-xp i{display:block;width:0;height:100%;background:linear-gradient(#d9ab58,#7a4a12);transition:width .5s}
+#gd-nivel{position:absolute;left:50%;bottom:calc(var(--c)*2.02);width:calc(var(--c)*.8);height:calc(var(--c)*.8);transform:translate(-50%,50%);pointer-events:auto;cursor:pointer;z-index:3}
+#gd-nivel b{position:absolute;inset:0;display:grid;place-items:center;font:900 calc(var(--c)*.38) Cinzel,serif;color:#e8cf94;text-shadow:0 2px 2px #000}
+#gd-nivel em{position:absolute;left:92%;bottom:78%;font:900 calc(var(--c)*.3) Cinzel,serif;color:#f0b23c;text-shadow:0 0 4px #000,0 0 10px #d0601a;animation:ncpulse 1.6s infinite}
+#gd-nivel em:empty{display:none}
+
+/* ---------- cinto ---------- */
+body.gd-hud:not(.gd-estreito) #hud #hotbar:not(.building19){z-index:2;gap:calc(var(--cell)*.12);bottom:calc(var(--cell)*.44);padding:0;width:max-content;max-width:none}
+body.gd-hud #hud #hotbar:not(.building19) .slot{box-sizing:border-box;flex:none;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;opacity:1!important}
+body.gd-estreito #hud #hotbar:not(.building19) .slot{background:url(../assets/hud/botao.webp) center/118% 118%!important}
+body.gd-hud:not(.gd-estreito) #hud #hotbar:not(.building19) .slot:nth-child(2){margin-right:calc(var(--cell)*.2)}
+body.gd-hud #hud #hotbar:not(.building19) .slot::before{content:none}
+body.gd-hud #hud #hotbar:not(.building19) .slot:hover{background:radial-gradient(#c8883a40,transparent 72%)!important}
+body.gd-hud #hud #hotbar:not(.building19) .slot.eq{background:radial-gradient(#d8782a75,#8a3a1030 60%,transparent 78%)!important;box-shadow:inset 0 0 0 1px #e0a85a99,inset 0 0 calc(var(--cell)*.2) #c8641e80!important}
+body.gd-hud #hud #hotbar .slot .nc-ico{width:auto;height:88%;margin:0;filter:saturate(.8) brightness(1) drop-shadow(0 2px 2px #000)}
+body.gd-hud #hud #hotbar .slot.dry20 .nc-ico{filter:grayscale(1) brightness(.5)}
+body.gd-hud #hud #hotbar .k{font:700 calc(var(--cell)*.2) Cinzel,serif!important;color:#a88c5a!important;left:9%;top:5%;text-shadow:0 1px 1px #000}
+body.gd-hud #hud #hotbar .q{font:900 calc(var(--cell)*.24) Cinzel,serif!important;color:var(--gd-claro)!important;right:9%;bottom:4%;text-shadow:0 0 3px #000,0 1px 1px #000,0 0 5px #000}
+body.gd-hud #hud #hotbar .slot.dry20 .q{color:#7a6c54!important}
+body.gd-hud .wear20{left:7%!important;bottom:4%!important;max-width:86%;height:2px!important;background:#b07a34!important}
+
+/* ---------- painéis de ferro (9 fatias) ---------- */
+body.gd-hud :is(#gear19,#tip,#caption32,#nc-tut,#warning19){border:2px solid #000!important;border-image:url(../assets/hud/painel.webp) 62 fill/22px/9px round!important;background:none!important;box-shadow:none!important;border-radius:0!important;color:var(--gd-txt)!important;font-family:Alegreya,serif!important}
+body.gd-hud .gbox{border-image:url(../assets/hud/painel.webp) 62/30px/12px round!important;box-shadow:0 14px 44px 12px #000c!important;border-radius:0!important}
+body.gd-hud #caption32 *{font-family:inherit!important}
+body.gd-hud :is(#caption32,#warning19) :is(b,strong,small),body.gd-hud :is(#tip,#nc-tut) :is(b,small){font-family:Cinzel,serif!important;color:var(--gd-bronze)!important;letter-spacing:.1em}
+body.gd-hud #nc-tut button,body.gd-hud #tip-x{color:var(--gd-bronze)!important}
+body.gd-hud #tip-x{background:none!important;border:0!important}
+/* dica em cima da moldura, sem encostar na cruz */
+body.gd-hud:not(.gd-estreito) #hud #tip{bottom:calc(var(--cell)*3.25)}
+body.gd-hud:not(.gd-estreito) #hud :is(#warning19,#hint19){bottom:calc(var(--cell)*3.1)}
+body.gd-hud:not(.gd-estreito) #hud #hint19{font:700 .95em Cinzel,serif;color:var(--gd-claro)}
+body.gd-hud #caption32{bottom:auto!important;top:17vh!important}
+
+/* ---------- arma e bolsa ---------- */
+body.gd-hud #gear19{width:max(150px,11.6vw);padding:.55em .8em!important;bottom:calc(var(--pad) + 4px);right:calc(var(--pad) + 2px)}
+body.gd-hud #weapon19>.ico19{display:none}
+body.gd-hud #weapon19{flex-wrap:wrap;gap:.2em .5em;font:700 .86em/1.25 Cinzel,serif!important;color:var(--gd-claro)!important}
+body.gd-hud #weapon19 div{padding:0 0 .4em;background-image:linear-gradient(#3a2c1a,#3a2c1a)}
+body.gd-hud #weapon19 i{background:#b07a34}
+body.gd-hud #weapon19 strong{font-size:1.25em;color:#e6c67e}
+body.gd-hud #pack19{margin-top:.45em;font:700 .8em Cinzel,serif!important;color:var(--gd-txt)!important}
+body.gd-hud #pack19 .ico19{color:#8f7a54}
+
+/* ---------- topo ---------- */
+body.gd-hud #hud .hudbtns{gap:calc(var(--unit)*.12)!important}
+body.gd-hud #hud .hudbtns button{width:calc(var(--unit)*3)!important;height:calc(var(--unit)*3)!important;border:0!important;border-radius:0!important;box-shadow:none!important;position:relative;background:url(../assets/hud/botao.webp) center/118% 118% no-repeat!important}
+body.gd-hud #hud .hudbtns button::before{mask:none!important;-webkit-mask:none!important;background:var(--ic) center/contain no-repeat!important;position:absolute!important;inset:12%!important;width:auto!important;height:auto!important;filter:saturate(.75) brightness(.9) drop-shadow(0 1px 1px #000)}
+body.gd-hud #hud .hudbtns button:is(:hover,:focus-visible)::before{filter:saturate(1) brightness(1.3) drop-shadow(0 0 5px #d8782a)}
+body.gd-hud #place19{top:calc(var(--pad) + var(--unit)*3.5);background:linear-gradient(90deg,#4a120cd9,#2a0c08a6 70%,transparent)!important;border:0!important;color:var(--gd-claro)!important}
+body.gd-hud #north19 .ticks19{height:calc(25vw*.1375);padding:0 3.2em;border:0!important;box-shadow:none!important;border-radius:0!important;background:url(../assets/hud/bussola.webp) center/100% 100% no-repeat!important;color:var(--gd-txt)!important;font:700 .8em Cinzel,serif!important}
+body.gd-hud #north19 .ticks19::before{content:none}
+body.gd-hud #north19 .ticks19 b{color:#c84a30!important}
+body.gd-hud #objective19{margin-top:.15em;color:var(--gd-claro)!important;font:italic 1em Alegreya,serif;text-shadow:0 1px 2px #000,0 0 6px #000}
+body.gd-hud #time19{color:var(--gd-claro)!important;text-shadow:0 2px 3px #000,0 0 10px #000}
+body.gd-hud #sky19{color:#c89a50}
+
+/* ---------- avisos à esquerda ---------- */
+body.gd-hud #hud #toasts{bottom:calc(var(--pad) + var(--unit)*10)}
+body.gd-hud #hud #toasts .toast{font:calc(var(--unit)*1.12)/1.3 Alegreya,serif!important;color:var(--gd-claro)!important;background:linear-gradient(90deg,#0c0806e0,#0c080690 70%,transparent)!important;border:0!important;border-left:3px solid #7a1e12!important;padding:.3em 1.6em .35em .7em}
+body.gd-hud #conds,body.gd-hud #conds *{font-family:Cinzel,serif!important;letter-spacing:.1em}
+body.gd-hud #hud #conds{color:#c8553a!important;text-shadow:0 1px 1px #000,0 0 6px #000}
+body.gd-hud #body19 svg{width:calc(var(--unit)*2.7);height:calc(var(--unit)*5.6);filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 4px #000)!important}
+
+/* ---------- ofícios, construção e catálogo ---------- */
+body.gd-hud #craft-panel{background:#080504d9!important;border:0!important;box-shadow:none!important}
+body.gd-hud #craft-panel .gbox{background:linear-gradient(#1d150e,#130d08)!important;color:var(--gd-txt)!important;font-family:Alegreya,serif!important;border-width:2px!important}
+body.gd-hud #craft-panel .gbox *,body.gd-hud #hud #build-info *,body.gd-hud #catalog22 *{font-family:Alegreya,serif!important}
+body.gd-hud #craft-panel .gbox :is(h1,h2,h3,small,header b),body.gd-hud #hud #build-info :is(b,small,h3),body.gd-hud #catalog22 :is(h2,h3,small){font-family:Cinzel,serif!important}
+body.gd-hud #craft-panel .gbox :is(#craft-list article,#craft-detail,[class*="detail"],section,aside){background:#0c0805a6!important;border-radius:0!important}
+body.gd-hud #craft-panel .gbox small{color:#a08a62!important}
+body.gd-hud #craft-panel .gbox img{max-width:58px;max-height:58px}
+body.gd-hud #hud #build-info,body.gd-hud #catalog22{border:2px solid #000!important;border-image:url(../assets/hud/painel.webp) 62 fill/22px/9px round!important;background:none!important;box-shadow:none!important;border-radius:0!important;color:var(--gd-claro)!important;font-family:Alegreya,serif!important}
+body.gd-hud #hud #build-info button,body.gd-hud #catalog22 button{background:#1c130bd9!important;border:1px solid #5a4022!important;border-radius:0!important;color:var(--gd-txt)!important}
+body.gd-hud #hud #build-info button:is(.on,:hover),body.gd-hud #catalog22 button:is(.on,:hover){background:#4a2c12!important;border-color:var(--gd-bronze)!important;color:#f3d890!important}
+body.gd-hud.building #hud #hotbar .slot{border:0!important;border-radius:0!important;box-shadow:none!important;background:url(../assets/hud/botao.webp) center/118% 118% no-repeat!important}
+body.gd-hud.building #hud #hotbar .slot::before{content:none}
+body.gd-hud.building #hud #hotbar .slot:is(.lit,.eq,:hover){filter:brightness(1.5)}
+
+/* ---------- celular ---------- */
+@media(max-width:1100px){
+ body.gd-hud #gear19{bottom:calc(var(--cell)*3.7)!important;width:128px}
+ body.gd-hud #hud .hudbtns button{width:calc(var(--unit)*2.45)!important;height:calc(var(--unit)*2.45)!important}
+ body.gd-hud #place19{top:calc(var(--pad) + var(--unit)*3)}
+ body.gd-hud:not(.gd-estreito) #hud #tip{max-width:46vw;bottom:calc(var(--cell)*3.4)}
+}
+body.gd-estreito #north19 .ticks19{display:none}
+body.gd-estreito #north19{top:calc(var(--pad) + var(--unit)*8);width:70vw}
+body.gd-estreito #gear19{bottom:calc(var(--pad) + 9.5em)!important}
+body.gd-estreito #hud #tip{bottom:calc(var(--pad) + 17em)!important}
+@media(max-width:1000px){
+ body.gd-hud.touch:not(.gd-estreito) #hud{--cell:4.25vw}
+ body.gd-hud.touch:not(.gd-estreito) :is(#gd-barra,#hud #hotbar:not(.building19)){margin-left:-3.2vw}
+ body.gd-hud.touch:not(.gd-estreito) #life19{bottom:calc(var(--cell)*3.3)}
+ body.gd-hud.touch:not(.gd-estreito) #hud #conds{bottom:calc(var(--cell)*3.3 + var(--unit)*6)}
+}
+
+/* ---------- mochila ---------- */
+body.gd-hud #inv-panel .gbox *{font-family:Alegreya,serif}
+body.gd-hud #inv-panel .gbox :is(.ghead,.glabel,h3,.k,.q){font-family:Cinzel,serif}
+body.gd-hud #inv-panel .slot{background:#0b0705!important;border:1px solid #4e3a20!important;border-radius:0!important;box-shadow:inset 0 0 12px #000,inset 0 1px 0 #000!important}
+body.gd-hud #inv-panel .slot:is(.sel,.eq,.lit,:hover){border-color:#c8924a!important;box-shadow:inset 0 0 14px #a8541a80!important}
+body.gd-hud #inv-panel .slot img[src*="hud/ic/"]{width:84%!important;height:84%!important;object-fit:contain}

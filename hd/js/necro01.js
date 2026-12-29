@@ -39,14 +39,14 @@ window.NC_STORY = {
       "In the chapel of Valmorto, a heretic order read the Cruciata Mortuorum, the rite of the dead crusade. The bells rang by themselves until dawn.",
       "The fever spread like a plague. First the chills, then the bites. Some of those who died rose again, and walked toward the living.",
       "The town of Valmorto fell in a single night. The Burgo of Santa Cruz still holds its walls. Its captain calls for anyone who can hold a sword.",
-      "You wake in a farmhouse at Vau-Velho. The church bell is silent. Somewhere in the yard, something drags its feet.",
+      "You wake in a cottage at the Aldeia do Lago, far from the walls of the Burgo. The chapel bell is silent. Somewhere in the yard, something drags its feet.",
     ],
     pt: [
       "Ano do Senhor de 1188. A cruzada voltou quebrada, e não voltou sozinha.",
       "Na capela de Valmorto, uma ordem herege leu a Cruciata Mortuorum, o rito da cruzada morta. Os sinos tocaram sozinhos até o amanhecer.",
       "A febre se espalhou como peste. Primeiro os calafrios, depois as mordidas. Alguns dos que morreram se levantaram e foram atrás dos vivos.",
       "A cidade de Valmorto caiu numa única noite. O Burgo de Santa Cruz ainda segura as muralhas. O capitão chama todos os que puderem empunhar uma espada.",
-      "Você acorda numa casa de lavoura em Vau-Velho. O sino da igreja está mudo. Em algum lugar do terreiro, algo arrasta os pés.",
+      "Você acorda numa casa da Aldeia do Lago, longe dos muros do Burgo. O sino da capela está mudo. Em algum lugar do terreiro, algo arrasta os pés.",
     ],
   },
 };

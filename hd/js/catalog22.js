@@ -74,14 +74,14 @@ function sprite(id){
  case 'bed':case 'bedroll':
  if(id==='bed')wood(12,0,40,64);
  block(16,4,32,56,'#aba692');block(19,6,26,12,'#d1c8ac','#fff1cd');
- block(16,19,32,40,id==='bed'?'#5c7075':'#69704c');
+ block(16,19,32,40,id==='bed'?'#7a3a2a':'#69704c');
  for(let x of [19,23,41,45])r(x,21,1,33,'#ffffff38');
  for(let y of [22,25,48])r(17,y,30,2,'#c7be99');break;
  case 'tent':
  for(let y=0;y<46;y++){const a=5+Math.floor(y/4);r(20-a+Math.floor(y/4),9+y,30+Math.floor(y*.4),1,y<10?'#929167':'#565e41')}
  for(let i=0;i<20;i++){r(24-i,15+i*2,2*i+1,2,'#8a8961');r(24-(i>>1),15+i*2,i,2,black)}
  r(14,9,33,3,'#c2b486');r(45,15,2,39,'#343d2b');break;
- case 'collector':block(12,10,40,48,'#456061');
+ case 'collector':block(12,10,40,48,'#6a4a2c');
  for(let y of [16,40,49])block(10,y,44,6,iron);
  block(8,6,48,24,'#213840');r(13,11,38,13,'#54747b');r(17,14,20,2,'#9fb9b7');block(27,43,9,10,gold);break;
  case 'campfire':
@@ -98,6 +98,9 @@ function sprite(id){
  return c
 }
 const art=new Map(BUILD.map(p=>[p.id,sprite(p.id)]));
+// Necrotic: janela de folhas de madeira no lugar do vidro
+{const c=art.get('window'),g=c&&c.getContext('2d');if(g){const W=c.width,H=c.height,r=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x*W,y*H,w*W,h*H)};
+r(.2,.18,.6,.6,'#1a120b');for(const x of [.23,.52]){r(x,.21,.25,.54,'#6e4c2c');for(let i=0;i<4;i++)r(x,.21+i*.135,.25,.02,'#3a2616');r(x,.27,.25,.05,'#4a4a46');r(x,.63,.25,.05,'#4a4a46')}r(.46,.44,.08,.07,'#a88444')}}
 function paint(g,p,x,y){
  let w=(p.w||1)*T,h=(p.h||1)*T;
  if(p.id==='bed'||p.id==='bedroll'){x-=w/2;w*=2}

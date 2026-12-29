@@ -116,7 +116,15 @@ function necroWorld() {
     regions.push({ name: l.nome, kind: k, nc: l.tipo, x, y, w, h, poly: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], fallen: l.tipo === "cidade_caida" || l.tipo === "ruina" });
   }
 
-  const vau = M.lugares.find((l) => /Vau-Velho/.test(l.nome));
+  // começo: uma casa da Aldeia do Lago, no nordeste, bem longe de Valmorto (≈400 tiles)
+  const vau = M.lugares.find((l) => l.nome === "Aldeia do Lago") || M.lugares.find((l) => /Vau-Velho/.test(l.nome));
+  let inicio = [M.spawn.tx * S + 1, M.spawn.ty * S + 1];
+  if (vau) {
+    const lx = (vau.x + vau.w / 2) * S, ly = (vau.y + vau.h / 2) * S;
+    const casas = buildings.filter((b) => (b.t === "house_s" || b.t === "house_m") && b.x + b.w > vau.x * S && b.x < (vau.x + vau.w) * S && b.y + b.h > vau.y * S && b.y < (vau.y + vau.h) * S);
+    casas.sort((a, b) => Math.hypot(a.x - lx, a.y - ly) - Math.hypot(b.x - lx, b.y - ly));
+    inicio = casas[0] ? [casas[0].x + Math.floor(casas[0].w / 2), casas[0].y + Math.floor(casas[0].h / 2)] : [Math.floor(lx), Math.floor(ly)];
+  }
   NC_WORLD = {
     version: 1,
     mapId: "n",
@@ -129,7 +137,7 @@ function necroWorld() {
     forests: [],
     buildings, fences, walls,
     pools: [], props, cars: [], boats: [],
-    ncSpawn: [M.spawn.tx * S + 1, M.spawn.ty * S + 1],
+    ncSpawn: inicio,
     base(map, fden, mat, W, H) {
       for (let y = 0; y < H; y++) {
         const y0 = (y / S) | 0;
@@ -158,7 +166,7 @@ function necroWorld() {
     if (window.WORLD !== want) { window.WORLD = want; SW = null; spawnBase = null; }
   };
   chosenMap = "n";
-  // começo: a casa de lavoura de Vau-Velho (o spawn do Necrotic)
+  // começo: a casa na Aldeia do Lago (ver ncSpawn)
   const _findSpawnN = findSpawn;
   findSpawn = function (...a) {
     const w = window.WORLD;
@@ -197,11 +205,12 @@ function necroWorld() {
       if (th(x, y, 97) > 0.86) { g.fillStyle = "#3d3122"; g.fillRect(px + Math.floor(th(x, y, 98) * 12), py + 2, 1, 12); }
     } else if (t === TL.WOOD) { // tábuas largas e gastas
       g.fillStyle = "#5a3e28"; g.fillRect(px, py, T, T);
-      const off = (x * 7) % 16;
       for (let r = 0; r < 4; r++) {
-        g.fillStyle = r % 2 ? "#634430" : "#573b26"; g.fillRect(px, py + r * 4, T, 3);
-        g.fillStyle = "#3a2618"; g.fillRect(px, py + r * 4 + 3, T, 1);
-        g.fillRect(px + ((off + r * 9) % 16), py + r * 4, 1, 3);
+        const tom = th(x, y * 4 + r, 102);
+        g.fillStyle = tom > 0.66 ? "#5e4630" : tom > 0.33 ? "#54402b" : "#4c3a27"; g.fillRect(px, py + r * 4, T, 3);
+        g.fillStyle = "#2e2116"; g.fillRect(px, py + r * 4 + 3, T, 1);
+        g.fillStyle = "rgba(30,20,12,.35)"; g.fillRect(px + Math.floor(th(x, y * 4 + r, 103) * 10), py + r * 4 + 1, 5, 1);
+        if (th(x, y * 4 + r, 104) > 0.82) { g.fillStyle = "#2e2116"; g.fillRect(px + Math.floor(th(x, y * 4 + r, 105) * 15), py + r * 4, 1, 3); }
       }
       if (th(x, y, 99) > 0.9) { g.fillStyle = "#2e1f14"; g.fillRect(px + Math.floor(th(x, y, 100) * 12), py + Math.floor(th(x, y, 101) * 12), 2, 1); }
     } else if (t === TL.KTILE || t === TL.LINO || t === TL.CONC) { // lajes de pedra irregulares
