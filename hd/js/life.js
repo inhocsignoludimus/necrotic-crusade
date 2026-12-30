@@ -737,7 +737,7 @@ function lifeTick(dt) {
   if (raiders.some((r) => Math.hypot(r.x - player.x, r.y - player.y) < 10 * T))
     tip(
       "raider",
-      "Raiders! Hold right mouse / ATTACK to fight, or break line of sight and run. Ranged weapons are loud.",
+      "Raiders! Left click / ATTACK to fight, or break line of sight and run. Ranged weapons are loud.",
     );
   if (player.equip.back === "pack_small" && invCap() - inv.slice(0, invCap()).filter(Boolean).length <= 2)
     tip(

@@ -5895,6 +5895,22 @@ function shootRay(a, range, dmg) {
     else damageRaider(hit, dmg * (0.85 + Math.random() * 0.3), a, 5);
   }
 }
+// clique esquerdo ataca na hora, na direção do ponteiro. Botão direito: mira firme (tiro mais certeiro, passo lento).
+// Sem mirar, o golpe não fere quem é amigo.
+let ataqueRapido = false;
+function ataqueDireto() {
+  const m = mouseWorld();
+  if (npcs.some((n) => n.active && !n.dead && n.state !== "hostile" && Math.hypot(n.x - m.x, n.y - 9 - m.y) < 11)) {
+    if (!aimHintShown) {
+      aimHintShown = true;
+      toast("A friend. Press E to talk. To strike anyway, hold RIGHT mouse and click.");
+    }
+    return;
+  }
+  ataqueRapido = true;
+  playerAttack(Math.atan2(m.y - (player.y - 10), m.x - player.x));
+  ataqueRapido = false;
+}
 function playerAttack(ang) {
   if (!running || player.atkCd > 0) return;
   const Wp = WEAPONS[player.weapon];
@@ -5918,7 +5934,7 @@ function playerAttack(ang) {
     wearWeapon(0.35);
     for (let k = 0; k < n; k++)
       shootRay(
-        ang + ((Math.random() - 0.5) * 2 * Wp.spread * attSpreadMul()) / mod("accuracy") / armFactor(),
+        ang + ((Math.random() - 0.5) * 2 * Wp.spread * attSpreadMul() * (ataqueRapido ? 1.25 : 1)) / mod("accuracy") / armFactor(),
         Wp.range,
         Wp.dmg * cm * (suppressed() ? 0.92 : 1),
       );
@@ -7982,7 +7998,7 @@ function update(dt) {
     len = 0;
   }
   player.moving = len > 0.15;
-  const wantRun = (keys.shift || runHeld) && player.moving && !aiming;
+  const wantRun = (keys.shift || runHeld) && player.moving && !aiming && !(leftHeld && !buildMode);
   if (player.stamina < 1) player.exhausted = true;
   if (player.exhausted && player.stamina > 25) player.exhausted = false;
   const running_ = wantRun && !player.exhausted && !(crippled("lleg") && crippled("rleg"));
@@ -7999,7 +8015,7 @@ function update(dt) {
     player.aimAng = Math.atan2(m.y - (player.y - 10), m.x - player.x);
     player.face = faceFromAng(player.aimAng);
     if (leftHeld && player.atkCd <= 0) playerAttack(player.aimAng);
-  }
+  } else if (leftHeld && !buildMode && player.atkCd <= 0) ataqueDireto();
   if (buildMode) {
     buildDragTick();
     showBuildWhy();
@@ -8007,11 +8023,11 @@ function update(dt) {
   if (attackHeld && player.atkCd <= 0 && !buildMode) playerAttack(scoped() ? scopeAngle() : autoAimAngle());
   if (player.moving) {
     if (search) search = null;
-    if (!aiming && !player.swing) {
+    if (!aiming && !player.swing && !(leftHeld && !buildMode)) {
       if (Math.abs(ix) > Math.abs(iy)) player.face = ix > 0 ? "right" : "left";
       else player.face = iy > 0 ? "down" : "up";
     }
-    const sp = player.speed * (running_ ? 1.7 : 1) * (aiming ? 0.55 : 1) * legFactor() * chao62(player) * dt;
+    const sp = player.speed * (running_ ? 1.7 : 1) * (aiming ? 0.55 : leftHeld && !buildMode ? 0.75 : 1) * legFactor() * chao62(player) * dt;
     // if a vehicle ended up on top of you (a trailer snapping onto its hitch, say), you can still walk out of it
     const inVeh = !boxFree(player.x, player.y) && boxFree(player.x, player.y, true);
     const old03x = player.x,
@@ -10302,10 +10318,7 @@ canvas.addEventListener("mousedown", (e) => {
     if (aiming) {
       const m = aimPoint();
       playerAttack(Math.atan2(m.y - (player.y - 10), m.x - player.x));
-    } else if (!aimHintShown) {
-      aimHintShown = true;
-      toast("Hold RIGHT mouse to aim, then LEFT click to attack.");
-    }
+    } else ataqueDireto();
   }
 });
 addEventListener("mouseup", (e) => {
